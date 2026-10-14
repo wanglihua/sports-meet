@@ -12,6 +12,7 @@ export default {
     data() {
         return {
             store,
+            eventId: 0,
             codeQuery: "",
             nameQuery: "",
             currentPage: 1,
@@ -23,12 +24,14 @@ export default {
         };
     },
     created() {
+        this.eventId = this.$route.params.eventId;
         this.loadSportEventScoreList();
     },
     methods: {
         loadSportEventScoreList() {
             const that = this;
             post("/api/admin/sport_event_score_list", {
+                eventId: this.eventId,
                 code: that.codeQuery,
                 name: that.nameQuery,
                 currentPage: that.currentPage,
