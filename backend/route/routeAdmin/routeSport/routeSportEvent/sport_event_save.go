@@ -12,6 +12,7 @@ import (
 	"sport/route/action"
 	"sport/service/serviceSportMeet"
 
+	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
 	"github.com/sirupsen/logrus"
@@ -81,7 +82,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 		var idSaved = param.Id
 		if param.Id <= 0 {
 			idSaved, err = db.Save(se, core.Record{
-				se.SportMeetId: param.SportMeetId,
+				se.SportMeetId: sportMeetId,
 				se.Name:        param.Name,
 				se.Grade:       param.Grade,
 				se.Gender:      param.Gender,
@@ -98,7 +99,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 			var sportEvent domainSport.SportEventEntity
 
 			var found, err = db.From(se).
-				Select(se.Id).
+				Select(goqu.Star()).
 				Where(se.Id.Eq(param.Id)).
 				Limit(1).
 				ScanStruct(&sportEvent)
@@ -121,7 +122,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 
 			_, err = db.Update(se, core.Record{
 				se.Id:          param.Id,
-				se.SportMeetId: param.SportMeetId,
+				se.SportMeetId: sportMeetId,
 				se.Name:        param.Name,
 				se.Grade:       param.Grade,
 				se.Gender:      param.Gender,

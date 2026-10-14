@@ -11,12 +11,10 @@ export default {
             visible: false,
             title: "详细",
 
-            sportEvent: {
-                grade: 0,
-                gender: 0,
-                type: 0,
-                orderNum: 0,
-            },
+            sportEvent: {},
+            gradeList: [],
+            genderList: [],
+            typeList: [],
         };
     },
     methods: {
@@ -37,6 +35,10 @@ export default {
             }, function (res) {
                 that.sportEvent = res.sportEvent;
                 that.visible = true;
+
+                that.gradeList = res.gradeList;
+                that.genderList = res.genderList;
+                that.typeList = res.typeList;
             });
         },
         hide() {
@@ -79,7 +81,10 @@ export default {
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.grade" type="number" placeholder="年级"/>
+                        <el-select v-model="sportEvent.grade" placeholder="年级">
+                            <el-option :key="0" label="年级" :value="0"/>
+                            <el-option v-for="item in gradeList" :key="item.id" :label="item.name" :value="item.id"/>
+                        </el-select>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -89,7 +94,10 @@ export default {
                             label="性别" prop="gender"
                             :rules="[{required: true, message: '性别不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.gender" type="number" placeholder="性别"/>
+                        <el-select v-model="sportEvent.gender" placeholder="性别">
+                            <el-option :key="0" label="性别" :value="0"/>
+                            <el-option v-for="item in genderList" :key="item.id" :label="item.name" :value="item.id"/>
+                        </el-select>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -99,7 +107,10 @@ export default {
                             label="类型" prop="type"
                             :rules="[{required: true, message: '类型不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.type" type="number" placeholder="类型"/>
+                        <el-select v-model="sportEvent.type" placeholder="类别">
+                            <el-option :key="0" label="类别" :value="0"/>
+                            <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
+                        </el-select>
                     </el-form-item>
                 </el-col>
             </el-row>
