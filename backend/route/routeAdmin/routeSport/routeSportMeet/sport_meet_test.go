@@ -23,8 +23,7 @@ TRUNCATE TABLE tbl_sport_meet CASCADE;
 
 	// save
 	var saveParam = SportMeetSaveActionParam{
-		Name:    "",
-		Current: false,
+		Name: "",
 	}
 
 	var saveResult SportMeetSaveActionResult
@@ -46,9 +45,8 @@ TRUNCATE TABLE tbl_sport_meet CASCADE;
 
 	// update
 	var updateParam = SportMeetSaveActionParam{
-		Id:      saveResult.Id,
-		Name:    "",
-		Current: false,
+		Id:   saveResult.Id,
+		Name: "",
 	}
 
 	var updateResult SportMeetSaveActionResult
@@ -116,6 +114,49 @@ TRUNCATE TABLE tbl_sport_meet CASCADE;
 
 	assert.Equal(t, 1, listResult.SportMeetCount)
 	assert.Equal(t, saveResult.Id, listResult.SportMeetList[0].Id)
+
+	// set current
+	var setCurrentParam = SportMeetSetCurrentActionParam{
+		Id: saveResult.Id,
+	}
+
+	var setCurrentResult SportMeetSetCurrentActionResult
+
+	err = action.Test(
+		func(engine *gin.Engine) error {
+			Route(server.CreateGinAdminGroup(engine))
+			return nil
+		},
+		"/api/admin/sport_meet_set_current",
+		action.TestOption{},
+		setCurrentParam,
+		&setCurrentResult,
+	)
+
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Equal(t, true, setCurrentResult.Success)
+
+	// list
+	err = action.Test(
+		func(engine *gin.Engine) error {
+			Route(server.CreateGinAdminGroup(engine))
+			return nil
+		},
+		"/api/admin/sport_meet_list",
+		action.TestOption{},
+		listParam,
+		&listResult,
+	)
+
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Equal(t, 1, listResult.SportMeetCount)
+	assert.Equal(t, true, listResult.SportMeetList[0].Current)
 
 	// delete
 	var deleteParam = SportMeetDeleteActionParam{

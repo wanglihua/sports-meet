@@ -85,6 +85,7 @@ export default {
                 post("/api/admin/sport_meet_set_current", {
                     id: id,
                 }, function (res) {
+                    store.loadLogoTitle();
                     showSuccess(res.message);
                     that.loadSportMeetList();
                 });

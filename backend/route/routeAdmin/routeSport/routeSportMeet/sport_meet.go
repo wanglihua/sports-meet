@@ -7,4 +7,5 @@ func Route(routerGroup *gin.RouterGroup) {
 	sportMeetDetailRoute(routerGroup)
 	sportMeetListRoute(routerGroup)
 	sportMeetSaveRoute(routerGroup)
+	sportMeetSetCurrentRoute(routerGroup)
 }
