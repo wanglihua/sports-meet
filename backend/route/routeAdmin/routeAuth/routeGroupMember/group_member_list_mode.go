@@ -42,3 +42,7 @@ func (m GroupMemberListMode) GetById(id int32) GroupMemberListMode {
 
 	return m.None()
 }
+
+func (m GroupMemberListMode) IsNone(id int32) bool {
+	return m.GetById(id) == m.None()
+}

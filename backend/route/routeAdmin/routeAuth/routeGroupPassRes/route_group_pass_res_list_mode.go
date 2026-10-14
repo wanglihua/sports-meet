@@ -42,3 +42,7 @@ func (m GroupPassResListMode) GetById(id int32) GroupPassResListMode {
 
 	return m.None()
 }
+
+func (m GroupPassResListMode) IsNone(id int32) bool {
+	return m.GetById(id) == m.None()
+}

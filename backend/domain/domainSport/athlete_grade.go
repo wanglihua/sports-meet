@@ -50,3 +50,7 @@ func (ag AthleteGrade) GetById(id int32) AthleteGrade {
 
 	return ag.None()
 }
+
+func (ag AthleteGrade) IsNone(id int32) bool {
+	return ag.GetById(id) == ag.None()
+}

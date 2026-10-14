@@ -23,12 +23,11 @@ TRUNCATE TABLE tbl_sport_event CASCADE;
 
 	// save
 	var saveParam = SportEventSaveActionParam{
-		SportMeetId: 0,
-		Name:        "",
-		Grade:       0,
-		Gender:      0,
-		Type:        0,
-		OrderNum:    0,
+		Name:     "",
+		Grade:    0,
+		Gender:   0,
+		Type:     0,
+		OrderNum: 0,
 	}
 
 	var saveResult SportEventSaveActionResult
@@ -50,13 +49,12 @@ TRUNCATE TABLE tbl_sport_event CASCADE;
 
 	// update
 	var updateParam = SportEventSaveActionParam{
-		Id:          saveResult.Id,
-		SportMeetId: 0,
-		Name:        "",
-		Grade:       0,
-		Gender:      0,
-		Type:        0,
-		OrderNum:    0,
+		Id:       saveResult.Id,
+		Name:     "",
+		Grade:    0,
+		Gender:   0,
+		Type:     0,
+		OrderNum: 0,
 	}
 
 	var updateResult SportEventSaveActionResult

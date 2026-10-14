@@ -64,3 +64,7 @@ func (s Status) GetById(id int32) Status {
 
 	return s.None()
 }
+
+func (s Status) IsNone(id int32) bool {
+	return s.GetById(id) == s.None()
+}

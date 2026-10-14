@@ -55,3 +55,7 @@ func (es SportEventStage) GetById(id int32) SportEventStage {
 
 	return es.None()
 }
+
+func (es SportEventStage) IsNone(id int32) bool {
+	return es.GetById(id) == es.None()
+}

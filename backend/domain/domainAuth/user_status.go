@@ -46,3 +46,7 @@ func (us UserStatus) GetById(id int32) UserStatus {
 
 	return us.None()
 }
+
+func (us UserStatus) IsNone(id int32) bool {
+	return us.GetById(id) == us.None()
+}
