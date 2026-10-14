@@ -14,6 +14,7 @@ import UserLoginLogList from "./admin/auth/user-login-log/user-login-log-list.vu
 import JobList from "./admin/system/job/job-list.vue";
 import SportMeetList from "./admin/sport/sport-meet/sport-meet-list.vue";
 import SportMeetAthleteList from "./admin/sport/sport-meet-athlete/sport-meet-athlete-list.vue";
+import SportEventList from "./admin/sport/sport-event/sport-event-list.vue";
 
 const routes = [
     {path: "/admin/login", component: Login},
@@ -30,6 +31,7 @@ const routes = [
                     {path: "/admin/password", component: AdminHomePassword},
                     {path: "/admin/sport/meet", component: SportMeetList},
                     {path: "/admin/sport/meet/athlete", component: SportMeetAthleteList},
+                    {path: "/admin/sport/event", component: SportEventList},
                     {path: "/admin/group", component: GroupList},
                     {path: "/admin/user", component: UserList},
                     {path: "/admin/admin-user", component: AdminUserList},

@@ -1,6 +1,7 @@
 package routeSport
 
 import (
+	"sport/route/routeAdmin/routeSport/routeSportEvent"
 	"sport/route/routeAdmin/routeSport/routeSportMeet"
 	"sport/route/routeAdmin/routeSport/routeSportMeetAthlete"
 
@@ -8,6 +9,7 @@ import (
 )
 
 func Route(routerGroup *gin.RouterGroup) {
+	routeSportEvent.Route(routerGroup)
 	routeSportMeet.Route(routerGroup)
 	routeSportMeetAthlete.Route(routerGroup)
 }
