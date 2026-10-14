@@ -1,36 +1,32 @@
 package domainSport
 
 type AthleteGender struct {
-	Id     int32  `json:"id"`
-	Name   string `json:"name"`
-	Tag    string `json:"tag"`
-	Effect string `json:"effect"`
+	Id   int32  `json:"id"`
+	Name string `json:"name"`
+	Tag  string `json:"tag"`
 }
 
 func (ag AthleteGender) Male() AthleteGender {
 	return AthleteGender{
-		Id:     100,
-		Name:   "男",
-		Tag:    "primary",
-		Effect: "dark",
+		Id:   100,
+		Name: "男",
+		Tag:  "primary",
 	}
 }
 
 func (ag AthleteGender) Female() AthleteGender {
 	return AthleteGender{
-		Id:     200,
-		Name:   "女",
-		Tag:    "danger",
-		Effect: "light",
+		Id:   200,
+		Name: "女",
+		Tag:  "danger",
 	}
 }
 
 func (ag AthleteGender) None() AthleteGender {
 	return AthleteGender{
-		Id:     0,
-		Name:   "",
-		Tag:    "",
-		Effect: "",
+		Id:   0,
+		Name: "",
+		Tag:  "",
 	}
 }
 
