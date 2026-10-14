@@ -2,7 +2,7 @@ package config
 
 const SessionSecret = "6f3b8ded65bd7a4db11625ac84e579bb"
 const SessionName = "session_id"
-const WebPortDefault = "80"
+const WebPortDefault = "81"
 const WebPortEnv = "WEB_PORT"
 const MqttWebsocketPortDefault = "8082"
 const MqttWebsocketPortEnv = "MQTT_WEBSOCKET_PORT"

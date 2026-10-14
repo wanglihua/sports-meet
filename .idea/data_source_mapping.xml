@@ -2,7 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_admin_user.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
-    <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_cat.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_group.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_group_member.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_group_pass_res.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
@@ -10,6 +9,5 @@
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_pass_res_cate.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_user.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_user_login_log.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
-    <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_warehouse.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
   </component>
 </project>
