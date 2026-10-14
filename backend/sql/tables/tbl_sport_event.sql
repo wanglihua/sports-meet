@@ -6,6 +6,7 @@ CREATE TABLE tbl_sport_event
     grade         INT          NOT NULL,
     gender        INT          NOT NULL,
     type          INT          NOT NULL,
+    stage         INT          NOT NULL,
     order_num     INT          NOT NULL,
     create_time   TIMESTAMP    NOT NULL,
     update_time   TIMESTAMP    NOT NULL,
@@ -24,7 +25,7 @@ COMMENT ON COLUMN tbl_sport_event.name IS '名称';
 COMMENT ON COLUMN tbl_sport_event.grade IS '年级#type:AthleteGrade';
 COMMENT ON COLUMN tbl_sport_event.gender IS '性别#type:AthleteGender';
 COMMENT ON COLUMN tbl_sport_event.type IS '类型#type:SportEventType';
+COMMENT ON COLUMN tbl_sport_event.stage IS '预决赛#type:SportEventStage';
 COMMENT ON COLUMN tbl_sport_event.order_num IS '排序号';
 COMMENT ON COLUMN tbl_sport_event.create_time IS '创建时间';
 COMMENT ON COLUMN tbl_sport_event.update_time IS '更新时间';
-
