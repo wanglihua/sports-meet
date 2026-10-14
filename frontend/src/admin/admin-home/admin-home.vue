@@ -19,21 +19,6 @@ onMounted(() => {
 <template>
     <page-header menu="admin-home"/>
     <div class="page-main">
-        <el-descriptions size="large" border label-width="120px">
-            <template #title>
-                应用信息
-            </template>
-            <template #default>
-                <el-descriptions-item>
-                    <template #label>
-                        应用版本
-                    </template>
-                    <template #default>
-                        {{ appVersion }}
-                    </template>
-                </el-descriptions-item>
-            </template>
-        </el-descriptions>
     </div>
 </template>
 

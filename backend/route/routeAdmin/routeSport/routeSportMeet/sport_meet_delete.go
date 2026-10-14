@@ -52,11 +52,36 @@ func sportMeetDeleteRoute(routerGroup *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprint(err))
 		}
 
+		var idList = param.IdList
+
 		var db = core.GetDb()
+
+		var sma = domainSport.SportMeetAthleteTable()
+		var meetId int64
+		has, err := db.From(sma).
+			Select(sma.SportMeetId).
+			Where(sma.SportMeetId.In(idList)).
+			Limit(1).
+			ScanVal(&meetId)
+		if err != nil {
+			err = fmt.Errorf("获取运动会数据在运动员中引用情况，发生错误：%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		if has {
+			return core.ValidationError("运动会数据在运动员有引用，不能删除")
+		}
+
+		var se = domainSport.SportEventTable()
+		// todo to complete
+
+		var sec = domainSport.SportEventScoreTable()
+		// todo to complete
 
 		var sm = domainSport.SportMeetTable()
 
-		err = db.BatchDelete(sm, sm.Id.In(param.IdList))
+		err = db.BatchDelete(sm, sm.Id.In(idList))
 		if err != nil {
 			err = fmt.Errorf("批量删除运动会发生错误，%w", err)
 			logrus.Error(err)
