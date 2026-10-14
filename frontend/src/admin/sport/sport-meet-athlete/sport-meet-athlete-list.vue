@@ -118,11 +118,11 @@ export default {
                     <el-table-column prop="id" type="selection" width="50" align="center"/>
                     <el-table-column prop="id" type="index" label="序号" width="60" align="center" :index="(index) => (currentPage - 1) * pageSize + index + 1"/>
                     <el-table-column prop="sportMeetId" label="运动会" width="150"/>
+                    <el-table-column prop="code" label="号码" width="150"/>
+                    <el-table-column prop="name" label="姓名" width="150"/>
                     <el-table-column prop="grade" label="年级" width="150"/>
                     <el-table-column prop="classNum" label="班级" width="150"/>
                     <el-table-column prop="gender" label="性别" width="150"/>
-                    <el-table-column prop="code" label="号码" width="150"/>
-                    <el-table-column prop="name" label="姓名" width="150"/>
                     <el-table-column prop="id" label="操作" min-width="200">
                         <template #default="cell">
                             <el-space>

@@ -61,16 +61,6 @@ export default {
             <el-row :gutter="15">
                 <el-col :span="24">
                     <el-form-item
-                            label="运动会" prop="sportMeetId"
-                            :rules="[{required: true, message: '运动会不能为空'},]"
-                    >
-                        <el-input v-model="sportMeetAthlete.sportMeetId" placeholder="运动会" maxlength="0"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
