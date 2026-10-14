@@ -20,8 +20,9 @@ import (
 
 type SportEventScoreListActionParam struct {
 	core.ListParam
-	Code string `json:"code"`
-	Name string `json:"name"`
+	EventId int64  `json:"eventId"`
+	Code    string `json:"code"`
+	Name    string `json:"name"`
 }
 
 type SportEventScoreListItem struct {
@@ -81,6 +82,12 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
+		if param.EventId <= 0 {
+			err = fmt.Errorf("比赛Id不能为空")
+			logrus.Error(err)
+			return err
+		}
+
 		var db = core.GetDb()
 
 		var sec = domainSport.SportEventScoreTable()
@@ -102,7 +109,8 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 			criterionList = append(criterionList, sec.Name.Like("%"+param.Name+"%"))
 		}
 
-		var query = db.From(sec)
+		var query = db.From(sec).
+			Where(sec.SportEventId.Eq(param.EventId))
 
 		var sportEventScoreCount int
 		_, err = query.

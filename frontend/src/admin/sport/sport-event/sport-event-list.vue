@@ -117,7 +117,6 @@ export default {
                 <el-table ref="tblSportEventList" :data="sportEventList" size="large" stripe style="width: 100%" @sort-change="sportEventListSortChange" @row-dblclick="(row) => showSportEventEdit(row.id)">
                     <el-table-column prop="id" type="selection" width="50" align="center"/>
                     <el-table-column prop="id" type="index" label="序号" width="60" align="center" :index="(index) => (currentPage - 1) * pageSize + index + 1"/>
-                    <el-table-column prop="sportMeetId" label="运动会" width="150"/>
                     <el-table-column prop="name" label="名称" width="150"/>
                     <el-table-column prop="grade" label="年级" width="150"/>
                     <el-table-column prop="gender" label="性别" width="150"/>

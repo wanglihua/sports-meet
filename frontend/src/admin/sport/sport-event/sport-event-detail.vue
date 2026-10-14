@@ -11,7 +11,12 @@ export default {
             visible: false,
             title: "详细",
 
-            sportEvent: {},
+            sportEvent: {
+                grade: 0,
+                gender: 0,
+                type: 0,
+                orderNum: 0,
+            },
         };
     },
     methods: {
@@ -61,16 +66,6 @@ export default {
             <el-row :gutter="15">
                 <el-col :span="24">
                     <el-form-item
-                            label="运动会" prop="sportMeetId"
-                            :rules="[{required: true, message: '运动会不能为空'},]"
-                    >
-                        <el-input v-model="sportEvent.sportMeetId" placeholder="运动会" maxlength="0"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
                             label="名称" prop="name"
                             :rules="[{required: true, message: '名称不能为空'},{max: 255, message: '名称不能超过255个字符'},]"
                     >
@@ -84,7 +79,7 @@ export default {
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.grade" placeholder="年级" maxlength="0"/>
+                        <el-input v-model="sportEvent.grade" type="number" placeholder="年级"/>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -94,7 +89,7 @@ export default {
                             label="性别" prop="gender"
                             :rules="[{required: true, message: '性别不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.gender" placeholder="性别" maxlength="0"/>
+                        <el-input v-model="sportEvent.gender" type="number" placeholder="性别"/>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -104,7 +99,7 @@ export default {
                             label="类型" prop="type"
                             :rules="[{required: true, message: '类型不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.type" placeholder="类型" maxlength="0"/>
+                        <el-input v-model="sportEvent.type" type="number" placeholder="类型"/>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -114,7 +109,7 @@ export default {
                             label="排序号" prop="orderNum"
                             :rules="[{required: true, message: '排序号不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.orderNum" placeholder="排序号" maxlength="0"/>
+                        <el-input v-model="sportEvent.orderNum" type="number" placeholder="排序号"/>
                     </el-form-item>
                 </el-col>
             </el-row>

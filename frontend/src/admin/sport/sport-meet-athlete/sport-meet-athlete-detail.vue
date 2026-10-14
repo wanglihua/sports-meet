@@ -64,7 +64,7 @@ export default {
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
-                        <el-input v-model="sportMeetAthlete.grade" placeholder="年级" maxlength="0"/>
+                        <el-input v-model="sportMeetAthlete.grade" placeholder="年级"/>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -74,7 +74,7 @@ export default {
                             label="班级" prop="classNum"
                             :rules="[{required: true, message: '班级不能为空'},]"
                     >
-                        <el-input v-model="sportMeetAthlete.classNum" placeholder="班级" maxlength="0"/>
+                        <el-input v-model="sportMeetAthlete.classNum" placeholder="班级"/>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -84,7 +84,7 @@ export default {
                             label="性别" prop="gender"
                             :rules="[{required: true, message: '性别不能为空'},]"
                     >
-                        <el-input v-model="sportMeetAthlete.gender" placeholder="性别" maxlength="0"/>
+                        <el-input v-model="sportMeetAthlete.gender" placeholder="性别"/>
                     </el-form-item>
                 </el-col>
             </el-row>
