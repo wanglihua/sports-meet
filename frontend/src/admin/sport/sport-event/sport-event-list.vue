@@ -13,12 +13,18 @@ export default {
         return {
             store,
             nameQuery: "",
+            gradeQuery: 0,
+            genderQuery: 0,
+            typeQuery: 0,
             currentPage: 1,
             pageSize: store.paginationDefaultPageSize,
             sortProp: "",
             sortOrder: "",
             sportEventList: [],
             sportEventCount: 0,
+            gradeList: [],
+            genderList: [],
+            typeList: [],
         };
     },
     created() {
@@ -29,6 +35,9 @@ export default {
             const that = this;
             post("/api/admin/sport_event_list", {
                 name: that.nameQuery,
+                grade: that.gradeQuery,
+                gender: that.genderQuery,
+                type: that.typeQuery,
                 currentPage: that.currentPage,
                 pageSize: that.pageSize,
                 sortProp: that.sortProp,
@@ -36,6 +45,9 @@ export default {
             }, function (res) {
                 that.sportEventList = res.sportEventList;
                 that.sportEventCount = res.sportEventCount;
+                that.gradeList = res.gradeList;
+                that.genderList = res.genderList;
+                that.typeList = res.typeList;
             });
         },
         sportEventListSortChange(data) {
@@ -106,9 +118,21 @@ export default {
         </div>
         <div class="page-query">
             <el-space>
-                <el-input v-model="nameQuery" style="width: 280px" placeholder="比赛名称查询">
+                <el-input v-model="nameQuery" style="width: 250px" placeholder="比赛名称查询">
                     <template #prepend>比赛名称</template>
                 </el-input>
+                <el-select v-model="gradeQuery" placeholder="年级" style="width: 120px">
+                    <el-option :key="0" label="年级查询" :value="0"/>
+                    <el-option v-for="item in gradeList" :key="item.id" :label="item.name" :value="item.id"/>
+                </el-select>
+                <el-select v-model="genderQuery" placeholder="性别" style="width: 120px">
+                    <el-option :key="0" label="性别查询" :value="0"/>
+                    <el-option v-for="item in genderList" :key="item.id" :label="item.name" :value="item.id"/>
+                </el-select>
+                <el-select v-model="typeQuery" placeholder="类别" style="width: 120px">
+                    <el-option :key="0" label="类别查询" :value="0"/>
+                    <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
+                </el-select>
                 <el-button type="default" plain @click="loadSportEventList"><i class="iconfont icon-search"/>查询</el-button>
             </el-space>
         </div>

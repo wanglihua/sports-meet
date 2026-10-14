@@ -12,7 +12,6 @@ import (
 	"sport/route/action"
 	"sport/service/serviceSportMeet"
 
-	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
 	"github.com/sirupsen/logrus"
@@ -81,23 +80,6 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 
 		var idSaved = param.Id
 		if param.Id <= 0 {
-			var sportEventId int64
-			var found, err = db.From(se).
-				Select(se.Id).
-				Where(se.Name.Eq(param.Name)).
-				Limit(1).
-				ScanVal(&sportEventId)
-
-			if err != nil {
-				err = fmt.Errorf("新增时判断比赛名称是否重复发生错误，%w", err)
-				logrus.Error(err)
-				return err
-			}
-
-			if found {
-				return fmt.Errorf("指定的比赛 %s 已经存在", param.Name)
-			}
-
 			idSaved, err = db.Save(se, core.Record{
 				se.SportMeetId: param.SportMeetId,
 				se.Name:        param.Name,
@@ -135,25 +117,6 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 				err = fmt.Errorf("比赛#%d 不属于当前运动会#%d", param.Id, sportMeetId)
 				logrus.Error(err)
 				return err
-			}
-
-			found, err = db.From(se).
-				Select(se.Id).
-				Where(goqu.And(
-					se.Id.Neq(param.Id),
-					se.Name.Eq(param.Name),
-				)).
-				Limit(1).
-				ScanStruct(&sportEvent)
-
-			if err != nil {
-				err = fmt.Errorf("更新时判断比赛名称是否重复发生错误，%w", err)
-				logrus.Error(err)
-				return err
-			}
-
-			if found {
-				return fmt.Errorf("指定的比赛 %s 已经存在", param.Name)
 			}
 
 			_, err = db.Update(se, core.Record{

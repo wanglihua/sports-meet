@@ -20,7 +20,10 @@ import (
 
 type SportEventListActionParam struct {
 	core.ListParam
-	Name string `json:"name"`
+	Name   string `json:"name"`
+	Grade  int32  `json:"grade"`
+	Gender int32  `json:"gender"`
+	Type   int32  `json:"type"`
 }
 
 type SportEventListItem struct {
@@ -52,8 +55,11 @@ func (p *SportEventListItem) ColMap() map[string]exp.IdentifierExpression {
 
 type SportEventListActionResult struct {
 	core.ResultMessage
-	SportEventList  []SportEventListItem `json:"sportEventList"`
-	SportEventCount int                  `json:"sportEventCount"`
+	SportEventList  []SportEventListItem         `json:"sportEventList"`
+	SportEventCount int                          `json:"sportEventCount"`
+	GradeList       []domainSport.AthleteGrade   `json:"gradeList"`
+	GenderList      []domainSport.AthleteGender  `json:"genderList"`
+	TypeList        []domainSport.SportEventType `json:"typeList"`
 }
 
 func sportEventListRoute(routerGroup *gin.RouterGroup) {
@@ -102,6 +108,24 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 		var query = db.From(se).
 			Where(se.SportMeetId.Eq(sportMeetId))
 
+		var agd = domainSport.AthleteGrade{}
+		var grade = agd.GetById(param.Grade)
+		if grade != agd.None() {
+			query = query.Where(se.Grade.Eq(param.Grade))
+		}
+
+		var agr = domainSport.AthleteGender{}
+		var gender = agr.GetById(param.Gender)
+		if gender != agr.None() {
+			query = query.Where(se.Gender.Eq(param.Gender))
+		}
+
+		var set = domainSport.SportEventType{}
+		var typ = set.GetById(param.Type)
+		if typ != set.None() {
+			query = query.Where(se.Type.Eq(param.Type))
+		}
+
 		var sportEventCount int
 		_, err = query.
 			Select(goqu.COUNT(exp.Star())).
@@ -149,6 +173,9 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			Message:         "success",
 			SportEventCount: sportEventCount,
 			SportEventList:  sportEventList,
+			GradeList:       domainSport.AthleteGrade{}.GetList(),
+			GenderList:      domainSport.AthleteGender{}.GetList(),
+			TypeList:        domainSport.SportEventType{}.GetList(),
 		})
 
 		return nil
