@@ -1,0 +1,296 @@
+{
+  "id": "5093999",
+  "name": "jcjy_international_trade",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "5340427",
+      "name": "market",
+      "font_class": "market",
+      "unicode": "ea63",
+      "unicode_decimal": 60003
+    },
+    {
+      "icon_id": "9166453",
+      "name": "score",
+      "font_class": "score",
+      "unicode": "e843",
+      "unicode_decimal": 59459
+    },
+    {
+      "icon_id": "12076957",
+      "name": "product",
+      "font_class": "product",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
+      "icon_id": "36077433",
+      "name": "report",
+      "font_class": "report",
+      "unicode": "e64d",
+      "unicode_decimal": 58957
+    },
+    {
+      "icon_id": "47890550",
+      "name": "class",
+      "font_class": "class",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    },
+    {
+      "icon_id": "40252532",
+      "name": "excel-export",
+      "font_class": "excel-export",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "40252533",
+      "name": "excel-import",
+      "font_class": "excel-import",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    },
+    {
+      "icon_id": "12579413",
+      "name": "pause",
+      "font_class": "pause",
+      "unicode": "e755",
+      "unicode_decimal": 59221
+    },
+    {
+      "icon_id": "35072698",
+      "name": "start",
+      "font_class": "start",
+      "unicode": "e64c",
+      "unicode_decimal": 58956
+    },
+    {
+      "icon_id": "22575717",
+      "name": "send-message",
+      "font_class": "send-message",
+      "unicode": "e68d",
+      "unicode_decimal": 59021
+    },
+    {
+      "icon_id": "42265047",
+      "name": "finance",
+      "font_class": "finance",
+      "unicode": "e897",
+      "unicode_decimal": 59543
+    },
+    {
+      "icon_id": "7102823",
+      "name": "agent",
+      "font_class": "agent",
+      "unicode": "e7f6",
+      "unicode_decimal": 59382
+    },
+    {
+      "icon_id": "11441202",
+      "name": "inventory",
+      "font_class": "inventory",
+      "unicode": "e634",
+      "unicode_decimal": 58932
+    },
+    {
+      "icon_id": "16092271",
+      "name": "process",
+      "font_class": "process",
+      "unicode": "e609",
+      "unicode_decimal": 58889
+    },
+    {
+      "icon_id": "37238395",
+      "name": "contract",
+      "font_class": "contract",
+      "unicode": "e612",
+      "unicode_decimal": 58898
+    },
+    {
+      "icon_id": "690954",
+      "name": "company-credit",
+      "font_class": "company-credit",
+      "unicode": "e621",
+      "unicode_decimal": 58913
+    },
+    {
+      "icon_id": "23981129",
+      "name": "company",
+      "font_class": "company",
+      "unicode": "e656",
+      "unicode_decimal": 58966
+    },
+    {
+      "icon_id": "38835266",
+      "name": "exchange-rate",
+      "font_class": "exchange-rate",
+      "unicode": "e763",
+      "unicode_decimal": 59235
+    },
+    {
+      "icon_id": "41939636",
+      "name": "capital",
+      "font_class": "capital",
+      "unicode": "e605",
+      "unicode_decimal": 58885
+    },
+    {
+      "icon_id": "42926916",
+      "name": "bankrupt",
+      "font_class": "bankrupt",
+      "unicode": "e633",
+      "unicode_decimal": 58931
+    },
+    {
+      "icon_id": "5270862",
+      "name": "group",
+      "font_class": "group",
+      "unicode": "e616",
+      "unicode_decimal": 58902
+    },
+    {
+      "icon_id": "27194340",
+      "name": "refresh",
+      "font_class": "refresh",
+      "unicode": "e60b",
+      "unicode_decimal": 58891
+    },
+    {
+      "icon_id": "752572",
+      "name": "cancel",
+      "font_class": "cancel",
+      "unicode": "e64b",
+      "unicode_decimal": 58955
+    },
+    {
+      "icon_id": "34453267",
+      "name": "save",
+      "font_class": "save",
+      "unicode": "e866",
+      "unicode_decimal": 59494
+    },
+    {
+      "icon_id": "7834345",
+      "name": "add",
+      "font_class": "add",
+      "unicode": "e8fe",
+      "unicode_decimal": 59646
+    },
+    {
+      "icon_id": "9207946",
+      "name": "search",
+      "font_class": "search",
+      "unicode": "e651",
+      "unicode_decimal": 58961
+    },
+    {
+      "icon_id": "36737868",
+      "name": "edit",
+      "font_class": "edit",
+      "unicode": "e61e",
+      "unicode_decimal": 58910
+    },
+    {
+      "icon_id": "14680900",
+      "name": "icon-teaching",
+      "font_class": "teaching",
+      "unicode": "e610",
+      "unicode_decimal": 58896
+    },
+    {
+      "icon_id": "577335",
+      "name": "order",
+      "font_class": "order",
+      "unicode": "e737",
+      "unicode_decimal": 59191
+    },
+    {
+      "icon_id": "42230031",
+      "name": "dollar",
+      "font_class": "dollar",
+      "unicode": "e7cf",
+      "unicode_decimal": 59343
+    },
+    {
+      "icon_id": "3729178",
+      "name": "logout",
+      "font_class": "logout",
+      "unicode": "e747",
+      "unicode_decimal": 59207
+    },
+    {
+      "icon_id": "18117344",
+      "name": "password",
+      "font_class": "password",
+      "unicode": "e620",
+      "unicode_decimal": 58912
+    },
+    {
+      "icon_id": "15319926",
+      "name": "home",
+      "font_class": "home",
+      "unicode": "e6f1",
+      "unicode_decimal": 59121
+    },
+    {
+      "icon_id": "10944041",
+      "name": "system-role",
+      "font_class": "system-role",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
+      "icon_id": "1261734",
+      "name": "gears",
+      "font_class": "gears",
+      "unicode": "e68b",
+      "unicode_decimal": 59019
+    },
+    {
+      "icon_id": "1788675",
+      "name": "system-admin-user",
+      "font_class": "system-admin-user",
+      "unicode": "e696",
+      "unicode_decimal": 59030
+    },
+    {
+      "icon_id": "7533283",
+      "name": "system-user",
+      "font_class": "system-user",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "10359987",
+      "name": "system-admin",
+      "font_class": "system-admin",
+      "unicode": "e602",
+      "unicode_decimal": 58882
+    },
+    {
+      "icon_id": "15628550",
+      "name": "action-log",
+      "font_class": "action-log",
+      "unicode": "e6a8",
+      "unicode_decimal": 59048
+    },
+    {
+      "icon_id": "30896630",
+      "name": "system-permission",
+      "font_class": "system-permission",
+      "unicode": "e6ab",
+      "unicode_decimal": 59051
+    },
+    {
+      "icon_id": "32793571",
+      "name": "delete",
+      "font_class": "delete",
+      "unicode": "e61d",
+      "unicode_decimal": 58909
+    }
+  ]
+}

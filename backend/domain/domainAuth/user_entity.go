@@ -1,0 +1,70 @@
+package domainAuth
+
+import (
+	"sport/core"
+
+	"github.com/doug-martin/goqu/v9"
+	"github.com/doug-martin/goqu/v9/exp"
+)
+
+// UserEntity 用户
+type UserEntity struct {
+	Id            int64         `db:"id" json:"id"`                         // 主键id
+	LoginName     string        `db:"login_name" json:"loginName"`          // 登录名
+	UserName      string        `db:"user_name" json:"userName"`            // 用户名
+	Password      string        `db:"password" json:"password"`             // 密码
+	Salt          string        `db:"salt" json:"salt"`                     // 盐
+	LastLoginTime core.DateTime `db:"last_login_time" json:"lastLoginTime"` // 最近登录
+	Status        int32         `db:"status" json:"status"`                 // 状态#type:UserStatus
+	CreateTime    core.DateTime `db:"create_time" json:"createTime"`        // 创建时间
+	UpdateTime    core.DateTime `db:"update_time" json:"updateTime"`        // 更新时间
+}
+
+func (e *UserEntity) GetColMap() map[string]exp.IdentifierExpression {
+	var t = UserTable()
+	return map[string]exp.IdentifierExpression{
+		"id":              t.Id,
+		"login_name":      t.LoginName,
+		"user_name":       t.UserName,
+		"password":        t.Password,
+		"salt":            t.Salt,
+		"last_login_time": t.LastLoginTime,
+		"status":          t.Status,
+		"create_time":     t.CreateTime,
+		"update_time":     t.UpdateTime,
+	}
+}
+
+type TUserTable struct {
+	exp.IdentifierExpression
+
+	Id            exp.IdentifierExpression // 主键id
+	LoginName     exp.IdentifierExpression // 登录名
+	UserName      exp.IdentifierExpression // 用户名
+	Password      exp.IdentifierExpression // 密码
+	Salt          exp.IdentifierExpression // 盐
+	LastLoginTime exp.IdentifierExpression // 最近登录
+	Status        exp.IdentifierExpression // 状态#type:UserStatus
+	CreateTime    exp.IdentifierExpression // 创建时间
+	UpdateTime    exp.IdentifierExpression // 更新时间
+}
+
+func UserTable() TUserTable {
+	var t = goqu.T("tbl_user")
+
+	var table = TUserTable{
+		IdentifierExpression: t,
+
+		Id:            t.Col("id"),
+		LoginName:     t.Col("login_name"),
+		UserName:      t.Col("user_name"),
+		Password:      t.Col("password"),
+		Salt:          t.Col("salt"),
+		LastLoginTime: t.Col("last_login_time"),
+		Status:        t.Col("status"),
+		CreateTime:    t.Col("create_time"),
+		UpdateTime:    t.Col("update_time"),
+	}
+
+	return table
+}

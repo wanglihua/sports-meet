@@ -1,0 +1,10 @@
+*.exe
+*.exe~
+.reasonix
+/backend/vendor
+/backend/logs
+/backend/route/routeStatic/wwwRoot
+/backend/*.7z
+/hd/vendor
+.env.hd
+.codegen_output
