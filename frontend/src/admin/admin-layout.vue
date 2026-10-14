@@ -90,7 +90,7 @@ function connectMqtt() {
             <RouterLink to="/admin" style="text-decoration: none;">
                 <div class="title">
                     <div class="logo"></div>
-                    <div class="text">sport</div>
+                    <div class="text">**高级中学-{{ store.currentSportMeetName }}</div>
                 </div>
             </RouterLink>
             <div class="user">
