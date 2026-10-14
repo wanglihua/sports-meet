@@ -13,6 +13,7 @@ import PassResList from "./admin/auth/pass-res/pass-res-list.vue";
 import UserLoginLogList from "./admin/auth/user-login-log/user-login-log-list.vue";
 import JobList from "./admin/system/job/job-list.vue";
 import SportMeetList from "./admin/sport/sport-meet/sport-meet-list.vue";
+import SportMeetAthleteList from "./admin/sport/sport-meet-athlete/sport-meet-athlete-list.vue";
 
 const routes = [
     {path: "/admin/login", component: Login},
@@ -28,6 +29,7 @@ const routes = [
                     {path: "/admin", component: AdminHome},
                     {path: "/admin/password", component: AdminHomePassword},
                     {path: "/admin/sport/meet", component: SportMeetList},
+                    {path: "/admin/sport/meet/athlete", component: SportMeetAthleteList},
                     {path: "/admin/group", component: GroupList},
                     {path: "/admin/user", component: UserList},
                     {path: "/admin/admin-user", component: AdminUserList},
