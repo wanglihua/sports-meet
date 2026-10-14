@@ -117,8 +117,17 @@ export default {
                 <el-table ref="tblSportMeetList" :data="sportMeetList" size="large" stripe style="width: 100%" @sort-change="sportMeetListSortChange" @row-dblclick="(row) => showSportMeetEdit(row.id)">
                     <el-table-column prop="id" type="selection" width="50" align="center"/>
                     <el-table-column prop="id" type="index" label="序号" width="60" align="center" :index="(index) => (currentPage - 1) * pageSize + index + 1"/>
-                    <el-table-column prop="name" label="名称" width="150"/>
-                    <el-table-column prop="current" label="当前举行" width="150"/>
+                    <el-table-column prop="name" label="名称" width="250"/>
+                    <el-table-column prop="current" label="当前举行" width="150">
+                        <template #default="cell">
+                            <template v-if="cell.row.current === true">
+                                <el-tag type="primary" effect="dark">当前举行中</el-tag>
+                            </template>
+                            <template v-else>
+                                <el-tag type="info" effect="plain">当前未举行</el-tag>
+                            </template>
+                        </template>
+                    </el-table-column>
                     <el-table-column prop="id" label="操作" min-width="200">
                         <template #default="cell">
                             <el-space>

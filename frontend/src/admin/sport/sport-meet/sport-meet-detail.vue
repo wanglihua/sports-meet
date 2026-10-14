@@ -56,7 +56,7 @@ export default {
 </script>
 
 <template>
-    <el-dialog v-model="visible" :title="title" width="620" :draggable="true" :close-on-click-modal="false">
+    <el-dialog v-model="visible" :title="title" width="520" :draggable="true" :close-on-click-modal="false">
         <el-form ref="detailForm" :model="sportMeet" size="large" label-width="80px" label-position="right">
             <el-row :gutter="15">
                 <el-col :span="24">
@@ -65,16 +65,6 @@ export default {
                             :rules="[{required: true, message: '名称不能为空'},{max: 255, message: '名称不能超过255个字符'},]"
                     >
                         <el-input v-model="sportMeet.name" placeholder="名称" maxlength="255"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
-                            label="当前举行" prop="current"
-                            :rules="[{required: true, message: '当前举行不能为空'},]"
-                    >
-                        <el-input v-model="sportMeet.current" placeholder="当前举行" maxlength="0"/>
                     </el-form-item>
                 </el-col>
             </el-row>

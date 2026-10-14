@@ -20,7 +20,7 @@ type SportMeetDetailActionParam struct {
 
 type SportMeetDetailActionResult struct {
 	core.ResultMessage
-    SportMeet SportMeetDetailModel `json:"sportMeet"`
+	SportMeet SportMeetDetailModel `json:"sportMeet"`
 }
 
 func sportMeetDetailRoute(routerGroup *gin.RouterGroup) {
@@ -47,10 +47,10 @@ func sportMeetDetailRoute(routerGroup *gin.RouterGroup) {
 
 		var sportMeet domainSport.SportMeetEntity
 		if param.Id <= 0 {
-			sportMeet = domainSport.SportMeetEntity{ 
-                Id: 0,
-                Name: "",
-                Current: false,
+			sportMeet = domainSport.SportMeetEntity{
+				Id:      0,
+				Name:    "",
+				Current: false,
 			}
 		} else {
 			found, err := db.GetById(sm, param.Id, &sportMeet)
@@ -67,13 +67,12 @@ func sportMeetDetailRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
-			Success:     true,
-			Message:     "success",
-			SportMeet: SportMeetDetailModel{ 
-                Id: sportMeet.Id,
-                Name: sportMeet.Name,
-                Current: sportMeet.Current,
-            },
+			Success: true,
+			Message: "success",
+			SportMeet: SportMeetDetailModel{
+				Id:   sportMeet.Id,
+				Name: sportMeet.Name,
+			},
 		})
 
 		return nil

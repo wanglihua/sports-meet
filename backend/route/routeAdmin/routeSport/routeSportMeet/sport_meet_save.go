@@ -90,7 +90,7 @@ func sportMeetSaveRoute(routerGroup *gin.RouterGroup) {
 
 			idSaved, err = db.Save(sm, core.Record{
 				sm.Name:    param.Name,
-				sm.Current: param.Current,
+				sm.Current: false,
 			})
 
 			if err != nil {
@@ -137,9 +137,8 @@ func sportMeetSaveRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			_, err = db.Update(sm, core.Record{
-				sm.Id:      param.Id,
-				sm.Name:    param.Name,
-				sm.Current: param.Current,
+				sm.Id:   param.Id,
+				sm.Name: param.Name,
 			})
 
 			if err != nil {
