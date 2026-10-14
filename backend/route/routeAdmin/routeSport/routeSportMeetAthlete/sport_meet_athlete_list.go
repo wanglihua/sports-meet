@@ -20,6 +20,7 @@ import (
 
 type SportMeetAthleteListActionParam struct {
 	core.ListParam
+	Code string `json:"code"`
 	Name string `json:"name"`
 }
 
@@ -93,6 +94,11 @@ func sportMeetAthleteListRoute(routerGroup *gin.RouterGroup) {
 		var colAliasList = core.GetColAliasList(colMap)
 
 		var criterionList = make([]exp.Expression, 0)
+
+		param.Code = strings.TrimSpace(param.Code)
+		if param.Code != "" {
+			criterionList = append(criterionList, sma.Code.Eq(param.Code))
+		}
 
 		param.Name = strings.TrimSpace(param.Name)
 		if param.Name != "" {
