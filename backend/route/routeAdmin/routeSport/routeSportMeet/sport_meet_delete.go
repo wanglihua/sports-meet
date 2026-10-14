@@ -74,10 +74,36 @@ func sportMeetDeleteRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		var se = domainSport.SportEventTable()
-		// todo to complete
+		has, err = db.From(se).
+			Select(se.SportMeetId).
+			Where(se.SportMeetId.In(idList)).
+			Limit(1).
+			ScanVal(&meetId)
+		if err != nil {
+			err = fmt.Errorf("获取运动会数据在比赛中引用情况，发生错误：%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		if has {
+			return core.ValidationError("运动会数据在比赛中有引用，不能删除")
+		}
 
 		var sec = domainSport.SportEventScoreTable()
-		// todo to complete
+		has, err = db.From(sec).
+			Select(sec.SportMeetId).
+			Where(sec.SportMeetId.In(idList)).
+			Limit(1).
+			ScanVal(&meetId)
+		if err != nil {
+			err = fmt.Errorf("获取运动会数据在比赛得分中引用情况，发生错误：%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		if has {
+			return core.ValidationError("运动会数据在比赛得分中有引用，不能删除")
+		}
 
 		var sm = domainSport.SportMeetTable()
 
