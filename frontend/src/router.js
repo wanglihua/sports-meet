@@ -11,8 +11,8 @@ import UserList from "./admin/auth/user/user-list.vue";
 import AdminUserList from "./admin/auth/admin-user/admin-user-list.vue";
 import PassResList from "./admin/auth/pass-res/pass-res-list.vue";
 import UserLoginLogList from "./admin/auth/user-login-log/user-login-log-list.vue";
-import WarehouseList from "./admin/storage/warehouse/warehouse-list.vue";
 import JobList from "./admin/system/job/job-list.vue";
+import SportMeetList from "./admin/sport/sport-meet/sport-meet-list.vue";
 
 const routes = [
     {path: "/admin/login", component: Login},
@@ -27,12 +27,12 @@ const routes = [
                     {path: "/", component: AdminHome},
                     {path: "/admin", component: AdminHome},
                     {path: "/admin/password", component: AdminHomePassword},
+                    {path: "/admin/sport/meet", component: SportMeetList},
                     {path: "/admin/group", component: GroupList},
                     {path: "/admin/user", component: UserList},
                     {path: "/admin/admin-user", component: AdminUserList},
                     {path: "/admin/pass-res", component: PassResList},
                     {path: "/admin/user-login-log", component: UserLoginLogList},
-                    {path: "/admin/warehouse", component: WarehouseList},
                     {path: "/admin/job/list", component: JobList},
                 ],
             },

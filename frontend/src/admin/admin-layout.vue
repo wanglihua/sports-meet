@@ -16,7 +16,7 @@ const router = useRouter();
             <RouterLink to="/admin" style="text-decoration: none;">
                 <div class="title">
                     <div class="logo"></div>
-                    <div class="text">**高级中学-{{ store.currentSportMeetName }}</div>
+                    <div class="text">**高级中学 {{ store.currentSportMeetName }}</div>
                 </div>
             </RouterLink>
         </el-header>
@@ -28,7 +28,7 @@ const router = useRouter();
                         :collapse="store.navMenuCollapsed"
                         :router="true"
                 >
-                    <el-menu-item index="storage_warehouse" route="/admin/warehouse">
+                    <el-menu-item index="sport_meet" route="/admin/sport/meet">
                         <i class="iconfont icon-inventory"/>
                         <span>运动会</span>
                     </el-menu-item>
