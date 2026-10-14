@@ -10,6 +10,7 @@ import (
 	"sport/domain/domainSport"
 	"sport/domain/passRes"
 	"sport/route/action"
+	"sport/service/serviceSportMeet"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
@@ -51,9 +52,18 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
+	var sportMeetService = serviceSportMeet.GetSportMeetService()
+
 	routerGroup.POST("sport_event_save", action.Handle(actionConfig, func(c *gin.Context) error {
+		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()
+		if err != nil {
+			err = fmt.Errorf("获取当前举行中运动会Id，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
 		var param = ActionParam{}
-		var err = c.ShouldBindWith(&param, binding.JSON)
+		err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
 			err = fmt.Errorf("数据绑定错误，%w", err)
 			logrus.Error(err)
@@ -103,13 +113,13 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 		} else {
-			var sportEventId int64
+			var sportEvent domainSport.SportEventEntity
 
 			var found, err = db.From(se).
 				Select(se.Id).
 				Where(se.Id.Eq(param.Id)).
 				Limit(1).
-				ScanVal(&sportEventId)
+				ScanStruct(&sportEvent)
 
 			if err != nil {
 				err = fmt.Errorf("按Id判断比赛是否存在发生错误，%w", err)
@@ -121,6 +131,12 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 				return fmt.Errorf("指定的比赛 %d 不存在", param.Id)
 			}
 
+			if sportEvent.SportMeetId != sportMeetId {
+				err = fmt.Errorf("比赛#%d 不属于当前运动会#%d", param.Id, sportMeetId)
+				logrus.Error(err)
+				return err
+			}
+
 			found, err = db.From(se).
 				Select(se.Id).
 				Where(goqu.And(
@@ -128,7 +144,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 					se.Name.Eq(param.Name),
 				)).
 				Limit(1).
-				ScanVal(&sportEventId)
+				ScanStruct(&sportEvent)
 
 			if err != nil {
 				err = fmt.Errorf("更新时判断比赛名称是否重复发生错误，%w", err)

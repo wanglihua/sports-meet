@@ -9,6 +9,7 @@ import (
 	"sport/domain/domainSport"
 	"sport/domain/passRes"
 	"sport/route/action"
+	"sport/service/serviceSportMeet"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -64,9 +65,18 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
+	var sportMeetService = serviceSportMeet.GetSportMeetService()
+
 	routerGroup.POST("sport_event_list", action.Handle(actionConfig, func(c *gin.Context) error {
+		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()
+		if err != nil {
+			err = fmt.Errorf("获取当前举行中运动会Id，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
 		var param ActionParam
-		var err = c.ShouldBindWith(&param, binding.JSON)
+		err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
 			err = fmt.Errorf("数据绑定错误，%w", err)
 			logrus.Error(err)
@@ -89,7 +99,8 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			criterionList = append(criterionList, se.Name.Like("%"+param.Name+"%"))
 		}
 
-		var query = db.From(se)
+		var query = db.From(se).
+			Where(se.SportMeetId.Eq(sportMeetId))
 
 		var sportEventCount int
 		_, err = query.

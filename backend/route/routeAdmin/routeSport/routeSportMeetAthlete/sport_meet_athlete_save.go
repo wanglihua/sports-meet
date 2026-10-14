@@ -10,6 +10,7 @@ import (
 	"sport/domain/domainSport"
 	"sport/domain/passRes"
 	"sport/route/action"
+	"sport/service/serviceSportMeet"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
@@ -62,9 +63,18 @@ func sportMeetAthleteSaveRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
+	var sportMeetService = serviceSportMeet.GetSportMeetService()
+
 	routerGroup.POST("sport_meet_athlete_save", action.Handle(actionConfig, func(c *gin.Context) error {
+		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()
+		if err != nil {
+			err = fmt.Errorf("获取当前举行中运动会Id，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
 		var param = ActionParam{}
-		var err = c.ShouldBindWith(&param, binding.JSON)
+		err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
 			err = fmt.Errorf("数据绑定错误，%w", err)
 			logrus.Error(err)
@@ -85,18 +95,18 @@ func sportMeetAthleteSaveRoute(routerGroup *gin.RouterGroup) {
 			var sportMeetAthleteId int64
 			var found, err = db.From(sma).
 				Select(sma.Id).
-				Where(sma.Name.Eq(param.Name)).
+				Where(sma.Code.Eq(param.Code)).
 				Limit(1).
 				ScanVal(&sportMeetAthleteId)
 
 			if err != nil {
-				err = fmt.Errorf("新增时判断运动员名称是否重复发生错误，%w", err)
+				err = fmt.Errorf("新增时判断运动员号码是否重复发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
 
 			if found {
-				return fmt.Errorf("指定的运动员 %s 已经存在", param.Name)
+				return fmt.Errorf("指定的运动员号码 %s 已经存在", param.Name)
 			}
 
 			idSaved, err = db.Save(sma, core.Record{
@@ -114,13 +124,13 @@ func sportMeetAthleteSaveRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 		} else {
-			var sportMeetAthleteId int64
+			var sportMeetAthlete domainSport.SportMeetAthleteEntity
 
 			var found, err = db.From(sma).
-				Select(sma.Id).
+				Select(goqu.Star()).
 				Where(sma.Id.Eq(param.Id)).
 				Limit(1).
-				ScanVal(&sportMeetAthleteId)
+				ScanStruct(&sportMeetAthlete)
 
 			if err != nil {
 				err = fmt.Errorf("按Id判断运动员是否存在发生错误，%w", err)
@@ -132,17 +142,23 @@ func sportMeetAthleteSaveRoute(routerGroup *gin.RouterGroup) {
 				return fmt.Errorf("指定的运动员 %d 不存在", param.Id)
 			}
 
+			if sportMeetAthlete.SportMeetId != sportMeetId {
+				err = fmt.Errorf("运动员#%d 不属于当前运动会#%d", param.Id, sportMeetId)
+				logrus.Error(err)
+				return err
+			}
+
 			found, err = db.From(sma).
 				Select(sma.Id).
 				Where(goqu.And(
 					sma.Id.Neq(param.Id),
-					sma.Name.Eq(param.Name),
+					sma.Code.Eq(param.Code),
 				)).
 				Limit(1).
-				ScanVal(&sportMeetAthleteId)
+				ScanStruct(&sportMeetAthlete)
 
 			if err != nil {
-				err = fmt.Errorf("更新时判断运动员名称是否重复发生错误，%w", err)
+				err = fmt.Errorf("更新时判断运动员号码是否重复发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
