@@ -13,7 +13,7 @@ CREATE TABLE tbl_sport_meet_athlete
     CONSTRAINT pk_sport_meet_athlete_id PRIMARY KEY (id)
 );
 
-CREATE INDEX ix_sport_meet_athlete_sport_meet_id ON tbl_sport_meet_athlete (sport_meet_id);
+CREATE INDEX ix_sport_meet_athlete_sport_meet_id_code ON tbl_sport_meet_athlete (sport_meet_id, code);
 
 COMMENT ON TABLE tbl_sport_meet_athlete IS '运动员';
 
