@@ -8,7 +8,10 @@
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_group_pass_res.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_pass_res.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_pass_res_cate.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
+    <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_sport_event.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
+    <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_sport_event_score.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_sport_meet.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
+    <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_sport_meet_athlete.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_user.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_user_login_log.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
   </component>

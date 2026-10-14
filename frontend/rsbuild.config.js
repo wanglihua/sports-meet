@@ -56,11 +56,7 @@ export default defineConfig(({env, command, envMode}) => {
             port: 3000,
             printUrls: true,
             proxy: {
-                '/api': 'http://localhost:8081',
-                '/mqtt': {
-                    target: 'http://localhost:8081',
-                    ws: true,
-                },
+                '/api': 'http://localhost:81',
             },
             publicDir: {
                 copyOnBuild: false,
