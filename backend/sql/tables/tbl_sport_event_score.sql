@@ -16,7 +16,20 @@ CREATE TABLE tbl_sport_event_score
     CONSTRAINT pk_sport_event_score_id PRIMARY KEY (id)
 );
 
-
 CREATE INDEX ix_sport_event_score_sport_meet_id ON tbl_sport_event_score (sport_meet_id);
 CREATE INDEX ix_sport_event_score_sport_event_id ON tbl_sport_event_score (sport_event_id);
 
+COMMENT ON TABLE tbl_sport_event_score IS '比赛得分';
+
+COMMENT ON COLUMN tbl_sport_event_score.id IS '主键Id';
+COMMENT ON COLUMN tbl_sport_event_score.sport_meet_id IS '运动会';
+COMMENT ON COLUMN tbl_sport_event_score.sport_event_id IS '比赛';
+COMMENT ON COLUMN tbl_sport_event_score.code IS '号码';
+COMMENT ON COLUMN tbl_sport_event_score.grade IS '年级#type:AthleteGrade';
+COMMENT ON COLUMN tbl_sport_event_score.class_num IS '班级';
+COMMENT ON COLUMN tbl_sport_event_score.gender IS '性别#type:AthleteGender';
+COMMENT ON COLUMN tbl_sport_event_score.name IS '姓名';
+COMMENT ON COLUMN tbl_sport_event_score.score IS '得分';
+COMMENT ON COLUMN tbl_sport_event_score.rank IS '名次';
+COMMENT ON COLUMN tbl_sport_event_score.create_time IS '创建时间';
+COMMENT ON COLUMN tbl_sport_event_score.update_time IS '更新时间';
