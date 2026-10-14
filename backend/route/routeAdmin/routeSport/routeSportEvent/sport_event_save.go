@@ -35,6 +35,21 @@ func (p *SportEventSaveActionParam) Validate() error {
 		return fmt.Errorf("名称不能超过255个字符")
 	}
 
+	var isGradeNone = domainSport.AthleteGrade{}.IsNone(p.Grade)
+	if isGradeNone {
+		return fmt.Errorf("年级不能为空")
+	}
+
+	var isGenderNone = domainSport.AthleteGender{}.IsNone(p.Gender)
+	if isGenderNone {
+		return fmt.Errorf("性别不能为空")
+	}
+
+	var isTypeNone = domainSport.SportEventType{}.IsNone(p.Type)
+	if isTypeNone {
+		return fmt.Errorf("类型不能为空")
+	}
+
 	return nil
 }
 

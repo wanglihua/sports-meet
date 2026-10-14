@@ -20,7 +20,7 @@ const store = reactive({
     },
 
     paginationPageSizes: [10, 15, 20, 30, 50, 100],
-    paginationDefaultPageSize: 15,
+    paginationDefaultPageSize: 30,
     paginationLayout: "total, sizes, prev, pager, next, jumper",
 });
 

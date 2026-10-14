@@ -30,9 +30,12 @@ type SportEventListItem struct {
 	Id          int64         `db:"id" json:"id"`
 	SportMeetId int64         `db:"sport_meet_id" json:"sportMeetId"`
 	Name        string        `db:"name" json:"name"`
-	Grade       int32         `db:"grade" json:"grade"`
-	Gender      int32         `db:"gender" json:"gender"`
-	Type        int32         `db:"type" json:"type"`
+	GradeId     int32         `db:"grade" json:"-"`
+	Grade       string        `db:"-" json:"grade"`
+	GenderId    int32         `db:"gender" json:"-"`
+	Gender      string        `db:"-" json:"gender"`
+	TypeId      int32         `db:"type" json:"-"`
+	Type        string        `db:"-" json:"type"`
 	OrderNum    int32         `db:"order_num" json:"orderNum"`
 	CreateTime  core.DateTime `db:"create_time" json:"createTime"`
 	UpdateTime  core.DateTime `db:"update_time" json:"updateTime"`
@@ -109,20 +112,17 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			Where(se.SportMeetId.Eq(sportMeetId))
 
 		var agd = domainSport.AthleteGrade{}
-		var grade = agd.GetById(param.Grade)
-		if grade != agd.None() {
+		if agd.IsNone(param.Grade) == false {
 			query = query.Where(se.Grade.Eq(param.Grade))
 		}
 
 		var agr = domainSport.AthleteGender{}
-		var gender = agr.GetById(param.Gender)
-		if gender != agr.None() {
+		if agr.IsNone(param.Gender) == false {
 			query = query.Where(se.Gender.Eq(param.Gender))
 		}
 
 		var set = domainSport.SportEventType{}
-		var typ = set.GetById(param.Type)
-		if typ != set.None() {
+		if set.IsNone(param.Type) == false {
 			query = query.Where(se.Type.Eq(param.Type))
 		}
 
@@ -136,7 +136,8 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		var sort = param.GetSort(sportEventListItem, colMap)
+		// var sort = param.GetSort(sportEventListItem, colMap)
+		var sort = se.OrderNum.Asc()
 
 		var sportEventIdList = make([]int64, 0)
 		err = query.
@@ -168,14 +169,21 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
+		for index, _ := range sportEventList {
+			var item = &sportEventList[index]
+			item.Grade = agd.GetById(item.GradeId).Name
+			item.Gender = agr.GetById(item.GenderId).Name
+			item.Type = set.GetById(item.TypeId).Name
+		}
+
 		c.JSON(http.StatusOK, ActionResult{
 			Success:         true,
 			Message:         "success",
 			SportEventCount: sportEventCount,
 			SportEventList:  sportEventList,
-			GradeList:       domainSport.AthleteGrade{}.GetList(),
-			GenderList:      domainSport.AthleteGender{}.GetList(),
-			TypeList:        domainSport.SportEventType{}.GetList(),
+			GradeList:       agd.GetList(),
+			GenderList:      agr.GetList(),
+			TypeList:        set.GetList(),
 		})
 
 		return nil

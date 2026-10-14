@@ -121,15 +121,15 @@ export default {
                 <el-input v-model="nameQuery" style="width: 250px" placeholder="比赛名称查询">
                     <template #prepend>比赛名称</template>
                 </el-input>
-                <el-select v-model="gradeQuery" placeholder="年级" style="width: 120px">
+                <el-select v-model.number="gradeQuery" placeholder="年级" style="width: 120px" @change="loadSportEventList">
                     <el-option :key="0" label="年级查询" :value="0"/>
                     <el-option v-for="item in gradeList" :key="item.id" :label="item.name" :value="item.id"/>
                 </el-select>
-                <el-select v-model="genderQuery" placeholder="性别" style="width: 120px">
+                <el-select v-model.number="genderQuery" placeholder="性别" style="width: 120px" @change="loadSportEventList">
                     <el-option :key="0" label="性别查询" :value="0"/>
                     <el-option v-for="item in genderList" :key="item.id" :label="item.name" :value="item.id"/>
                 </el-select>
-                <el-select v-model="typeQuery" placeholder="类别" style="width: 120px">
+                <el-select v-model.number="typeQuery" placeholder="类别" style="width: 120px" @change="loadSportEventList">
                     <el-option :key="0" label="类别查询" :value="0"/>
                     <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
                 </el-select>
@@ -141,11 +141,11 @@ export default {
                 <el-table ref="tblSportEventList" :data="sportEventList" size="large" stripe style="width: 100%" @sort-change="sportEventListSortChange" @row-dblclick="(row) => showSportEventEdit(row.id)">
                     <el-table-column prop="id" type="selection" width="50" align="center"/>
                     <el-table-column prop="id" type="index" label="序号" width="60" align="center" :index="(index) => (currentPage - 1) * pageSize + index + 1"/>
-                    <el-table-column prop="name" label="名称" width="150"/>
-                    <el-table-column prop="grade" label="年级" width="150"/>
-                    <el-table-column prop="gender" label="性别" width="150"/>
-                    <el-table-column prop="type" label="类型" width="150"/>
-                    <el-table-column prop="orderNum" label="排序号" width="150"/>
+                    <el-table-column prop="name" label="名称" width="200"/>
+                    <el-table-column prop="grade" label="年级" width="100" align="center"/>
+                    <el-table-column prop="gender" label="性别" width="80" align="center"/>
+                    <el-table-column prop="type" label="类型" width="100" align="center"/>
+                    <el-table-column prop="orderNum" label="排序号" width="80" align="center"/>
                     <el-table-column prop="id" label="操作" min-width="200">
                         <template #default="cell">
                             <el-space>

@@ -81,7 +81,7 @@ export default {
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
-                        <el-select v-model="sportEvent.grade" placeholder="年级">
+                        <el-select v-model.number="sportEvent.grade" placeholder="年级">
                             <el-option :key="0" label="年级" :value="0"/>
                             <el-option v-for="item in gradeList" :key="item.id" :label="item.name" :value="item.id"/>
                         </el-select>
@@ -94,7 +94,7 @@ export default {
                             label="性别" prop="gender"
                             :rules="[{required: true, message: '性别不能为空'},]"
                     >
-                        <el-select v-model="sportEvent.gender" placeholder="性别">
+                        <el-select v-model.number="sportEvent.gender" placeholder="性别">
                             <el-option :key="0" label="性别" :value="0"/>
                             <el-option v-for="item in genderList" :key="item.id" :label="item.name" :value="item.id"/>
                         </el-select>
@@ -107,7 +107,7 @@ export default {
                             label="类型" prop="type"
                             :rules="[{required: true, message: '类型不能为空'},]"
                     >
-                        <el-select v-model="sportEvent.type" placeholder="类别">
+                        <el-select v-model.number="sportEvent.type" placeholder="类别">
                             <el-option :key="0" label="类别" :value="0"/>
                             <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
                         </el-select>
@@ -120,7 +120,7 @@ export default {
                             label="排序号" prop="orderNum"
                             :rules="[{required: true, message: '排序号不能为空'},]"
                     >
-                        <el-input v-model="sportEvent.orderNum" type="number" placeholder="排序号"/>
+                        <el-input v-model.number="sportEvent.orderNum" type="number" placeholder="排序号" step="10"/>
                     </el-form-item>
                 </el-col>
             </el-row>
