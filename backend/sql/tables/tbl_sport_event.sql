@@ -13,3 +13,5 @@ CREATE TABLE tbl_sport_event
     CONSTRAINT pk_sport_event_id PRIMARY KEY (id),
     CONSTRAINT fk_sport_meet_event_meet_id FOREIGN KEY (sport_meet_id) REFERENCES tbl_sport_meet (id)
 );
+
+CREATE INDEX ix_sport_event_sport_meet_id ON tbl_sport_event (sport_meet_id);

@@ -12,3 +12,6 @@ CREATE TABLE tbl_sport_meet_athlete
 
     CONSTRAINT pk_sport_meet_athlete_id PRIMARY KEY (id)
 );
+
+CREATE INDEX ix_sport_meet_athlete_sport_meet_id ON tbl_sport_meet_athlete (sport_meet_id);
+
