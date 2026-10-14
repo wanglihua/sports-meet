@@ -12,6 +12,7 @@ export default {
     data() {
         return {
             store,
+            codeQuery: "",
             nameQuery: "",
             currentPage: 1,
             pageSize: store.paginationDefaultPageSize,
@@ -28,6 +29,7 @@ export default {
         loadSportEventScoreList() {
             const that = this;
             post("/api/admin/sport_event_score_list", {
+                code: that.codeQuery,
                 name: that.nameQuery,
                 currentPage: that.currentPage,
                 pageSize: that.pageSize,
@@ -106,6 +108,9 @@ export default {
         </div>
         <div class="page-query">
             <el-space>
+                <el-input v-model="codeQuery" style="width: 280px" placeholder="比赛得分号码查询">
+                    <template #prepend>比赛得分号码</template>
+                </el-input>
                 <el-input v-model="nameQuery" style="width: 280px" placeholder="比赛得分名称查询">
                     <template #prepend>比赛得分名称</template>
                 </el-input>
