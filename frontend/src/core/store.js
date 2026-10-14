@@ -1,8 +1,14 @@
 import {reactive} from 'vue';
+import {postNoErrorHandleNoMask} from "./prelude.js";
 
 // 全局共享状态和一些配置值
 const store = reactive({
-    currentSportMeetName: "",
+    logoTitle: "",
+    loadLogoTitle() {
+        postNoErrorHandleNoMask("/api/admin/logo_title", {}, function (res) {
+            store.logoTitle = res.title;
+        });
+    },
     navMenu: "",
     navMenuCollapsed: false,
 

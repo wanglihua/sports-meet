@@ -79,6 +79,17 @@ export default {
                 });
             });
         },
+        setSportMeetCurrent(id) {
+            const that = this;
+            showConfirm("确实要设置为当前举行中吗？", function () {
+                post("/api/admin/sport_meet_set_current", {
+                    id: id,
+                }, function (res) {
+                    showSuccess(res.message);
+                    that.loadSportMeetList();
+                });
+            });
+        }
     },
 }
 </script>
@@ -106,8 +117,8 @@ export default {
         </div>
         <div class="page-query">
             <el-space>
-                <el-input v-model="nameQuery" style="width: 280px" placeholder="运动会名称查询">
-                    <template #prepend>运动会名称</template>
+                <el-input v-model="nameQuery" style="width: 280px" placeholder="名称查询">
+                    <template #prepend>名称</template>
                 </el-input>
                 <el-button type="default" plain @click="loadSportMeetList"><i class="iconfont icon-search"/>查询</el-button>
             </el-space>
@@ -131,6 +142,9 @@ export default {
                     <el-table-column prop="id" label="操作" min-width="200">
                         <template #default="cell">
                             <el-space>
+                                <template v-if="cell.row.current !== true">
+                                    <el-button size="small" type="primary" plain @click="setSportMeetCurrent(cell.row.id)">设置为当前举行中</el-button>
+                                </template>
                             </el-space>
                         </template>
                     </el-table-column>

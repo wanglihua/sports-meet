@@ -1,5 +1,5 @@
 <script>
-import {post, showSuccess} from "../../../core/prelude.js";
+import {post, showSuccess, store} from "../../../core/prelude.js";
 
 export default {
     name: "sportMeet-detail",
@@ -44,6 +44,7 @@ export default {
             this.$refs.detailForm.validate((valid, fields) => {
                 if (valid === true) {
                     post("/api/admin/sport_meet_save", that.sportMeet, function (res) {
+                        store.loadLogoTitle();
                         showSuccess(res.message);
                         that.hide();
                         that.parent.loadSportMeetList();

@@ -1,12 +1,17 @@
 <script setup>
 import {useRouter} from "vue-router";
 import {store} from '../core/prelude.js';
+import {onMounted} from "vue";
 
 defineOptions({
     name: 'admin-layout',
 });
 
 const router = useRouter();
+
+onMounted(() => {
+    store.loadLogoTitle()
+})
 
 </script>
 
@@ -16,7 +21,7 @@ const router = useRouter();
             <RouterLink to="/admin" style="text-decoration: none;">
                 <div class="title">
                     <div class="logo"></div>
-                    <div class="text">**高级中学 {{ store.currentSportMeetName }}</div>
+                    <div class="text">**高级中学 {{ store.logoTitle }}</div>
                 </div>
             </RouterLink>
         </el-header>
