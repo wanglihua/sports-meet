@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/backend/route/routeAdmin/routeSportMeet/sport_meet_test.go" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
+    <file url="file://$PROJECT_DIR$/backend/route/routeAdmin/routeSport/routeSportMeet/sport_meet_test.go" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
+    <file url="file://$PROJECT_DIR$/backend/route/routeAdmin/routeSport/routeSportMeetAthlete/sport_meet_athlete_test.go" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_admin_user.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_cat.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
     <file url="file://$PROJECT_DIR$/backend/sql/tables/tbl_group.sql" value="de5c6a62-1a57-4a90-9519-510ed5f7acc1" />
