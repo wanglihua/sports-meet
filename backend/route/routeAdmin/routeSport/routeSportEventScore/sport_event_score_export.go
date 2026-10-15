@@ -139,7 +139,46 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			Alignment: &excelize.Alignment{
 				Horizontal: "center",
 			},
+			Font: &excelize.Font{
+				Bold: false,
+				Size: 11,
+			},
 		})
+
+		if err != nil {
+			err = fmt.Errorf("生成Excel样式发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		titleStyle, err := excelFile.NewStyle(&excelize.Style{
+			Border: []excelize.Border{
+				{Type: "left", Color: "000000", Style: 1},
+				{Type: "top", Color: "000000", Style: 1},
+				{Type: "bottom", Color: "000000", Style: 1},
+				{Type: "right", Color: "000000", Style: 1},
+			},
+			Alignment: &excelize.Alignment{
+				Horizontal: "center",
+			},
+			Font: &excelize.Font{
+				Bold: true,
+				Size: 14,
+			},
+		})
+
+		if err != nil {
+			err = fmt.Errorf("生成Excel样式发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		err = excelFile.SetDefaultFont("宋体")
+		if err != nil {
+			err = fmt.Errorf("设置Excel默认字体发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
 
 		var rowHeight float64 = 22
 
@@ -362,6 +401,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s决赛检录单", meet.Name))
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cellBegin, cellEnd, titleStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -737,6 +783,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s成绩公告单", meet.Name))
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cellBegin, cellEnd, titleStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
