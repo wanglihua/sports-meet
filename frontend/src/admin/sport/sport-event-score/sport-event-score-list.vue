@@ -134,13 +134,13 @@ export default {
                 <el-table ref="tblSportEventScoreList" :data="sportEventScoreList" size="large" stripe style="width: 100%" @sort-change="sportEventScoreListSortChange" @row-dblclick="(row) => showSportEventScoreEdit(row.id)">
                     <el-table-column prop="id" type="selection" width="50" align="center"/>
                     <el-table-column prop="id" type="index" label="序号" width="60" align="center" :index="(index) => (currentPage - 1) * pageSize + index + 1"/>
-                    <el-table-column prop="code" label="号码" width="150"/>
-                    <el-table-column prop="grade" label="年级" width="150"/>
-                    <el-table-column prop="classNum" label="班级" width="150"/>
-                    <el-table-column prop="name" label="姓名" width="150"/>
-                    <el-table-column prop="score" label="得分" width="150"/>
-                    <el-table-column prop="rank" label="名次" width="150"/>
-                    <el-table-column prop="id" label="操作" min-width="200">
+                    <el-table-column prop="code" label="号码" width="120" align="center"/>
+                    <el-table-column prop="grade" label="年级" width="80" align="center"/>
+                    <el-table-column prop="classNum" label="班级" width="80" align="center"/>
+                    <el-table-column prop="name" label="姓名" width="120" align="center"/>
+                    <el-table-column prop="score" sortable label="得分" width="100" align="center"/>
+                    <el-table-column prop="rank" sortable label="名次" width="90" align="center"/>
+                    <el-table-column prop="id" label="" min-width="200">
                         <template #default="cell">
                             <el-space>
                             </el-space>

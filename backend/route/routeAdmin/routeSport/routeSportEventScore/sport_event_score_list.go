@@ -28,7 +28,8 @@ type SportEventScoreListActionParam struct {
 type SportEventScoreListItem struct {
 	Id         int64           `db:"id" json:"id"`
 	Code       string          `db:"code" json:"code"`
-	Grade      int32           `db:"grade" json:"grade"`
+	GradeId    int32           `db:"grade" json:"-"`
+	Grade      string          `db:"-" json:"grade"`
 	ClassNum   int32           `db:"class_num" json:"classNum"`
 	Gender     int32           `db:"gender" json:"gender"`
 	Name       string          `db:"name" json:"name"`
@@ -168,6 +169,12 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 			err = fmt.Errorf("获取比赛得分列表发生错误，%w", err)
 			logrus.Error(err)
 			return err
+		}
+
+		var agd = domainSport.AthleteGrade{}
+		for index, _ := range sportEventScoreList {
+			var item = &sportEventScoreList[index]
+			item.Grade = agd.GetById(item.GradeId).Name
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
