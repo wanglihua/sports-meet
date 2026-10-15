@@ -2,6 +2,7 @@ package routeSportEventScore
 
 import (
 	"fmt"
+	"net/url"
 
 	"sport/core"
 	"sport/domain/passRes"
@@ -67,10 +68,11 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 		f.SetActiveSheet(index)
 
 		// 写入下载流
-		filename := "比赛分数录入模板.xlsx"
+		var filename = url.QueryEscape("比赛分数录入模板.xlsx")
 		c.Header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-		c.Header("Content-Disposition", "attachment; filename="+filename)
-		c.Header("File-Name", filename)
+		// c.Header("Content-Disposition", "attachment; filename="+filename)
+		c.Header("Content-Disposition", "attachment; filename*=UTF-8''"+filename)
+		// c.Header("File-Name", filename)
 		c.Header("Content-Transfer-Encoding", "binary")
 		c.Header("Cache-Control", "no-cache")
 

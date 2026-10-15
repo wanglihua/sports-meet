@@ -1,5 +1,5 @@
 <script>
-import {post, showConfirm, showError, showSuccess, store} from "../../../core/prelude.js";
+import {download, post, showConfirm, showError, showSuccess, store} from "../../../core/prelude.js";
 import PageHeader from '../../page-header.vue';
 import SportEventScoreDetail from "./sport-event-score-detail.vue";
 
@@ -101,6 +101,9 @@ export default {
                 });
             });
         },
+        downloadImportTemplate() {
+            download("/api/admin/sport_event_score_import_template", {});
+        }
     },
 }
 </script>
@@ -130,6 +133,7 @@ export default {
                 <el-button type="warning" plain @click="rankSportEventScore()">
                     <i class="iconfont icon-score"/>生成排名
                 </el-button>
+                <el-button type="primary" link @click="downloadImportTemplate()">下载导入模板</el-button>
             </el-space>
         </div>
         <div class="page-query">
