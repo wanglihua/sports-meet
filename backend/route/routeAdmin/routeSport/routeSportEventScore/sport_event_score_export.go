@@ -472,6 +472,35 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 			}
 
+			// 编排记录员
+			cellBegin, err = excel.CellIndexToCode(8, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			cellEnd, err = excel.CellIndexToCode(8, int(num))
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.MergeCell(sheet, cellBegin, cellEnd)
+			if err != nil {
+				err = fmt.Errorf("合并单元格发生错误错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cellBegin, "编排记录员：                                  编排记录长：")
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			var rowCount = 9
 			err = excelFile.SetRowHeight(sheet, 1, rowHeight*1.5)
 			if err != nil {

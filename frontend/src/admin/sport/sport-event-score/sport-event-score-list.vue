@@ -198,6 +198,9 @@ export default {
                     <el-table-column prop="id" label="" min-width="200">
                         <template #default="cell">
                             <el-space>
+                                <el-button type="primary" size="small" plain @click="showSportEventScoreEdit(cell.row.id)">
+                                    <i class="iconfont icon-edit"/>编辑
+                                </el-button>
                             </el-space>
                         </template>
                     </el-table-column>

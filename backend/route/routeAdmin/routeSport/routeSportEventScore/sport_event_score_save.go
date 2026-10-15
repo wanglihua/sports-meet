@@ -14,6 +14,7 @@ import (
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
+	"github.com/shopspring/decimal"
 	"github.com/sirupsen/logrus"
 )
 
@@ -43,6 +44,16 @@ func (p *SportEventScoreSaveActionParam) Validate() error {
 
 	if utf8.RuneCountInString(p.Name) > 255 {
 		return fmt.Errorf("姓名不能超过255个字符")
+	}
+
+	// 班级
+	if p.ClassNum <= 0 {
+		return fmt.Errorf("班级不能为空")
+	}
+
+	// 成绩
+	if p.Score.Compare(decimal.NewFromInt(0)) <= 0 {
+		return fmt.Errorf("成绩不能为空")
 	}
 
 	return nil
