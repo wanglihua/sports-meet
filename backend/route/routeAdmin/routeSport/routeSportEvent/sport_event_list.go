@@ -35,10 +35,13 @@ type SportEventListItem struct {
 	Grade       string        `db:"-" json:"grade"`
 	GenderId    int32         `db:"gender" json:"-"`
 	Gender      string        `db:"-" json:"gender"`
+	GenderTag   string        `db:"-" json:"genderTag"`
 	TypeId      int32         `db:"type" json:"-"`
 	Type        string        `db:"-" json:"type"`
+	TypeTag     string        `db:"-" json:"typeTag"`
 	StageId     int32         `db:"stage" json:"-"`
 	Stage       string        `db:"-" json:"stage"`
+	StageTag    string        `db:"-" json:"stageTag"`
 	OrderNum    int32         `db:"order_num" json:"orderNum"`
 	CreateTime  core.DateTime `db:"create_time" json:"createTime"`
 	UpdateTime  core.DateTime `db:"update_time" json:"updateTime"`
@@ -181,10 +184,21 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 
 		for index, _ := range sportEventList {
 			var item = &sportEventList[index]
-			item.Grade = agd.GetById(item.GradeId).Name
-			item.Gender = agr.GetById(item.GenderId).Name
-			item.Type = set.GetById(item.TypeId).Name
-			item.Stage = ses.GetById(item.StageId).Name
+
+			var grade = agd.GetById(item.GradeId)
+			item.Grade = grade.Name
+
+			var gender = agr.GetById(item.GenderId)
+			item.Gender = gender.Name
+			item.GenderTag = gender.Tag
+
+			var typ = set.GetById(item.TypeId)
+			item.Type = typ.Name
+			item.TypeTag = typ.Tag
+
+			var stage = ses.GetById(item.StageId)
+			item.Stage = stage.Name
+			item.StageTag = stage.Tag
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
