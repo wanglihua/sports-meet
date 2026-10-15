@@ -27,6 +27,7 @@ TRUNCATE TABLE tbl_sport_event CASCADE;
 		Grade:    0,
 		Gender:   0,
 		Type:     0,
+		Stage:    0,
 		OrderNum: 0,
 	}
 
@@ -54,6 +55,7 @@ TRUNCATE TABLE tbl_sport_event CASCADE;
 		Grade:    0,
 		Gender:   0,
 		Type:     0,
+		Stage:    0,
 		OrderNum: 0,
 	}
 

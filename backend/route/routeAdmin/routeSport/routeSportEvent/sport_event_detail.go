@@ -20,10 +20,11 @@ type SportEventDetailActionParam struct {
 
 type SportEventDetailActionResult struct {
 	core.ResultMessage
-	SportEvent SportEventDetailModel        `json:"sportEvent"`
-	GradeList  []domainSport.AthleteGrade   `json:"gradeList"`
-	GenderList []domainSport.AthleteGender  `json:"genderList"`
-	TypeList   []domainSport.SportEventType `json:"typeList"`
+	SportEvent SportEventDetailModel         `json:"sportEvent"`
+	GradeList  []domainSport.AthleteGrade    `json:"gradeList"`
+	GenderList []domainSport.AthleteGender   `json:"genderList"`
+	TypeList   []domainSport.SportEventType  `json:"typeList"`
+	StageList  []domainSport.SportEventStage `json:"stageList"`
 }
 
 func sportEventDetailRoute(routerGroup *gin.RouterGroup) {
@@ -57,6 +58,7 @@ func sportEventDetailRoute(routerGroup *gin.RouterGroup) {
 				Grade:       0,
 				Gender:      0,
 				Type:        0,
+				Stage:       0,
 				OrderNum:    0,
 			}
 		} else {
@@ -82,11 +84,13 @@ func sportEventDetailRoute(routerGroup *gin.RouterGroup) {
 				Grade:    sportEvent.Grade,
 				Gender:   sportEvent.Gender,
 				Type:     sportEvent.Type,
+				Stage:    sportEvent.Stage,
 				OrderNum: sportEvent.OrderNum,
 			},
 			GradeList:  domainSport.AthleteGrade{}.GetList(),
 			GenderList: domainSport.AthleteGender{}.GetList(),
 			TypeList:   domainSport.SportEventType{}.GetList(),
+			StageList:  domainSport.SportEventStage{}.GetList(),
 		})
 
 		return nil

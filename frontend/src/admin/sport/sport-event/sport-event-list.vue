@@ -16,6 +16,7 @@ export default {
             gradeQuery: 0,
             genderQuery: 0,
             typeQuery: 0,
+            stageQuery: 0,
             currentPage: 1,
             pageSize: store.paginationDefaultPageSize,
             sortProp: "",
@@ -25,6 +26,7 @@ export default {
             gradeList: [],
             genderList: [],
             typeList: [],
+            stageList: [],
         };
     },
     created() {
@@ -38,6 +40,7 @@ export default {
                 grade: that.gradeQuery,
                 gender: that.genderQuery,
                 type: that.typeQuery,
+                stage: that.stageQuery,
                 currentPage: that.currentPage,
                 pageSize: that.pageSize,
                 sortProp: that.sortProp,
@@ -48,6 +51,7 @@ export default {
                 that.gradeList = res.gradeList;
                 that.genderList = res.genderList;
                 that.typeList = res.typeList;
+                that.stageList = res.stageList;
             });
         },
         sportEventListSortChange(data) {
@@ -133,6 +137,10 @@ export default {
                     <el-option :key="0" label="类别查询" :value="0"/>
                     <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
                 </el-select>
+                <el-select v-model.number="stageQuery" placeholder="预决赛" style="width: 120px" @change="loadSportEventList">
+                    <el-option :key="0" label="预决赛查询" :value="0"/>
+                    <el-option v-for="item in stageList" :key="item.id" :label="item.name" :value="item.id"/>
+                </el-select>
                 <el-button type="default" plain @click="loadSportEventList"><i class="iconfont icon-search"/>查询</el-button>
             </el-space>
         </div>
@@ -145,6 +153,7 @@ export default {
                     <el-table-column prop="grade" label="年级" width="100" align="center"/>
                     <el-table-column prop="gender" label="性别" width="80" align="center"/>
                     <el-table-column prop="type" label="类型" width="100" align="center"/>
+                    <el-table-column prop="stage" label="预决赛" width="100" align="center"/>
                     <el-table-column prop="orderNum" label="排序号" width="80" align="center"/>
                     <el-table-column prop="id" label="操作" min-width="200">
                         <template #default="cell">

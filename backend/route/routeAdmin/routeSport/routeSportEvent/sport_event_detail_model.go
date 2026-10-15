@@ -6,5 +6,6 @@ type SportEventDetailModel struct {
 	Grade    int32  `json:"grade"`
 	Gender   int32  `json:"gender"`
 	Type     int32  `json:"type"`
+	Stage    int32  `json:"stage"`
 	OrderNum int32  `json:"orderNum"`
 }

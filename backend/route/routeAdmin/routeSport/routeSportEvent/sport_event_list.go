@@ -24,6 +24,7 @@ type SportEventListActionParam struct {
 	Grade  int32  `json:"grade"`
 	Gender int32  `json:"gender"`
 	Type   int32  `json:"type"`
+	Stage  int32  `json:"stage"`
 }
 
 type SportEventListItem struct {
@@ -36,6 +37,8 @@ type SportEventListItem struct {
 	Gender      string        `db:"-" json:"gender"`
 	TypeId      int32         `db:"type" json:"-"`
 	Type        string        `db:"-" json:"type"`
+	StageId     int32         `db:"stage" json:"-"`
+	Stage       string        `db:"-" json:"stage"`
 	OrderNum    int32         `db:"order_num" json:"orderNum"`
 	CreateTime  core.DateTime `db:"create_time" json:"createTime"`
 	UpdateTime  core.DateTime `db:"update_time" json:"updateTime"`
@@ -50,6 +53,7 @@ func (p *SportEventListItem) ColMap() map[string]exp.IdentifierExpression {
 		"grade":         se.Grade,
 		"gender":        se.Gender,
 		"type":          se.Type,
+		"stage":         se.Stage,
 		"order_num":     se.OrderNum,
 		"create_time":   se.CreateTime,
 		"update_time":   se.UpdateTime,
@@ -58,11 +62,12 @@ func (p *SportEventListItem) ColMap() map[string]exp.IdentifierExpression {
 
 type SportEventListActionResult struct {
 	core.ResultMessage
-	SportEventList  []SportEventListItem         `json:"sportEventList"`
-	SportEventCount int                          `json:"sportEventCount"`
-	GradeList       []domainSport.AthleteGrade   `json:"gradeList"`
-	GenderList      []domainSport.AthleteGender  `json:"genderList"`
-	TypeList        []domainSport.SportEventType `json:"typeList"`
+	SportEventList  []SportEventListItem          `json:"sportEventList"`
+	SportEventCount int                           `json:"sportEventCount"`
+	GradeList       []domainSport.AthleteGrade    `json:"gradeList"`
+	GenderList      []domainSport.AthleteGender   `json:"genderList"`
+	TypeList        []domainSport.SportEventType  `json:"typeList"`
+	StageList       []domainSport.SportEventStage `json:"stageList"`
 }
 
 func sportEventListRoute(routerGroup *gin.RouterGroup) {
@@ -126,6 +131,11 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			query = query.Where(se.Type.Eq(param.Type))
 		}
 
+		var ses = domainSport.SportEventStage{}
+		if ses.IsNone(param.Stage) == false {
+			query = query.Where(se.Stage.Eq(param.Stage))
+		}
+
 		var sportEventCount int
 		_, err = query.
 			Select(goqu.COUNT(exp.Star())).
@@ -174,6 +184,7 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			item.Grade = agd.GetById(item.GradeId).Name
 			item.Gender = agr.GetById(item.GenderId).Name
 			item.Type = set.GetById(item.TypeId).Name
+			item.Stage = ses.GetById(item.StageId).Name
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
@@ -184,6 +195,7 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 			GradeList:       agd.GetList(),
 			GenderList:      agr.GetList(),
 			TypeList:        set.GetList(),
+			StageList:       ses.GetList(),
 		})
 
 		return nil

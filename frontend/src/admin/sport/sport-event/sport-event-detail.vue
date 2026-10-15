@@ -15,6 +15,7 @@ export default {
             gradeList: [],
             genderList: [],
             typeList: [],
+            stageList: [],
         };
     },
     methods: {
@@ -39,6 +40,7 @@ export default {
                 that.gradeList = res.gradeList;
                 that.genderList = res.genderList;
                 that.typeList = res.typeList;
+                that.stageList = res.stageList;
             });
         },
         hide() {
@@ -110,6 +112,19 @@ export default {
                         <el-select v-model.number="sportEvent.type" placeholder="类别">
                             <el-option :key="0" label="类别" :value="0"/>
                             <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
+                        </el-select>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="15">
+                <el-col :span="24">
+                    <el-form-item
+                            label="预决赛" prop="stage"
+                            :rules="[{required: true, message: '预决赛不能为空'},]"
+                    >
+                        <el-select v-model.number="sportEvent.stage" placeholder="预决赛">
+                            <el-option :key="0" label="预决赛" :value="0"/>
+                            <el-option v-for="item in stageList" :key="item.id" :label="item.name" :value="item.id"/>
                         </el-select>
                     </el-form-item>
                 </el-col>

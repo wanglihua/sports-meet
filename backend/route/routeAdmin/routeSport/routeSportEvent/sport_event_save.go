@@ -50,6 +50,11 @@ func (p *SportEventSaveActionParam) Validate() error {
 		return fmt.Errorf("类型不能为空")
 	}
 
+	var isStageNone = domainSport.SportEventStage{}.IsNone(p.Stage)
+	if isStageNone {
+		return fmt.Errorf("预决赛不能为空")
+	}
+
 	return nil
 }
 
@@ -102,6 +107,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 				se.Grade:       param.Grade,
 				se.Gender:      param.Gender,
 				se.Type:        param.Type,
+				se.Stage:       param.Stage,
 				se.OrderNum:    param.OrderNum,
 			})
 
@@ -142,6 +148,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 				se.Grade:       param.Grade,
 				se.Gender:      param.Gender,
 				se.Type:        param.Type,
+				se.Stage:       param.Stage,
 				se.OrderNum:    param.OrderNum,
 			})
 
