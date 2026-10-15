@@ -129,6 +129,15 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 		}()
 
+		contentStyle, err := excelFile.NewStyle(&excelize.Style{
+			Border: []excelize.Border{
+				{Type: "left", Color: "000000", Style: 1},
+				{Type: "top", Color: "000000", Style: 1},
+				{Type: "bottom", Color: "000000", Style: 1},
+				{Type: "right", Color: "000000", Style: 1},
+			},
+		})
+
 		var rowHeight float64 = 22
 
 		// 工作表 录入数据
@@ -153,10 +162,24 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			cell = "B1"
 			err = excelFile.SetCellValue(sheet, cell, "年级")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -169,6 +192,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			cell = "D1"
 			err = excelFile.SetCellValue(sheet, cell, "姓名")
 			if err != nil {
@@ -177,10 +207,24 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			cell = "E1"
 			err = excelFile.SetCellValue(sheet, cell, "得分")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -200,10 +244,24 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				cell = fmt.Sprintf("B%d", index+2)
 				err = excelFile.SetCellValue(sheet, cell, gradeName)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
@@ -216,6 +274,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				cell = fmt.Sprintf("D%d", index+2)
 				err = excelFile.SetCellValue(sheet, cell, score.Name)
 				if err != nil {
@@ -224,10 +289,24 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				cell = fmt.Sprintf("E%d", index+2)
 				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
@@ -277,7 +356,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s决赛检录单", sportEvent.Name))
+			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s决赛检录单", meet.Name))
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -366,6 +445,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			// 号码
 			cell, err = excel.CellIndexToCode(3, 0)
 			if err != nil {
@@ -377,6 +463,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			err = excelFile.SetCellValue(sheet, cell, "号码")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -396,6 +489,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			// 姓名
 			cell, err = excel.CellIndexToCode(5, 0)
 			if err != nil {
@@ -411,6 +511,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			// 成绩
 			cell, err = excel.CellIndexToCode(6, 0)
 			if err != nil {
@@ -422,6 +529,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			err = excelFile.SetCellValue(sheet, cell, "成绩")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -442,6 +556,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// 号码
 				cell, err = excel.CellIndexToCode(3, index+1)
 				if err != nil {
@@ -453,6 +574,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				err = excelFile.SetCellValue(sheet, cell, score.Code)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
@@ -472,6 +600,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// 姓名
 				cell, err = excel.CellIndexToCode(5, index+1)
 				if err != nil {
@@ -487,6 +622,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// 成绩
 				cell, err = excel.CellIndexToCode(6, index+1)
 				if err != nil {
@@ -498,6 +640,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
@@ -582,7 +731,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s成绩公告单", sportEvent.Name))
+			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s成绩公告单", meet.Name))
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -655,6 +804,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			// 号码
 			cell, err = excel.CellIndexToCode(3, 0)
 			if err != nil {
@@ -666,6 +822,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			err = excelFile.SetCellValue(sheet, cell, "号码")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -685,6 +848,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			// 姓名
 			cell, err = excel.CellIndexToCode(5, 0)
 			if err != nil {
@@ -700,6 +870,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
 			// 成绩
 			cell, err = excel.CellIndexToCode(6, 0)
 			if err != nil {
@@ -711,6 +888,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			err = excelFile.SetCellValue(sheet, cell, "成绩")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+			if err != nil {
+				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
@@ -731,6 +915,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// 号码
 				cell, err = excel.CellIndexToCode(3, index+1)
 				if err != nil {
@@ -742,6 +933,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				err = excelFile.SetCellValue(sheet, cell, score.Code)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
@@ -761,6 +959,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// 姓名
 				cell, err = excel.CellIndexToCode(5, index+1)
 				if err != nil {
@@ -776,6 +981,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// 成绩
 				cell, err = excel.CellIndexToCode(6, index+1)
 				if err != nil {
@@ -787,6 +999,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
