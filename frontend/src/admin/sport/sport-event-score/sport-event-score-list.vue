@@ -90,6 +90,17 @@ export default {
                 });
             });
         },
+        rankSportEventScore() {
+            const that = this;
+            showConfirm("确实要生成排名吗？", function () {
+                post("/api/admin/sport_event_score_rank", {
+                    eventId: that.eventId,
+                }, function (res) {
+                    showSuccess(res.message);
+                    that.loadSportEventScoreList();
+                });
+            });
+        },
     },
 }
 </script>
@@ -115,6 +126,9 @@ export default {
                 </el-button>
                 <el-button type="danger" plain @click="deleteSportEventScore()">
                     <i class="iconfont icon-delete"/>删除
+                </el-button>
+                <el-button type="warning" plain @click="rankSportEventScore()">
+                    <i class="iconfont icon-score"/>生成排名
                 </el-button>
             </el-space>
         </div>
