@@ -1,6 +1,6 @@
 package core
 
-func NumToChinese(num int) string {
+func NumToChinese(num int32) string {
 	if num == 1 {
 		return "一"
 	}

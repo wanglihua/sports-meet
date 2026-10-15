@@ -3,28 +3,32 @@ package domainSport
 import "strings"
 
 type AthleteGrade struct {
-	Id   int32  `json:"id"`
-	Name string `json:"name"`
+	Id    int32  `json:"id"`
+	Name  string `json:"name"`
+	Alias string `json:"alias"`
 }
 
 func (ag AthleteGrade) One() AthleteGrade {
 	return AthleteGrade{
-		Id:   100,
-		Name: "高一",
+		Id:    100,
+		Name:  "高一",
+		Alias: "一",
 	}
 }
 
 func (ag AthleteGrade) Two() AthleteGrade {
 	return AthleteGrade{
-		Id:   200,
-		Name: "高二",
+		Id:    200,
+		Name:  "高二",
+		Alias: "二",
 	}
 }
 
 func (ag AthleteGrade) Three() AthleteGrade {
 	return AthleteGrade{
-		Id:   300,
-		Name: "高三",
+		Id:    300,
+		Name:  "高三",
+		Alias: "三",
 	}
 }
 
@@ -60,7 +64,7 @@ func (ag AthleteGrade) GetByName(name string) AthleteGrade {
 	}
 
 	for _, s := range ag.GetList() {
-		if s.Name == name || strings.HasSuffix(s.Name, name) {
+		if s.Name == name || s.Alias == name {
 			return s
 		}
 	}

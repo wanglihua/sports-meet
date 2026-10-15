@@ -5,9 +5,11 @@ import (
 	"net/url"
 
 	"sport/core"
+	"sport/core/excel"
 	"sport/domain/domainSport"
 	"sport/domain/passRes"
 	"sport/route/action"
+	"sport/service/serviceSportEventScore"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
@@ -41,6 +43,8 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
+	var sportEventScoreService = serviceSportEventScore.GetSportEventScoreService()
+
 	routerGroup.POST("sport_event_score_export", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
@@ -57,6 +61,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
+		var sm = domainSport.SportMeetTable()
 		var se = domainSport.SportEventTable()
 		var sec = domainSport.SportEventScoreTable()
 
@@ -70,11 +75,35 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 		if !has {
 			err = core.ValidationError(fmt.Sprintf("指定的比赛信息#%d不存在", param.EventId))
+			return err
+		}
+
+		var meetId = sportEvent.SportMeetId
+		var meet domainSport.SportMeetEntity
+		has, err = db.GetById(sm, meetId, &meet)
+		if err != nil {
+			err = fmt.Errorf("按id获取运动会记录发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade).Name
+		if !has {
+			err = fmt.Errorf("指定的运动会记录#%d不存在", meetId)
+			logrus.Error(err)
+			return err
+		}
+
+		err = sportEventScoreService.Rank(param.EventId)
+		if err != nil {
+			err = fmt.Errorf("生成排名时发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade)
+		var gradeName = grade.Name
+		var gradeAlias = grade.Alias
+
 		var gender = domainSport.AthleteGender{}.GetById(sportEvent.Gender).Name
 		var stage = domainSport.SportEventStage{}.GetById(sportEvent.Stage).Name
 
@@ -89,8 +118,8 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 		// 工作表 录入数据
 		{
-			var sheetName = "录入数据"
-			index, err := excelFile.NewSheet(sheetName)
+			var sheet = "录入数据"
+			index, err := excelFile.NewSheet(sheet)
 			if err != nil {
 				err = fmt.Errorf("创建Excel工作表，发生错误，%w", err)
 				logrus.Error(err)
@@ -102,7 +131,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 			// 标题
 			var cell = "A1"
-			err = excelFile.SetCellValue(sheetName, cell, "号码")
+			err = excelFile.SetCellValue(sheet, cell, "号码")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -110,7 +139,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			cell = "B1"
-			err = excelFile.SetCellValue(sheetName, cell, "年级")
+			err = excelFile.SetCellValue(sheet, cell, "年级")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -118,7 +147,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			cell = "C1"
-			err = excelFile.SetCellValue(sheetName, cell, "班级")
+			err = excelFile.SetCellValue(sheet, cell, "班级")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -126,7 +155,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			cell = "D1"
-			err = excelFile.SetCellValue(sheetName, cell, "姓名")
+			err = excelFile.SetCellValue(sheet, cell, "姓名")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -134,7 +163,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			cell = "E1"
-			err = excelFile.SetCellValue(sheetName, cell, "得分")
+			err = excelFile.SetCellValue(sheet, cell, "得分")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -155,7 +184,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 			for index, score := range scoreList {
 				cell = fmt.Sprintf("A%d", index+2)
-				err = excelFile.SetCellValue(sheetName, cell, score.Code)
+				err = excelFile.SetCellValue(sheet, cell, score.Code)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
@@ -163,7 +192,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				cell = fmt.Sprintf("B%d", index+2)
-				err = excelFile.SetCellValue(sheetName, cell, grade)
+				err = excelFile.SetCellValue(sheet, cell, gradeName)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
@@ -171,7 +200,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				cell = fmt.Sprintf("C%d", index+2)
-				err = excelFile.SetCellValue(sheetName, cell, score.ClassNum)
+				err = excelFile.SetCellValue(sheet, cell, score.ClassNum)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
@@ -179,7 +208,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				cell = fmt.Sprintf("D%d", index+2)
-				err = excelFile.SetCellValue(sheetName, cell, score.Name)
+				err = excelFile.SetCellValue(sheet, cell, score.Name)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
@@ -187,7 +216,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				cell = fmt.Sprintf("E%d", index+2)
-				err = excelFile.SetCellValue(sheetName, cell, score.Score.InexactFloat64())
+				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
@@ -198,7 +227,261 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			var rowCount = len(scoreList) + 1
 
 			for rowIndex := range rowCount {
-				err = excelFile.SetRowHeight(sheetName, rowIndex+1, rowHeight)
+				err = excelFile.SetRowHeight(sheet, rowIndex+1, rowHeight)
+				if err != nil {
+					err = fmt.Errorf("设置行高发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			}
+		}
+
+		// 工作表 成绩公告
+		{
+			var sheet = "成绩公告"
+			_, err := excelFile.NewSheet(sheet)
+			if err != nil {
+				err = fmt.Errorf("创建Excel工作表，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			var num uint = 8 // 取前8名， 可能长跑的时候不一样一些
+
+			// 标题
+			cellBegin, err := excel.CellIndexToCode(0, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			cellEnd, err := excel.CellIndexToCode(0, int(num))
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.MergeCell(sheet, cellBegin, cellEnd)
+			if err != nil {
+				err = fmt.Errorf("合并单元格发生错误错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("**高级中学%s成绩公告单", sportEvent.Name))
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 比赛名称
+			cellBegin, err = excel.CellIndexToCode(1, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			cellEnd, err = excel.CellIndexToCode(1, int(num))
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.MergeCell(sheet, cellBegin, cellEnd)
+			if err != nil {
+				err = fmt.Errorf("合并单元格发生错误错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("%s%s%s", gradeName, gender, sportEvent.Name))
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 数据
+			var scoreList = make([]domainSport.SportEventScoreEntity, 0)
+			err = db.From(sec).
+				Select(goqu.Star()).
+				Where(sec.SportEventId.Eq(param.EventId)).
+				Order(sec.Rank.Asc()).
+				Limit(num).
+				ScanStructs(&scoreList)
+			if err != nil {
+				err = fmt.Errorf("查询比赛分数列表，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 名次
+			cell, err := excel.CellIndexToCode(2, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cell, "名次")
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 号码
+			cell, err = excel.CellIndexToCode(3, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cell, "号码")
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 单位
+			cell, err = excel.CellIndexToCode(4, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cell, "单位")
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 姓名
+			cell, err = excel.CellIndexToCode(5, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cell, "姓名")
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 成绩
+			cell, err = excel.CellIndexToCode(6, 0)
+			if err != nil {
+				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			err = excelFile.SetCellValue(sheet, cell, "成绩")
+			if err != nil {
+				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			for index, score := range scoreList {
+				// 名次
+				cell, err = excel.CellIndexToCode(2, index+1)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("第%s名", core.NumToChinese(score.Rank)))
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 号码
+				cell, err = excel.CellIndexToCode(3, index+1)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, score.Code)
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 单位
+				cell, err = excel.CellIndexToCode(4, index+1)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("%s%d", gradeAlias, score.ClassNum))
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 姓名
+				cell, err = excel.CellIndexToCode(5, index+1)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, score.Name)
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 成绩
+				cell, err = excel.CellIndexToCode(6, index+1)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			}
+
+			var rowCount = 9
+			err = excelFile.SetRowHeight(sheet, 1, rowHeight*1.5)
+			if err != nil {
+				err = fmt.Errorf("设置行高发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			for rowIndex := range rowCount {
+				err = excelFile.SetRowHeight(sheet, rowIndex+1, rowHeight)
 				if err != nil {
 					err = fmt.Errorf("设置行高发生错误，%w", err)
 					logrus.Error(err)
@@ -215,7 +498,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		// 写入下载流
-		var filename = url.QueryEscape(fmt.Sprintf("%s_%s_%s_%s比赛数据导出.xlsx", grade, gender, sportEvent.Name, stage))
+		var filename = url.QueryEscape(fmt.Sprintf("%s_%s_%s_%s比赛数据导出.xlsx", gradeName, gender, sportEvent.Name, stage))
 		c.Header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 		c.Header("Content-Disposition", "attachment; filename*=UTF-8''"+filename)
 		c.Header("Content-Transfer-Encoding", "binary")
