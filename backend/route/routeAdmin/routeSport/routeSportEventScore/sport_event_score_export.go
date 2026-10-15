@@ -3,6 +3,7 @@ package routeSportEventScore
 import (
 	"fmt"
 	"net/url"
+	"slices"
 
 	"sport/core"
 	"sport/core/excel"
@@ -100,6 +101,20 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
+		// 数据
+		var scoreList = make([]domainSport.SportEventScoreEntity, 0)
+		err = db.From(sec).
+			Select(goqu.Star()).
+			Where(sec.SportEventId.Eq(param.EventId)).
+			ScanStructs(&scoreList)
+		if err != nil {
+			err = fmt.Errorf("查询比赛分数列表，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		var numLimit uint = 8 // 取前8名， 可能长跑的时候不一样一些
+
 		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade)
 		var gradeName = grade.Name
 		var gradeAlias = grade.Alias
@@ -170,19 +185,13 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			// 数据
-			var scoreList = make([]domainSport.SportEventScoreEntity, 0)
-			err = db.From(sec).
-				Select(goqu.Star()).
-				Where(sec.SportEventId.Eq(param.EventId)).
-				ScanStructs(&scoreList)
-			if err != nil {
-				err = fmt.Errorf("查询比赛分数列表，发生错误，%w", err)
-				logrus.Error(err)
-				return err
+			// 复制数据
+			var sheetScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+			for index, score := range scoreList {
+				sheetScoreList[index] = score
 			}
 
-			for index, score := range scoreList {
+			for index, score := range sheetScoreList {
 				cell = fmt.Sprintf("A%d", index+2)
 				err = excelFile.SetCellValue(sheet, cell, score.Code)
 				if err != nil {
@@ -224,7 +233,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 			}
 
-			var rowCount = len(scoreList) + 1
+			var rowCount = len(sheetScoreList) + 1
 
 			for rowIndex := range rowCount {
 				err = excelFile.SetRowHeight(sheet, rowIndex+1, rowHeight)
@@ -246,8 +255,6 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			var num uint = 8 // 取前8名， 可能长跑的时候不一样一些
-
 			// 标题
 			cellBegin, err := excel.CellIndexToCode(0, 0)
 			if err != nil {
@@ -256,7 +263,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cellEnd, err := excel.CellIndexToCode(0, int(num))
+			cellEnd, err := excel.CellIndexToCode(0, int(numLimit))
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
 				logrus.Error(err)
@@ -285,7 +292,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cellEnd, err = excel.CellIndexToCode(1, int(num))
+			cellEnd, err = excel.CellIndexToCode(1, int(numLimit))
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
 				logrus.Error(err)
@@ -307,32 +314,40 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			// 数据
-			var scoreList = make([]domainSport.SportEventScoreEntity, 0)
-			err = db.From(sec).
-				Select(goqu.Star()).
-				Where(sec.SportEventId.Eq(param.EventId)).
-				Order(sec.Rank.Asc()).
-				Limit(num).
-				ScanStructs(&scoreList)
-			if err != nil {
-				err = fmt.Errorf("查询比赛分数列表，发生错误，%w", err)
-				logrus.Error(err)
-				return err
+			var sheetScoreCount = int(numLimit)
+			if len(scoreList) < int(numLimit) {
+				sheetScoreCount = len(scoreList)
 			}
 
-			if len(scoreList) >= 8 {
-				var scoreTempList = make([]domainSport.SportEventScoreEntity, 8)
-				scoreTempList[0] = scoreList[3]
-				scoreTempList[1] = scoreList[4]
-				scoreTempList[2] = scoreList[2]
-				scoreTempList[3] = scoreList[5]
-				scoreTempList[4] = scoreList[1]
-				scoreTempList[5] = scoreList[6]
-				scoreTempList[6] = scoreList[0]
-				scoreTempList[7] = scoreList[7]
+			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
+			{
+				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+				for index, score := range scoreList {
+					tempScoreList[index] = score
+				}
+
+				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+					return int(a.Rank - b.Rank)
+				})
+
+				for index, _ := range sheetScoreList {
+					sheetScoreList[index] = tempScoreList[index]
+				}
+			}
+
+			if len(sheetScoreList) >= 8 {
+				var tempScoreList = make([]domainSport.SportEventScoreEntity, 8)
+				tempScoreList[0] = sheetScoreList[3]
+				tempScoreList[1] = sheetScoreList[4]
+				tempScoreList[2] = sheetScoreList[2]
+				tempScoreList[3] = sheetScoreList[5]
+				tempScoreList[4] = sheetScoreList[1]
+				tempScoreList[5] = sheetScoreList[6]
+				tempScoreList[6] = sheetScoreList[0]
+				tempScoreList[7] = sheetScoreList[7]
 
 				for index := range 8 {
-					scoreList[index] = scoreTempList[index]
+					sheetScoreList[index] = tempScoreList[index]
 				}
 			}
 
@@ -411,7 +426,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			for index, score := range scoreList {
+			for index, score := range sheetScoreList {
 				// 道次
 				cell, err = excel.CellIndexToCode(2, index+1)
 				if err != nil {
@@ -496,7 +511,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cellEnd, err = excel.CellIndexToCode(8, int(num))
+			cellEnd, err = excel.CellIndexToCode(8, int(numLimit))
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
 				logrus.Error(err)
@@ -545,8 +560,6 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			var num uint = 8 // 取前8名， 可能长跑的时候不一样一些
-
 			// 标题
 			cellBegin, err := excel.CellIndexToCode(0, 0)
 			if err != nil {
@@ -555,7 +568,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cellEnd, err := excel.CellIndexToCode(0, int(num))
+			cellEnd, err := excel.CellIndexToCode(0, int(numLimit))
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
 				logrus.Error(err)
@@ -584,7 +597,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cellEnd, err = excel.CellIndexToCode(1, int(num))
+			cellEnd, err = excel.CellIndexToCode(1, int(numLimit))
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
 				logrus.Error(err)
@@ -606,17 +619,25 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			// 数据
-			var scoreList = make([]domainSport.SportEventScoreEntity, 0)
-			err = db.From(sec).
-				Select(goqu.Star()).
-				Where(sec.SportEventId.Eq(param.EventId)).
-				Order(sec.Rank.Asc()).
-				Limit(num).
-				ScanStructs(&scoreList)
-			if err != nil {
-				err = fmt.Errorf("查询比赛分数列表，发生错误，%w", err)
-				logrus.Error(err)
-				return err
+			var sheetScoreCount = int(numLimit)
+			if len(scoreList) < int(numLimit) {
+				sheetScoreCount = len(scoreList)
+			}
+
+			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
+			{
+				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+				for index, score := range scoreList {
+					tempScoreList[index] = score
+				}
+
+				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+					return int(a.Rank - b.Rank)
+				})
+
+				for index, _ := range sheetScoreList {
+					sheetScoreList[index] = tempScoreList[index]
+				}
 			}
 
 			// 名次
@@ -694,7 +715,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			for index, score := range scoreList {
+			for index, score := range sheetScoreList {
 				// 名次
 				cell, err = excel.CellIndexToCode(2, index+1)
 				if err != nil {
@@ -779,7 +800,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cellEnd, err = excel.CellIndexToCode(8, int(num))
+			cellEnd, err = excel.CellIndexToCode(8, int(numLimit))
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
 				logrus.Error(err)
