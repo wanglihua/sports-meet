@@ -71,7 +71,29 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 		})
 	}
 
-	
+	// 列表已按成绩排好序，名次从 1 开始。
+	// 若相邻两条成绩相同，则名次相同，且占用相同的名次位（如 1、1、3）。
+	var rank int32
+	for i := range eventScoreList {
+		if i == 0 || eventScoreList[i].Score.Compare(eventScoreList[i-1].Score) != 0 {
+			rank = int32(i + 1)
+		}
+
+		if eventScoreList[i].Rank == rank {
+			continue
+		}
+
+		_, err = db.Update(sec, core.Record{
+			sec.Id:   eventScoreList[i].Id,
+			sec.Rank: rank,
+		})
+
+		if err != nil {
+			err = fmt.Errorf("更新比赛成绩#%d的名次，发生错误，%w", eventScoreList[i].Id, err)
+			logrus.Error(err)
+			return err
+		}
+	}
 
 	return nil
 }
