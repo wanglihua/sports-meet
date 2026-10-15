@@ -1,5 +1,16 @@
 package serviceSportEventScore
 
+import (
+	"fmt"
+	"slices"
+
+	"sport/core"
+	"sport/domain/domainSport"
+
+	"github.com/doug-martin/goqu/v9"
+	"github.com/sirupsen/logrus"
+)
+
 type SportEventScoreService interface {
 	Rank(eventId int64) error
 }
@@ -15,6 +26,52 @@ var _ SportEventScoreService = (*SportEventScoreServiceImpl)(nil)
 type SportEventScoreServiceImpl struct{}
 
 func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
+	var db = core.GetDb()
+
+	var se = domainSport.SportEventTable()
+	var sportEvent domainSport.SportEventEntity
+	has, err := db.GetById(se, eventId, &sportEvent)
+	if err != nil {
+		err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
+		logrus.Error(err)
+		return err
+	}
+
+	if !has {
+		err = core.ValidationError(fmt.Sprintf("指定的比赛信息#%d不存在", eventId))
+		logrus.Error(err)
+		return err
+	}
+
+	var sec = domainSport.SportEventScoreTable()
+
+	var eventScoreList []domainSport.SportEventScoreEntity
+	err = db.From(sec).
+		Select(goqu.Star()).
+		Where(sec.SportEventId.Eq(eventId)).
+		ScanStructs(&eventScoreList)
+	if err != nil {
+		err = fmt.Errorf("获取比赛成绩列表，发生错误，%w", err)
+		logrus.Error(err)
+		return err
+	}
+
+	var set = domainSport.SportEventType{}
+	var typ = set.GetById(sportEvent.Type)
+
+	if typ == set.Track() {
+		// 得分越低，名词越高
+		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+			return -a.Score.Compare(b.Score)
+		})
+	} else {
+		// 得分越高，名词越高
+		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+			return a.Score.Compare(b.Score)
+		})
+	}
+
+	
 
 	return nil
 }
