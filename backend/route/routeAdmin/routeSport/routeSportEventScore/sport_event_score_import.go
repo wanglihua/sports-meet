@@ -13,7 +13,6 @@ import (
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
-	"github.com/gin-gonic/gin/binding"
 	"github.com/shopspring/decimal"
 	"github.com/sirupsen/logrus"
 
@@ -21,7 +20,7 @@ import (
 )
 
 type SportEventScoreImportActionParam struct {
-	EventId int64 `json:"eventId"`
+	EventId int64 `form:"eventId" json:"eventId"`
 }
 
 func (p *SportEventScoreImportActionParam) Validate() error {
@@ -47,7 +46,7 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 
 	routerGroup.POST("sport_event_score_import", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
-		var err = c.ShouldBindWith(&param, binding.JSON)
+		var err = c.Bind(&param)
 		if err != nil {
 			err = fmt.Errorf("数据绑定错误，%w", err)
 			logrus.Error(err)
@@ -154,6 +153,8 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			var score domainSport.SportEventScoreEntity
+
 			var rowComplete = false
 
 			for index, value := range row {
@@ -165,8 +166,6 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				var current = -1
-
-				var score domainSport.SportEventScoreEntity
 
 				// 号码
 				current++
@@ -232,9 +231,9 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 
 					score.Score = decimal.NewFromFloat(scoreNum)
 				}
-
-				scoreList = append(scoreList, score)
 			}
+
+			scoreList = append(scoreList, score)
 
 			if rowComplete {
 				break
