@@ -38,10 +38,12 @@ onMounted(() => {
                         <span>比赛</span>
                     </el-menu-item>
 
+                    <!--
                     <el-menu-item index="sport_meet_athlete" route="/admin/sport/meet/athlete">
                         <i class="iconfont icon-inventory"/>
                         <span>运动员</span>
                     </el-menu-item>
+                    -->
 
                     <el-menu-item index="sport_meet" route="/admin/sport/meet">
                         <i class="iconfont icon-inventory"/>
