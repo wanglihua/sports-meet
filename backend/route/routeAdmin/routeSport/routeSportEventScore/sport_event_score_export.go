@@ -85,6 +85,8 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 		}()
 
+		var rowHeight float64 = 22
+
 		// 工作表1
 		{
 			var sheetName = "录入数据"
@@ -99,35 +101,40 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			excelFile.SetActiveSheet(index)
 
 			// 标题
-			err = excelFile.SetCellValue(sheetName, "A1", "号码")
+			var cell = "A1"
+			err = excelFile.SetCellValue(sheetName, cell, "号码")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheetName, "B1", "年级")
+			cell = "B1"
+			err = excelFile.SetCellValue(sheetName, cell, "年级")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheetName, "C1", "班级")
+			cell = "C1"
+			err = excelFile.SetCellValue(sheetName, cell, "班级")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheetName, "D1", "姓名")
+			cell = "D1"
+			err = excelFile.SetCellValue(sheetName, cell, "姓名")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheetName, "E1", "得分")
+			cell = "E1"
+			err = excelFile.SetCellValue(sheetName, cell, "得分")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -147,41 +154,64 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			for index, score := range scoreList {
-				err = excelFile.SetCellValue(sheetName, fmt.Sprintf("A%d", index+2), score.Code)
+				cell = fmt.Sprintf("A%d", index+2)
+				err = excelFile.SetCellValue(sheetName, cell, score.Code)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
 
-				err = excelFile.SetCellValue(sheetName, fmt.Sprintf("B%d", index+2), grade)
+				cell = fmt.Sprintf("B%d", index+2)
+				err = excelFile.SetCellValue(sheetName, cell, grade)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
 
-				err = excelFile.SetCellValue(sheetName, fmt.Sprintf("C%d", index+2), score.ClassNum)
+				cell = fmt.Sprintf("C%d", index+2)
+				err = excelFile.SetCellValue(sheetName, cell, score.ClassNum)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
 
-				err = excelFile.SetCellValue(sheetName, fmt.Sprintf("D%d", index+2), score.Name)
+				cell = fmt.Sprintf("D%d", index+2)
+				err = excelFile.SetCellValue(sheetName, cell, score.Name)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
 
-				err = excelFile.SetCellValue(sheetName, fmt.Sprintf("D%d", index+2), score.Score.InexactFloat64())
+				cell = fmt.Sprintf("E%d", index+2)
+				err = excelFile.SetCellValue(sheetName, cell, score.Score.InexactFloat64())
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
 					return err
 				}
 			}
+
+			var rowCount = len(scoreList) + 1
+
+			for rowIndex := range rowCount {
+				err = excelFile.SetRowHeight(sheetName, rowIndex+1, rowHeight)
+				if err != nil {
+					err = fmt.Errorf("设置行高发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			}
+		}
+
+		err = excelFile.DeleteSheet("Sheet1")
+		if err != nil {
+			err = fmt.Errorf("移除工作表时，发生错误，%w", err)
+			logrus.Error(err)
+			return err
 		}
 
 		// 写入下载流

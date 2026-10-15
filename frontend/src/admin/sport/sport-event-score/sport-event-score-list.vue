@@ -119,6 +119,12 @@ export default {
         importError() {
             showError("上传失败，请检查文件后重试");
         },
+        exportData() {
+            const that = this;
+            download("/api/admin/sport_event_score_export", {
+                eventId: that.eventId,
+            });
+        },
     },
 }
 </script>
@@ -161,6 +167,9 @@ export default {
                         <i class="iconfont icon-excel-import"/>导入
                     </el-button>
                 </el-upload>
+                <el-button type="success" plain @click="exportData()">
+                    <i class="iconfont icon-excel-export"/>导出
+                </el-button>
                 <el-button type="primary" link @click="downloadImportTemplate()">下载导入模板</el-button>
             </el-space>
         </div>
