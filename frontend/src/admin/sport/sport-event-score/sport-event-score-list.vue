@@ -102,7 +102,10 @@ export default {
             });
         },
         downloadImportTemplate() {
-            download("/api/admin/sport_event_score_import_template", {});
+            const that = this;
+            download("/api/admin/sport_event_score_import_template", {
+                eventId: that.eventId,
+            });
         }
     },
 }
