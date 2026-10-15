@@ -336,7 +336,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 			}
 
-			// 名次
+			// 道次
 			cell, err := excel.CellIndexToCode(2, 0)
 			if err != nil {
 				err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
@@ -344,7 +344,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			err = excelFile.SetCellValue(sheet, cell, "名次")
+			err = excelFile.SetCellValue(sheet, cell, "道次")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 				logrus.Error(err)
@@ -412,7 +412,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			for index, score := range scoreList {
-				// 名次
+				// 道次
 				cell, err = excel.CellIndexToCode(2, index+1)
 				if err != nil {
 					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
@@ -420,7 +420,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
-				err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("第%s名", core.NumToChinese(score.Rank)))
+				err = excelFile.SetCellValue(sheet, cell, core.NumToChinese(int32(index+1)))
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
