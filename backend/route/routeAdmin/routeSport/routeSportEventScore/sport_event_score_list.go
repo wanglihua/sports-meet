@@ -80,8 +80,7 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		if param.EventId <= 0 {
-			err = fmt.Errorf("比赛Id不能为空")
-			logrus.Error(err)
+			err = core.ValidationError("比赛Id不能为空")
 			return err
 		}
 

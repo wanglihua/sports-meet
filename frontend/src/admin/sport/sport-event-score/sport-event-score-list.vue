@@ -56,7 +56,7 @@ export default {
             this.loadSportEventScoreList();
         },
         showSportEventScoreAdd() {
-            this.$refs.sportEventScoreDetail.show(0);
+            this.$refs.sportEventScoreDetail.show(this.eventId, 0);
         },
         showSportEventScoreEdit(id) {
             if (!id) {
@@ -69,7 +69,7 @@ export default {
                 id = selRows[0].id;
             }
 
-            this.$refs.sportEventScoreDetail.show(id);
+            this.$refs.sportEventScoreDetail.show(this.eventId, id);
         },
         deleteSportEventScore() {
             const selRows = this.$refs.tblSportEventScoreList.getSelectionRows();
@@ -97,7 +97,7 @@ export default {
 <template>
     <page-header menu="sport_event">
         <el-breadcrumb-item to="/admin/sport/event">比赛</el-breadcrumb-item>
-        <el-breadcrumb-item >{{ eventTitle }}</el-breadcrumb-item>
+        <el-breadcrumb-item>{{ eventTitle }}</el-breadcrumb-item>
         <el-breadcrumb-item>比赛得分</el-breadcrumb-item>
     </page-header>
     <div class="page-main">

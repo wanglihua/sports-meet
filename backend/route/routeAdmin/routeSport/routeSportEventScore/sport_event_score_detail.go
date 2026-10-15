@@ -16,12 +16,24 @@ import (
 )
 
 type SportEventScoreDetailActionParam struct {
-	Id int64 `json:"id"`
+	EventId int64 `json:"eventId"`
+	Id      int64 `json:"id"`
+}
+
+func (p *SportEventScoreDetailActionParam) Validate() error {
+
+	if p.EventId <= 0 {
+		return fmt.Errorf("比赛Id不能为空")
+	}
+
+	return nil
 }
 
 type SportEventScoreDetailActionResult struct {
 	core.ResultMessage
 	SportEventScore SportEventScoreDetailModel `json:"sportEventScore"`
+	GradeList       []domainSport.AthleteGrade `json:"gradeList"`
+	ClassList       []int                      `json:"classList"`
 }
 
 func sportEventScoreDetailRoute(routerGroup *gin.RouterGroup) {
@@ -42,7 +54,27 @@ func sportEventScoreDetailRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
+		err = param.Validate()
+		if err != nil {
+			return core.ValidationError(fmt.Sprint(err))
+		}
+
 		var db = core.GetDb()
+
+		var se = domainSport.SportEventTable()
+		var sportEvent domainSport.SportEventEntity
+		has, err := db.GetById(se, param.EventId, &sportEvent)
+		if err != nil {
+			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		if !has {
+			err = core.ValidationError(fmt.Sprintf("指定的比赛信息#%d不存在", param.EventId))
+			logrus.Error(err)
+			return err
+		}
 
 		var sec = domainSport.SportEventScoreTable()
 
@@ -50,10 +82,10 @@ func sportEventScoreDetailRoute(routerGroup *gin.RouterGroup) {
 		if param.Id <= 0 {
 			sportEventScore = domainSport.SportEventScoreEntity{
 				Id:           0,
-				SportMeetId:  0,
-				SportEventId: 0,
+				SportMeetId:  sportEvent.SportMeetId,
+				SportEventId: sportEvent.Id,
 				Code:         "",
-				Grade:        0,
+				Grade:        sportEvent.Grade,
 				ClassNum:     0,
 				Gender:       0,
 				Name:         "",
@@ -74,21 +106,28 @@ func sportEventScoreDetailRoute(routerGroup *gin.RouterGroup) {
 			}
 		}
 
+		var classList = make([]int, 0)
+		for c := range 24 {
+			classList = append(classList, c+1)
+		}
+
 		c.JSON(http.StatusOK, ActionResult{
 			Success: true,
 			Message: "success",
 			SportEventScore: SportEventScoreDetailModel{
 				Id:           sportEventScore.Id,
-				SportMeetId:  sportEventScore.SportMeetId,
-				SportEventId: sportEventScore.SportEventId,
+				SportMeetId:  sportEvent.SportMeetId,
+				SportEventId: sportEvent.Id,
 				Code:         sportEventScore.Code,
-				Grade:        sportEventScore.Grade,
+				Grade:        sportEvent.Grade,
 				ClassNum:     sportEventScore.ClassNum,
 				Gender:       sportEventScore.Gender,
 				Name:         sportEventScore.Name,
 				Score:        sportEventScore.Score,
 				Rank:         sportEventScore.Rank,
 			},
+			GradeList: domainSport.AthleteGrade{}.GetList(),
+			ClassList: classList,
 		})
 
 		return nil

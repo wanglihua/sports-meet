@@ -12,10 +12,12 @@ export default {
             title: "详细",
 
             sportEventScore: {},
+            gradeList: [],
+            classList: [],
         };
     },
     methods: {
-        show(id) {
+        show(eventId, id) {
             if (id <= 0) {
                 this.title = "比赛得分新增";
             }
@@ -28,9 +30,13 @@ export default {
 
             const that = this;
             post("/api/admin/sport_event_score_detail", {
+                eventId: eventId,
                 id: id,
             }, function (res) {
                 that.sportEventScore = res.sportEventScore;
+                that.gradeList = res.gradeList;
+                that.classList = res.classList;
+
                 that.visible = true;
             });
         },
@@ -74,7 +80,9 @@ export default {
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
-                        <el-input v-model="sportEventScore.grade" placeholder="年级" disabled />
+                        <el-select v-model.number="sportEventScore.grade" placeholder="年级" disabled>
+                            <el-option v-for="item in gradeList" :key="item.id" :label="item.name" :value="item.id"/>
+                        </el-select>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -84,7 +92,10 @@ export default {
                             label="班级" prop="classNum"
                             :rules="[{required: true, message: '班级不能为空'},]"
                     >
-                        <el-input v-model="sportEventScore.classNum" placeholder="班级"/>
+                        <el-select v-model.number="sportEventScore.classNum" placeholder="班级">
+                            <el-option :key="0" label="班级" :value="0"/>
+                            <el-option v-for="item in classList" :key="item" :label="item" :value="item"/>
+                        </el-select>
                     </el-form-item>
                 </el-col>
             </el-row>
