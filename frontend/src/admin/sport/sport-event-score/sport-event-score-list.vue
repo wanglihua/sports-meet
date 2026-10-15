@@ -106,7 +106,19 @@ export default {
             download("/api/admin/sport_event_score_import_template", {
                 eventId: that.eventId,
             });
-        }
+        },
+        importSuccess(response) {
+            if (response.success === false) {
+                showError(response.message);
+                return;
+            }
+
+            showSuccess(response.message);
+            this.loadSportEventScoreList();
+        },
+        importError() {
+            showError("上传失败，请检查文件后重试");
+        },
     },
 }
 </script>
@@ -136,6 +148,19 @@ export default {
                 <el-button type="warning" plain @click="rankSportEventScore()">
                     <i class="iconfont icon-score"/>生成排名
                 </el-button>
+                <el-upload
+                        :show-file-list="false"
+                        action="/api/admin/sport_event_score_import"
+                        :data="{eventId: eventId}"
+                        accept=".xlsx"
+                        name="file"
+                        :on-success="importSuccess"
+                        :on-error="importError"
+                >
+                    <el-button type="success" plain>
+                        <i class="iconfont icon-excel-import"/>导入
+                    </el-button>
+                </el-upload>
                 <el-button type="primary" link @click="downloadImportTemplate()">下载导入模板</el-button>
             </el-space>
         </div>

@@ -1,5 +1,7 @@
 package domainSport
 
+import "strings"
+
 type AthleteGrade struct {
 	Id   int32  `json:"id"`
 	Name string `json:"name"`
@@ -44,6 +46,21 @@ func (ag AthleteGrade) GetList() []AthleteGrade {
 func (ag AthleteGrade) GetById(id int32) AthleteGrade {
 	for _, s := range ag.GetList() {
 		if s.Id == id {
+			return s
+		}
+	}
+
+	return ag.None()
+}
+
+func (ag AthleteGrade) GetByName(name string) AthleteGrade {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return ag.None()
+	}
+
+	for _, s := range ag.GetList() {
+		if s.Name == name || strings.HasSuffix(s.Name, name) {
 			return s
 		}
 	}

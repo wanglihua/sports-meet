@@ -164,6 +164,16 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
+		var rowHeight float64 = 22
+		for rowIndex := range 2 {
+			err = excelFile.SetRowHeight(sheetName, rowIndex+1, rowHeight)
+			if err != nil {
+				err = fmt.Errorf("设置行高发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+		}
+
 		// 写入下载流
 		var filename = url.QueryEscape("比赛分数录入模板.xlsx")
 		c.Header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
