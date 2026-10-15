@@ -87,7 +87,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 		var rowHeight float64 = 22
 
-		// 工作表1
+		// 工作表 录入数据
 		{
 			var sheetName = "录入数据"
 			index, err := excelFile.NewSheet(sheetName)
