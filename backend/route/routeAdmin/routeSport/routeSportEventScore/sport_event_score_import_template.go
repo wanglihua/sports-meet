@@ -42,7 +42,8 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 		}()
 
 		// 创建一个工作表
-		index, err := f.NewSheet("Sheet2")
+		var sheetName = "Sheet1"
+		index, err := f.NewSheet(sheetName)
 		if err != nil {
 			err = fmt.Errorf("创建Excel工作表，发生错误，%w", err)
 			logrus.Error(err)
@@ -50,14 +51,7 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		// 设置单元格的值
-		err = f.SetCellValue("Sheet2", "A2", "Hello world.")
-		if err != nil {
-			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		err = f.SetCellValue("Sheet1", "B2", 100)
+		err = f.SetCellValue(sheetName, "A2", "Hello world.")
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
