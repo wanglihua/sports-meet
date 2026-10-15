@@ -136,6 +136,9 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				{Type: "bottom", Color: "000000", Style: 1},
 				{Type: "right", Color: "000000", Style: 1},
 			},
+			Alignment: &excelize.Alignment{
+				Horizontal: "center",
+			},
 		})
 
 		var rowHeight float64 = 22
