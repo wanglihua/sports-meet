@@ -2,7 +2,6 @@ package routeSportEventScore
 
 import (
 	"fmt"
-	"mime/multipart"
 
 	"sport/core"
 	"sport/domain/passRes"
@@ -10,6 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
+
+	"github.com/xuri/excelize/v2"
 )
 
 type SportEventScoreImportActionParam struct {
@@ -47,13 +48,30 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		defer func(f multipart.File) {
-			err := f.Close()
+		defer func() {
+			err := file.Close()
 			if err != nil {
 				err = fmt.Errorf("关闭上传文件 file，发生错误，%w", err)
 				logrus.Error(err)
 			}
-		}(file)
+		}()
+
+		excelFile, err := excelize.OpenReader(file)
+		if err != nil {
+			err = fmt.Errorf("打开Excel文件，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		defer func() {
+			err := excelFile.Close()
+			if err != nil {
+				err = fmt.Errorf("关闭Excel文件，发生错误，%w", err)
+				logrus.Error(err)
+			}
+		}()
+
+		excelFile.GetRows("Test")
 
 		return nil
 	}))
