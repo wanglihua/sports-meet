@@ -109,8 +109,8 @@ export default {
                             label="类型" prop="type"
                             :rules="[{required: true, message: '类型不能为空'},]"
                     >
-                        <el-select v-model.number="sportEvent.type" placeholder="类别">
-                            <el-option :key="0" label="类别" :value="0"/>
+                        <el-select v-model.number="sportEvent.type" placeholder="类型">
+                            <el-option :key="0" label="类型" :value="0"/>
                             <el-option v-for="item in typeList" :key="item.id" :label="item.name" :value="item.id"/>
                         </el-select>
                     </el-form-item>
