@@ -9,6 +9,7 @@
       <excludeFolder url="file://$MODULE_DIR$/.reasonix" />
       <excludeFolder url="file://$MODULE_DIR$/backend/route/routeStatic/wwwRoot" />
       <excludeFolder url="file://$MODULE_DIR$/backend/.codegen_output" />
+      <excludeFolder url="file://$MODULE_DIR$/backend/logs" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

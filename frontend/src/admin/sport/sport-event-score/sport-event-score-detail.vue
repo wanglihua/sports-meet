@@ -74,7 +74,7 @@ export default {
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
-                        <el-input v-model="sportEventScore.grade" placeholder="年级"/>
+                        <el-input v-model="sportEventScore.grade" placeholder="年级" disabled />
                     </el-form-item>
                 </el-col>
             </el-row>

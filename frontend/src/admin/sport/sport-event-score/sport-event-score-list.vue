@@ -13,6 +13,7 @@ export default {
         return {
             store,
             eventId: 0,
+            eventTitle: "",
             codeQuery: "",
             nameQuery: "",
             currentPage: 1,
@@ -43,6 +44,7 @@ export default {
                 sortProp: that.sortProp,
                 sortOrder: that.sortOrder,
             }, function (res) {
+                that.eventTitle = res.eventTitle;
                 that.sportEventScoreList = res.sportEventScoreList;
                 that.sportEventScoreCount = res.sportEventScoreCount;
             });
@@ -93,10 +95,13 @@ export default {
 </script>
 
 <template>
-    <page-header menu="auth_sport_event_score">
+    <page-header menu="sport_event">
+        <el-breadcrumb-item to="/admin/sport/event">比赛</el-breadcrumb-item>
+        <el-breadcrumb-item >{{ eventTitle }}</el-breadcrumb-item>
         <el-breadcrumb-item>比赛得分</el-breadcrumb-item>
     </page-header>
     <div class="page-main">
+        <div style="margin: 0 0 18px 0; font-size: 18px; font-weight: bold;">{{ eventTitle }}</div>
         <div class="page-action">
             <el-space>
                 <el-button type="primary" plain @click="loadSportEventScoreList">

@@ -9,7 +9,7 @@ type AthleteGender struct {
 func (ag AthleteGender) Male() AthleteGender {
 	return AthleteGender{
 		Id:   100,
-		Name: "男",
+		Name: "男子",
 		Tag:  "primary",
 	}
 }
@@ -17,7 +17,7 @@ func (ag AthleteGender) Male() AthleteGender {
 func (ag AthleteGender) Female() AthleteGender {
 	return AthleteGender{
 		Id:   200,
-		Name: "女",
+		Name: "女子",
 		Tag:  "danger",
 	}
 }

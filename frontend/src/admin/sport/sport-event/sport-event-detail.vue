@@ -70,16 +70,6 @@ export default {
             <el-row :gutter="15">
                 <el-col :span="24">
                     <el-form-item
-                            label="名称" prop="name"
-                            :rules="[{required: true, message: '名称不能为空'},{max: 255, message: '名称不能超过255个字符'},]"
-                    >
-                        <el-input v-model="sportEvent.name" placeholder="名称" maxlength="255"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
                             label="年级" prop="grade"
                             :rules="[{required: true, message: '年级不能为空'},]"
                     >
@@ -100,6 +90,16 @@ export default {
                             <el-option :key="0" label="性别" :value="0"/>
                             <el-option v-for="item in genderList" :key="item.id" :label="item.name" :value="item.id"/>
                         </el-select>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="15">
+                <el-col :span="24">
+                    <el-form-item
+                            label="名称" prop="name"
+                            :rules="[{required: true, message: '名称不能为空'},{max: 255, message: '名称不能超过255个字符'},]"
+                    >
+                        <el-input v-model="sportEvent.name" placeholder="名称" maxlength="255"/>
                     </el-form-item>
                 </el-col>
             </el-row>

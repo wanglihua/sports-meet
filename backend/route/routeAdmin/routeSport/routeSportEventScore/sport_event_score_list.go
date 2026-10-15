@@ -26,40 +26,37 @@ type SportEventScoreListActionParam struct {
 }
 
 type SportEventScoreListItem struct {
-	Id           int64           `db:"id" json:"id"`
-	SportMeetId  int64           `db:"sport_meet_id" json:"sportMeetId"`
-	SportEventId int64           `db:"sport_event_id" json:"sportEventId"`
-	Code         string          `db:"code" json:"code"`
-	Grade        int32           `db:"grade" json:"grade"`
-	ClassNum     int32           `db:"class_num" json:"classNum"`
-	Gender       int32           `db:"gender" json:"gender"`
-	Name         string          `db:"name" json:"name"`
-	Score        decimal.Decimal `db:"score" json:"score"`
-	Rank         int32           `db:"rank" json:"rank"`
-	CreateTime   core.DateTime   `db:"create_time" json:"createTime"`
-	UpdateTime   core.DateTime   `db:"update_time" json:"updateTime"`
+	Id         int64           `db:"id" json:"id"`
+	Code       string          `db:"code" json:"code"`
+	Grade      int32           `db:"grade" json:"grade"`
+	ClassNum   int32           `db:"class_num" json:"classNum"`
+	Gender     int32           `db:"gender" json:"gender"`
+	Name       string          `db:"name" json:"name"`
+	Score      decimal.Decimal `db:"score" json:"score"`
+	Rank       int32           `db:"rank" json:"rank"`
+	CreateTime core.DateTime   `db:"create_time" json:"createTime"`
+	UpdateTime core.DateTime   `db:"update_time" json:"updateTime"`
 }
 
 func (p *SportEventScoreListItem) ColMap() map[string]exp.IdentifierExpression {
 	var sec = domainSport.SportEventScoreTable()
 	return map[string]exp.IdentifierExpression{
-		"id":             sec.Id,
-		"sport_meet_id":  sec.SportMeetId,
-		"sport_event_id": sec.SportEventId,
-		"code":           sec.Code,
-		"grade":          sec.Grade,
-		"class_num":      sec.ClassNum,
-		"gender":         sec.Gender,
-		"name":           sec.Name,
-		"score":          sec.Score,
-		"rank":           sec.Rank,
-		"create_time":    sec.CreateTime,
-		"update_time":    sec.UpdateTime,
+		"id":          sec.Id,
+		"code":        sec.Code,
+		"grade":       sec.Grade,
+		"class_num":   sec.ClassNum,
+		"gender":      sec.Gender,
+		"name":        sec.Name,
+		"score":       sec.Score,
+		"rank":        sec.Rank,
+		"create_time": sec.CreateTime,
+		"update_time": sec.UpdateTime,
 	}
 }
 
 type SportEventScoreListActionResult struct {
 	core.ResultMessage
+	EventTitle           string                    `json:"eventTitle"`
 	SportEventScoreList  []SportEventScoreListItem `json:"sportEventScoreList"`
 	SportEventScoreCount int                       `json:"sportEventScoreCount"`
 }
@@ -89,6 +86,26 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		var db = core.GetDb()
+
+		var se = domainSport.SportEventTable()
+		var sportEvent domainSport.SportEventEntity
+		has, err := db.GetById(se, param.EventId, &sportEvent)
+		if err != nil {
+			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		if !has {
+			err = core.ValidationError(fmt.Sprintf("指定的比赛信息#%d不存在", param.EventId))
+			logrus.Error(err)
+			return err
+		}
+
+		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade).Name
+		var gender = domainSport.AthleteGender{}.GetById(sportEvent.Gender).Name
+		var stage = domainSport.SportEventStage{}.GetById(sportEvent.Stage).Name
+		var eventTitle = fmt.Sprintf("%s %s %s %s", grade, gender, sportEvent.Name, stage)
 
 		var sec = domainSport.SportEventScoreTable()
 
@@ -157,6 +174,7 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 		c.JSON(http.StatusOK, ActionResult{
 			Success:              true,
 			Message:              "success",
+			EventTitle:           eventTitle,
 			SportEventScoreCount: sportEventScoreCount,
 			SportEventScoreList:  sportEventScoreList,
 		})
