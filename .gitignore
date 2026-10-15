@@ -8,3 +8,4 @@
 /hd/vendor
 .env.hd
 .codegen_output
+*.db

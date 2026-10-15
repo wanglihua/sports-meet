@@ -16,9 +16,12 @@ import (
 	// _ "github.com/doug-martin/goqu/v9/dialect/mysql"
 	// _ "github.com/go-sql-driver/mysql"
 
-	_ "github.com/doug-martin/goqu/v9/dialect/postgres"
+	_ "github.com/doug-martin/goqu/v9/dialect/sqlite3"
+	_ "github.com/mattn/go-sqlite3"
+
+	// _ "github.com/doug-martin/goqu/v9/dialect/postgres"
+	// _ "github.com/lib/pq"
 	"github.com/doug-martin/goqu/v9/exp"
-	_ "github.com/lib/pq"
 )
 
 // Record 用来表示数据行
