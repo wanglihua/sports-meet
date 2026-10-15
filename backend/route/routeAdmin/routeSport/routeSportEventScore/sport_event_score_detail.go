@@ -124,7 +124,6 @@ func sportEventScoreDetailRoute(routerGroup *gin.RouterGroup) {
 				Gender:       sportEventScore.Gender,
 				Name:         sportEventScore.Name,
 				Score:        sportEventScore.Score,
-				Rank:         sportEventScore.Rank,
 			},
 			GradeList: domainSport.AthleteGrade{}.GetList(),
 			ClassList: classList,

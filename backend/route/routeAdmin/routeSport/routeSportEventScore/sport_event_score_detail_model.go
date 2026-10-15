@@ -12,5 +12,4 @@ type SportEventScoreDetailModel struct {
 	Gender       int32           `json:"gender"`
 	Name         string          `json:"name"`
 	Score        decimal.Decimal `json:"score"`
-	Rank         int32           `json:"rank"`
 }

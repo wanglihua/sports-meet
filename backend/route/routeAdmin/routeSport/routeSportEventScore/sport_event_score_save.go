@@ -108,7 +108,7 @@ func sportEventScoreSaveRoute(routerGroup *gin.RouterGroup) {
 				sec.Gender:       param.Gender,
 				sec.Name:         param.Name,
 				sec.Score:        param.Score,
-				sec.Rank:         param.Rank,
+				sec.Rank:         0,
 			})
 
 			if err != nil {
@@ -164,7 +164,6 @@ func sportEventScoreSaveRoute(routerGroup *gin.RouterGroup) {
 				sec.Gender:       param.Gender,
 				sec.Name:         param.Name,
 				sec.Score:        param.Score,
-				sec.Rank:         param.Rank,
 			})
 
 			if err != nil {

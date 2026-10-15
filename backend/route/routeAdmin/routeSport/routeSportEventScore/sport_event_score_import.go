@@ -11,7 +11,9 @@ import (
 	"sport/domain/passRes"
 	"sport/route/action"
 
+	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin/binding"
 	"github.com/shopspring/decimal"
 	"github.com/sirupsen/logrus"
 
@@ -19,9 +21,14 @@ import (
 )
 
 type SportEventScoreImportActionParam struct {
+	EventId int64 `json:"eventId"`
 }
 
 func (p *SportEventScoreImportActionParam) Validate() error {
+	if p.EventId <= 0 {
+		return fmt.Errorf("比赛Id不能为空")
+	}
+
 	return nil
 }
 
@@ -39,6 +46,36 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 	}
 
 	routerGroup.POST("sport_event_score_import", action.Handle(actionConfig, func(c *gin.Context) error {
+		var param = ActionParam{}
+		var err = c.ShouldBindWith(&param, binding.JSON)
+		if err != nil {
+			err = fmt.Errorf("数据绑定错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		err = param.Validate()
+		if err != nil {
+			return core.ValidationError(fmt.Sprint(err))
+		}
+
+		var db = core.GetDb()
+
+		var se = domainSport.SportEventTable()
+		var sportEvent domainSport.SportEventEntity
+		has, err := db.GetById(se, param.EventId, &sportEvent)
+		if err != nil {
+			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		if !has {
+			err = core.ValidationError(fmt.Sprintf("指定的比赛信息#%d不存在", param.EventId))
+			logrus.Error(err)
+			return err
+		}
+
 		fileHeader, err := c.FormFile("file")
 		if err != nil {
 			err = fmt.Errorf("获取上传文件 file，发生错误，%w", err)
@@ -205,6 +242,72 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		// 做数据插入或更新
+		var codeList = make([]string, 0)
+		for _, score := range scoreList {
+			codeList = append(codeList, score.Code)
+		}
+
+		if len(codeList) == 0 {
+			return core.ValidationError("导入的数据列表不能为空")
+		}
+
+		var sec = domainSport.SportEventScoreTable()
+		var scoreListExisting = make([]domainSport.SportEventScoreEntity, 0)
+		err = db.From(sec).Select(goqu.Star()).Where(sec.SportEventId.Eq(param.EventId)).ScanStructs(&scoreListExisting)
+		if err != nil {
+			err = fmt.Errorf("查询已存在的得分列表，发生错误，%w", err)
+			logrus.Error(err)
+			return err
+		}
+
+		var findExistingScore = func(code string) *domainSport.SportEventScoreEntity {
+			for _, score := range scoreListExisting {
+				if score.Code == code {
+					return &score
+				}
+			}
+
+			return nil
+		}
+
+		for _, score := range scoreList {
+			if scoreExisting := findExistingScore(score.Code); scoreExisting != nil {
+				_, err = db.Update(sec, core.Record{
+					sec.Id:           scoreExisting.Id,
+					sec.SportMeetId:  sportEvent.SportMeetId,
+					sec.SportEventId: sportEvent.Id,
+					sec.Grade:        score.Grade,
+					sec.ClassNum:     score.ClassNum,
+					sec.Gender:       score.Gender,
+					sec.Name:         score.Name,
+					sec.Score:        score.Score,
+				})
+
+				if err != nil {
+					err = fmt.Errorf("导入时更新已有得分，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			} else {
+				_, err = db.Save(sec, core.Record{
+					sec.SportMeetId:  sportEvent.SportMeetId,
+					sec.SportEventId: sportEvent.Id,
+					sec.Code:         score.Code,
+					sec.Grade:        score.Grade,
+					sec.ClassNum:     score.ClassNum,
+					sec.Gender:       score.Gender,
+					sec.Name:         score.Name,
+					sec.Score:        score.Score,
+					sec.Rank:         0,
+				})
+
+				if err != nil {
+					err = fmt.Errorf("比赛得分新增保存发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			}
+		}
 
 		c.JSON(http.StatusOK, ActionResult{
 			Success: true,

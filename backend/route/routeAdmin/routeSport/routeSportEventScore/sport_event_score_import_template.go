@@ -54,13 +54,6 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprint(err))
 		}
 
-		excelFile := excelize.NewFile()
-		defer func() {
-			if err := excelFile.Close(); err != nil {
-				fmt.Println(err)
-			}
-		}()
-
 		var db = core.GetDb()
 
 		var se = domainSport.SportEventTable()
@@ -79,6 +72,13 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 		}
 
 		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade).Name
+
+		excelFile := excelize.NewFile()
+		defer func() {
+			if err := excelFile.Close(); err != nil {
+				fmt.Println(err)
+			}
+		}()
 
 		// 创建一个工作表
 		var sheetName = "Sheet1"
