@@ -24,7 +24,11 @@ export default {
         };
     },
     created() {
-        this.eventId = this.$route.params.eventId;
+        this.eventId = parseInt(this.$route.params.eventId);
+        if (isNaN(this.eventId)) {
+            this.eventId = 0;
+        }
+
         this.loadSportEventScoreList();
     },
     methods: {
@@ -111,11 +115,11 @@ export default {
         </div>
         <div class="page-query">
             <el-space>
-                <el-input v-model="codeQuery" style="width: 280px" placeholder="比赛得分号码查询">
-                    <template #prepend>比赛得分号码</template>
+                <el-input v-model="codeQuery" style="width: 280px" placeholder="号码查询">
+                    <template #prepend>号码</template>
                 </el-input>
-                <el-input v-model="nameQuery" style="width: 280px" placeholder="比赛得分名称查询">
-                    <template #prepend>比赛得分名称</template>
+                <el-input v-model="nameQuery" style="width: 280px" placeholder="姓名查询">
+                    <template #prepend>姓名</template>
                 </el-input>
                 <el-button type="default" plain @click="loadSportEventScoreList"><i class="iconfont icon-search"/>查询</el-button>
             </el-space>
@@ -125,12 +129,9 @@ export default {
                 <el-table ref="tblSportEventScoreList" :data="sportEventScoreList" size="large" stripe style="width: 100%" @sort-change="sportEventScoreListSortChange" @row-dblclick="(row) => showSportEventScoreEdit(row.id)">
                     <el-table-column prop="id" type="selection" width="50" align="center"/>
                     <el-table-column prop="id" type="index" label="序号" width="60" align="center" :index="(index) => (currentPage - 1) * pageSize + index + 1"/>
-                    <el-table-column prop="sportMeetId" label="运动会" width="150"/>
-                    <el-table-column prop="sportEventId" label="比赛" width="150"/>
                     <el-table-column prop="code" label="号码" width="150"/>
                     <el-table-column prop="grade" label="年级" width="150"/>
                     <el-table-column prop="classNum" label="班级" width="150"/>
-                    <el-table-column prop="gender" label="性别" width="150"/>
                     <el-table-column prop="name" label="姓名" width="150"/>
                     <el-table-column prop="score" label="得分" width="150"/>
                     <el-table-column prop="rank" label="名次" width="150"/>

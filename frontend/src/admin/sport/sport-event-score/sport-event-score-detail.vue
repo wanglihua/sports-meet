@@ -61,26 +61,6 @@ export default {
             <el-row :gutter="15">
                 <el-col :span="24">
                     <el-form-item
-                            label="运动会" prop="sportMeetId"
-                            :rules="[{required: true, message: '运动会不能为空'},]"
-                    >
-                        <el-input v-model="sportEventScore.sportMeetId" placeholder="运动会"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
-                            label="比赛" prop="sportEventId"
-                            :rules="[{required: true, message: '比赛不能为空'},]"
-                    >
-                        <el-input v-model="sportEventScore.sportEventId" placeholder="比赛"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
                             label="号码" prop="code"
                             :rules="[{required: true, message: '号码不能为空'},{max: 255, message: '号码不能超过255个字符'},]"
                     >
@@ -111,16 +91,6 @@ export default {
             <el-row :gutter="15">
                 <el-col :span="24">
                     <el-form-item
-                            label="性别" prop="gender"
-                            :rules="[{required: true, message: '性别不能为空'},]"
-                    >
-                        <el-input v-model="sportEventScore.gender" placeholder="性别"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
                             label="姓名" prop="name"
                             :rules="[{required: true, message: '姓名不能为空'},{max: 255, message: '姓名不能超过255个字符'},]"
                     >
@@ -135,16 +105,6 @@ export default {
                             :rules="[{required: true, message: '得分不能为空'},]"
                     >
                         <el-input v-model="sportEventScore.score" placeholder="得分"/>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row :gutter="15">
-                <el-col :span="24">
-                    <el-form-item
-                            label="名次" prop="rank"
-                            :rules="[{required: true, message: '名次不能为空'},]"
-                    >
-                        <el-input v-model="sportEventScore.rank" placeholder="名次"/>
                     </el-form-item>
                 </el-col>
             </el-row>

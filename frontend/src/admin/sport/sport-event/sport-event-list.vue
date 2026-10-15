@@ -95,6 +95,9 @@ export default {
                 });
             });
         },
+        gotoSportEventScore(id) {
+            this.$router.push(`/admin/sport/event/score/${id}`);
+        },
     },
 }
 </script>
@@ -158,6 +161,7 @@ export default {
                     <el-table-column prop="id" label="操作" min-width="200">
                         <template #default="cell">
                             <el-space>
+                                <el-button type="primary" @click="gotoSportEventScore(cell.row.id)">录入比赛成绩</el-button>
                             </el-space>
                         </template>
                     </el-table-column>
