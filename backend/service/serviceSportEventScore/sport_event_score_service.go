@@ -48,6 +48,12 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 	var eventScoreList []domainSport.SportEventScoreEntity
 	err = db.From(sec).
 		Select(goqu.Star()).
+		//Where(
+		//	goqu.And(
+		//		sec.SportEventId.Eq(eventId),
+		//		sec.Score.Lt(0), // 没有成绩的不参与排名
+		//	),
+		//).
 		Where(sec.SportEventId.Eq(eventId)).
 		ScanStructs(&eventScoreList)
 	if err != nil {

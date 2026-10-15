@@ -104,8 +104,9 @@ func sportEventScoreListRoute(routerGroup *gin.RouterGroup) {
 
 		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade).Name
 		var gender = domainSport.AthleteGender{}.GetById(sportEvent.Gender).Name
+		var typ = domainSport.SportEventType{}.GetById(sportEvent.Type).Name
 		var stage = domainSport.SportEventStage{}.GetById(sportEvent.Stage).Name
-		var eventTitle = fmt.Sprintf("%s %s %s %s", grade, gender, sportEvent.Name, stage)
+		var eventTitle = fmt.Sprintf("%s %s %s %s %s", grade, gender, typ, sportEvent.Name, stage)
 
 		var sec = domainSport.SportEventScoreTable()
 
