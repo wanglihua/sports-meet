@@ -66,14 +66,12 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 	var typ = set.GetById(sportEvent.Type)
 
 	if typ == set.Track() {
-		// 得分越低，名词越高
-		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
-			return -a.Score.Compare(b.Score)
-		})
-	} else {
-		// 得分越高，名词越高
 		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
 			return a.Score.Compare(b.Score)
+		})
+	} else {
+		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+			return -a.Score.Compare(b.Score)
 		})
 	}
 
