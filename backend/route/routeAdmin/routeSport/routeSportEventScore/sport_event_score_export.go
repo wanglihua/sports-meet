@@ -435,14 +435,23 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 			if len(sheetScoreList) >= 8 {
 				var tempScoreList = make([]domainSport.SportEventScoreEntity, 8)
-				tempScoreList[0] = sheetScoreList[3]
-				tempScoreList[1] = sheetScoreList[4]
-				tempScoreList[2] = sheetScoreList[2]
-				tempScoreList[3] = sheetScoreList[5]
-				tempScoreList[4] = sheetScoreList[1]
-				tempScoreList[5] = sheetScoreList[6]
-				tempScoreList[6] = sheetScoreList[0]
-				tempScoreList[7] = sheetScoreList[7]
+				//tempScoreList[0] = sheetScoreList[3]
+				//tempScoreList[1] = sheetScoreList[4]
+				//tempScoreList[2] = sheetScoreList[2]
+				//tempScoreList[3] = sheetScoreList[5]
+				//tempScoreList[4] = sheetScoreList[1]
+				//tempScoreList[5] = sheetScoreList[6]
+				//tempScoreList[6] = sheetScoreList[0]
+				//tempScoreList[7] = sheetScoreList[7]
+
+				tempScoreList[0] = sheetScoreList[6] // 7
+				tempScoreList[1] = sheetScoreList[4] // 5
+				tempScoreList[2] = sheetScoreList[2] // 3
+				tempScoreList[3] = sheetScoreList[0] // 1
+				tempScoreList[4] = sheetScoreList[1] // 2
+				tempScoreList[5] = sheetScoreList[3] // 4
+				tempScoreList[6] = sheetScoreList[5] // 6
+				tempScoreList[7] = sheetScoreList[7] // 8
 
 				for index := range 8 {
 					sheetScoreList[index] = tempScoreList[index]
