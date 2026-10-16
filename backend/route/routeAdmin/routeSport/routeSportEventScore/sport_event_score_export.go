@@ -212,21 +212,6 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			cell = "B1"
-			err = excelFile.SetCellValue(sheet, cell, "年级")
-			if err != nil {
-				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
-				logrus.Error(err)
-				return err
-			}
-
-			err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
-			if err != nil {
-				err = fmt.Errorf("设置单元格格式发生错误，%w", err)
-				logrus.Error(err)
-				return err
-			}
-
-			cell = "C1"
 			err = excelFile.SetCellValue(sheet, cell, "班级")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
@@ -241,7 +226,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cell = "D1"
+			cell = "C1"
 			err = excelFile.SetCellValue(sheet, cell, "姓名")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
@@ -256,7 +241,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			cell = "E1"
+			cell = "D1"
 			err = excelFile.SetCellValue(sheet, cell, "得分")
 			if err != nil {
 				err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
@@ -294,7 +279,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				cell = fmt.Sprintf("B%d", index+2)
-				err = excelFile.SetCellValue(sheet, cell, gradeName)
+				err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("%s%d", gradeAlias, score.ClassNum))
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 					logrus.Error(err)
@@ -309,21 +294,6 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				cell = fmt.Sprintf("C%d", index+2)
-				err = excelFile.SetCellValue(sheet, cell, score.ClassNum)
-				if err != nil {
-					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
-					logrus.Error(err)
-					return err
-				}
-
-				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
-				if err != nil {
-					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
-					logrus.Error(err)
-					return err
-				}
-
-				cell = fmt.Sprintf("D%d", index+2)
 				err = excelFile.SetCellValue(sheet, cell, score.Name)
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
@@ -338,7 +308,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 					return err
 				}
 
-				cell = fmt.Sprintf("E%d", index+2)
+				cell = fmt.Sprintf("D%d", index+2)
 				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
 				if err != nil {
 					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
