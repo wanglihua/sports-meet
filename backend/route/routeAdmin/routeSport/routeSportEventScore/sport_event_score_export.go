@@ -1103,17 +1103,65 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
-			// 复制数据
-			var sheetScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
-			for index, score := range scoreList {
-				sheetScoreList[index] = score
+			// 数据
+			var sheetScoreCount = len(scoreList)
+			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
+			{
+				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+				for index, score := range scoreList {
+					tempScoreList[index] = score
+				}
+
+				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+					return int(a.Rank - b.Rank)
+				})
+
+				for index, _ := range sheetScoreList {
+					sheetScoreList[index] = tempScoreList[index]
+				}
 			}
 
 			for index, score := range sheetScoreList {
 				// 班级
 
+				// 名次
+				cellBegin, err := excel.CellIndexToCode(0, index*3)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				cellEnd, err := excel.CellIndexToCode(0, index*3+2)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.MergeCell(sheet, cellBegin, cellEnd)
+				if err != nil {
+					err = fmt.Errorf("合并单元格发生错误错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cellBegin, fmt.Sprintf("第%s名", core.NumToChinese(int32(index+1))))
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cellBegin, cellEnd, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
 				// title
-				cell, err := excel.CellIndexToCode(0, index*3)
+				cell, err := excel.CellIndexToCode(1, index*3)
 				if err != nil {
 					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
 					logrus.Error(err)
@@ -1135,7 +1183,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				// value
-				cell, err = excel.CellIndexToCode(1, index*3)
+				cell, err = excel.CellIndexToCode(2, index*3)
 				if err != nil {
 					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
 					logrus.Error(err)
@@ -1158,7 +1206,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 				// 姓名
 				// title
-				cell, err = excel.CellIndexToCode(0, index*3+1)
+				cell, err = excel.CellIndexToCode(1, index*3+1)
 				if err != nil {
 					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
 					logrus.Error(err)
@@ -1180,7 +1228,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				// value
-				cell, err = excel.CellIndexToCode(1, index*3+1)
+				cell, err = excel.CellIndexToCode(2, index*3+1)
 				if err != nil {
 					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
 					logrus.Error(err)
@@ -1203,7 +1251,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 				// 得分
 				// title
-				cell, err = excel.CellIndexToCode(0, index*3+2)
+				cell, err = excel.CellIndexToCode(1, index*3+2)
 				if err != nil {
 					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
 					logrus.Error(err)
@@ -1225,7 +1273,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 
 				// value
-				cell, err = excel.CellIndexToCode(1, index*3+2)
+				cell, err = excel.CellIndexToCode(2, index*3+2)
 				if err != nil {
 					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
 					logrus.Error(err)
