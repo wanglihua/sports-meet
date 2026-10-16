@@ -29,3 +29,31 @@ COMMENT ON COLUMN tbl_sport_event.stage IS '预决赛#type:SportEventStage';
 COMMENT ON COLUMN tbl_sport_event.order_num IS '排序号';
 COMMENT ON COLUMN tbl_sport_event.create_time IS '创建时间';
 COMMENT ON COLUMN tbl_sport_event.update_time IS '更新时间';
+
+
+/*
+-- ---------------------------------------------------------------------------
+-- SQLite
+-- ---------------------------------------------------------------------------
+
+-- 比赛
+CREATE TABLE tbl_sport_event
+(
+    id            INTEGER NOT NULL, -- 主键Id
+    sport_meet_id INTEGER NOT NULL, -- 运动会
+    name          TEXT    NOT NULL, -- 名称
+    grade         INTEGER NOT NULL, -- 年级#type:AthleteGrade
+    gender        INTEGER NOT NULL, -- 性别#type:AthleteGender
+    type          INTEGER NOT NULL, -- 类型#type:SportEventType
+    stage         INTEGER NOT NULL, -- 预决赛#type:SportEventStage
+    order_num     INTEGER NOT NULL, -- 排序号
+    create_time   TIMESTAMP     NOT NULL, -- 创建时间
+    update_time   TIMESTAMP     NOT NULL, -- 更新时间
+
+    CONSTRAINT pk_sport_event_id PRIMARY KEY (id),
+    CONSTRAINT fk_sport_meet_event_meet_id FOREIGN KEY (sport_meet_id) REFERENCES tbl_sport_meet (id)
+);
+
+CREATE INDEX ix_sport_event_sport_meet_id ON tbl_sport_event (sport_meet_id);
+
+*/
