@@ -37,7 +37,9 @@ export default {
                 that.gradeList = res.gradeList;
                 that.classList = res.classList;
 
-                that.sportEventScore.score = 0;
+                if (that.sportEventScore.score === "0") {
+                    that.sportEventScore.score = 0;
+                }
 
                 that.visible = true;
             });
