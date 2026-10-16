@@ -65,7 +65,7 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 	var set = domainSport.SportEventType{}
 	var typ = set.GetById(sportEvent.Type)
 
-	if typ == set.Track() {
+	if typ == set.Track() || typ == set.LongDistanceRace() {
 		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
 			return a.Score.Compare(b.Score)
 		})
