@@ -1295,7 +1295,232 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 				}
 			}
 
-			var rowCount = len(sheetScoreList) + 1
+			// 长公告
+			{
+				// 名次
+				cell, err := excel.CellIndexToCode(5, 0)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "名次")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 号码
+				cell, err = excel.CellIndexToCode(6, 0)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "号码")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 单位
+				cell, err = excel.CellIndexToCode(7, 0)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "单位")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 姓名
+				cell, err = excel.CellIndexToCode(8, 0)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "姓名")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 成绩
+				cell, err = excel.CellIndexToCode(9, 0)
+				if err != nil {
+					err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "成绩")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				for index, score := range sheetScoreList {
+					// 名次
+					cell, err = excel.CellIndexToCode(5, index+1)
+					if err != nil {
+						err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("第%s名", core.NumToChinese(score.Rank)))
+					if err != nil {
+						err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+					if err != nil {
+						err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					// 号码
+					cell, err = excel.CellIndexToCode(6, index+1)
+					if err != nil {
+						err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellValue(sheet, cell, score.Code)
+					if err != nil {
+						err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+					if err != nil {
+						err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					// 单位
+					cell, err = excel.CellIndexToCode(7, index+1)
+					if err != nil {
+						err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("%s%d", gradeAlias, score.ClassNum))
+					if err != nil {
+						err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+					if err != nil {
+						err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					// 姓名
+					cell, err = excel.CellIndexToCode(8, index+1)
+					if err != nil {
+						err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellValue(sheet, cell, score.Name)
+					if err != nil {
+						err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+					if err != nil {
+						err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					// 成绩
+					cell, err = excel.CellIndexToCode(9, index+1)
+					if err != nil {
+						err = fmt.Errorf("数字转单元格代码，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
+					if err != nil {
+						err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+
+					err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+					if err != nil {
+						err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+						logrus.Error(err)
+						return err
+					}
+				}
+			}
+
+			var rowCount = 10
 
 			for rowIndex := range rowCount {
 				err = excelFile.SetRowHeight(sheet, rowIndex+1, rowHeight)
