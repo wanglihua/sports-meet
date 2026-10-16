@@ -15,8 +15,8 @@ require (
 	github.com/joho/godotenv v1.5.1
 	github.com/klauspost/cpuid/v2 v2.4.0
 	github.com/lestrrat-go/file-rotatelogs v2.4.0+incompatible
+	github.com/lib/pq v1.12.3
 	github.com/lithammer/shortuuid/v5 v5.0.0
-	github.com/mattn/go-sqlite3 v1.14.22
 	github.com/mochi-mqtt/server/v2 v2.7.9
 	github.com/modern-go/reflect2 v1.0.2
 	github.com/robfig/cron/v3 v3.0.1
