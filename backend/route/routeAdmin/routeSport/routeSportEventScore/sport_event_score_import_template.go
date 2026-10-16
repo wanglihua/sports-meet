@@ -71,7 +71,9 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade).Name
+		var grd = domainSport.AthleteGrade{}.GetById(sportEvent.Grade)
+		// var gradeName = grd.Name
+		var gradeAlias = grd.Alias
 
 		excelFile := excelize.NewFile()
 		defer func() {
@@ -100,28 +102,28 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "B1", "年级")
+		//err = excelFile.SetCellValue(sheetName, "B1", "年级")
+		//if err != nil {
+		//	err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+		//	logrus.Error(err)
+		//	return err
+		//}
+
+		err = excelFile.SetCellValue(sheetName, "B1", "班级")
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "C1", "班级")
+		err = excelFile.SetCellValue(sheetName, "C1", "姓名")
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "D1", "姓名")
-		if err != nil {
-			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		err = excelFile.SetCellValue(sheetName, "E1", "得分")
+		err = excelFile.SetCellValue(sheetName, "D1", "得分")
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
@@ -137,28 +139,28 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "B2", grade)
+		//err = excelFile.SetCellValue(sheetName, "B2", gradeName)
+		//if err != nil {
+		//	err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+		//	logrus.Error(err)
+		//	return err
+		//}
+
+		err = excelFile.SetCellValue(sheetName, "B2", fmt.Sprintf("%s%d", gradeAlias, 1))
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "C2", 1)
+		err = excelFile.SetCellValue(sheetName, "C2", "张三")
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "D2", "张三")
-		if err != nil {
-			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		err = excelFile.SetCellValue(sheetName, "E2", 12.3)
+		err = excelFile.SetCellValue(sheetName, "D2", 12.3)
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
@@ -173,28 +175,28 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "B3", grade)
+		//err = excelFile.SetCellValue(sheetName, "B3", gradeName)
+		//if err != nil {
+		//	err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+		//	logrus.Error(err)
+		//	return err
+		//}
+
+		err = excelFile.SetCellValue(sheetName, "B3", fmt.Sprintf("%s%d", gradeAlias, 2))
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "C3", 2)
+		err = excelFile.SetCellValue(sheetName, "C3", "李四")
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
 			return err
 		}
 
-		err = excelFile.SetCellValue(sheetName, "D3", "李四")
-		if err != nil {
-			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		err = excelFile.SetCellValue(sheetName, "E3", 23.4)
+		err = excelFile.SetCellValue(sheetName, "D3", 23.4)
 		if err != nil {
 			err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 			logrus.Error(err)
