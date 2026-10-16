@@ -197,7 +197,7 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 
 					var val = ([]rune)(value)
 					var gradeCode = string(val[0])
-					var classCode = string(val[1:])
+					var classCode = strings.TrimSpace(string(val[1:]))
 
 					var grade = ag.GetByName(gradeCode)
 					if grade == ag.None() {
