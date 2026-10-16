@@ -96,7 +96,10 @@ func sportEventScoreSaveRoute(routerGroup *gin.RouterGroup) {
 			var sportEventScoreId int64
 			var found, err = db.From(sec).
 				Select(sec.Id).
-				Where(sec.Name.Eq(param.Name)).
+				Where(goqu.And(
+					sec.SportEventId.Eq(param.SportEventId),
+					sec.Code.Eq(param.Code)),
+				).
 				Limit(1).
 				ScanVal(&sportEventScoreId)
 
@@ -107,7 +110,7 @@ func sportEventScoreSaveRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			if found {
-				return fmt.Errorf("指定的比赛得分 %s 已经存在", param.Name)
+				return fmt.Errorf("指定的比赛得分 %s 已经存在", param.Code)
 			}
 
 			idSaved, err = db.Save(sec, core.Record{
@@ -150,7 +153,8 @@ func sportEventScoreSaveRoute(routerGroup *gin.RouterGroup) {
 				Select(sec.Id).
 				Where(goqu.And(
 					sec.Id.Neq(param.Id),
-					sec.Name.Eq(param.Name),
+					sec.SportEventId.Eq(param.SportEventId),
+					sec.Code.Eq(param.Code),
 				)).
 				Limit(1).
 				ScanVal(&sportEventScoreId)
@@ -162,7 +166,7 @@ func sportEventScoreSaveRoute(routerGroup *gin.RouterGroup) {
 			}
 
 			if found {
-				return fmt.Errorf("指定的比赛得分 %s 已经存在", param.Name)
+				return fmt.Errorf("指定的比赛得分 %s 已经存在", param.Code)
 			}
 
 			_, err = db.Update(sec, core.Record{
