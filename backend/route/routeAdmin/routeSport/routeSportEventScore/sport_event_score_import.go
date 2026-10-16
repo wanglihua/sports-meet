@@ -173,20 +173,20 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 					score.Code = value
 				}
 
-				// 年级
-				current++
-				if index == current {
-					if value == "" {
-						return core.ValidationError(fmt.Sprintf("第%d行，年级不能为空", rowIndex+1))
-					}
-
-					var grade = ag.GetByName(value)
-					if grade == ag.None() {
-						return core.ValidationError(fmt.Sprintf("第%d行，年级数据录入有误", rowIndex+1))
-					}
-
-					score.Grade = grade.Id
-				}
+				//// 年级
+				//current++
+				//if index == current {
+				//	if value == "" {
+				//		return core.ValidationError(fmt.Sprintf("第%d行，年级不能为空", rowIndex+1))
+				//	}
+				//
+				//	var grade = ag.GetByName(value)
+				//	if grade == ag.None() {
+				//		return core.ValidationError(fmt.Sprintf("第%d行，年级数据录入有误", rowIndex+1))
+				//	}
+				//
+				//	score.Grade = grade.Id
+				//}
 
 				// 班级
 				current++
@@ -195,7 +195,18 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 						return core.ValidationError(fmt.Sprintf("第%d行，班级不能为空", rowIndex+1))
 					}
 
-					classNum, err := strconv.Atoi(value)
+					var val = ([]rune)(value)
+					var gradeCode = string(val[0])
+					var classCode = string(val[1:])
+
+					var grade = ag.GetByName(gradeCode)
+					if grade == ag.None() {
+						return core.ValidationError(fmt.Sprintf("第%d行，年级数据录入有误", rowIndex+1))
+					}
+
+					score.Grade = grade.Id
+
+					classNum, err := strconv.Atoi(classCode)
 					if err != nil {
 						return core.ValidationError(fmt.Sprintf("第%d行，班级数据录入有误", rowIndex+1))
 					}
