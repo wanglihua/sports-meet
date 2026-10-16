@@ -1093,6 +1093,172 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			}
 		}
 
+		// 工作表 总表数据
+		{
+			var sheet = "总表数据"
+			_, err := excelFile.NewSheet(sheet)
+			if err != nil {
+				err = fmt.Errorf("创建Excel工作表，发生错误，%w", err)
+				logrus.Error(err)
+				return err
+			}
+
+			// 复制数据
+			var sheetScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+			for index, score := range scoreList {
+				sheetScoreList[index] = score
+			}
+
+			for index, score := range sheetScoreList {
+				// 班级
+
+				// title
+				cell, err := excel.CellIndexToCode(0, index*3)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "班级")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// value
+				cell, err = excel.CellIndexToCode(1, index*3)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, fmt.Sprintf("%s%d", gradeAlias, score.ClassNum))
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 姓名
+				// title
+				cell, err = excel.CellIndexToCode(0, index*3+1)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "姓名")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// value
+				cell, err = excel.CellIndexToCode(1, index*3+1)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, score.Name)
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// 得分
+				// title
+				cell, err = excel.CellIndexToCode(0, index*3+2)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, "得分")
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				// value
+				cell, err = excel.CellIndexToCode(1, index*3+2)
+				if err != nil {
+					err = fmt.Errorf("数字索引转单元格名称，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellValue(sheet, cell, score.Score.InexactFloat64())
+				if err != nil {
+					err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				err = excelFile.SetCellStyle(sheet, cell, cell, contentStyle)
+				if err != nil {
+					err = fmt.Errorf("设置单元格格式发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			}
+
+			var rowCount = len(sheetScoreList) + 1
+
+			for rowIndex := range rowCount {
+				err = excelFile.SetRowHeight(sheet, rowIndex+1, rowHeight)
+				if err != nil {
+					err = fmt.Errorf("设置行高发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+			}
+		}
+
 		err = excelFile.DeleteSheet("Sheet1")
 		if err != nil {
 			err = fmt.Errorf("移除工作表时，发生错误，%w", err)
