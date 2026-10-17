@@ -32,7 +32,8 @@ func NewId() int64 {
 
 	if sequence >= 4096 { // 2^12 = 4096
 		sequence = 1
-		for timestamp <= lastTimestamp {
+		// for timestamp <= lastTimestamp { // 如果时钟有回拨，这里会一直等
+		for timestamp == lastTimestamp {
 			timestamp = getTimestamp()
 		}
 	}
