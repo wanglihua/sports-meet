@@ -9,17 +9,17 @@ import (
 
 // ListParam 成员后面加上下划线是为了尽量不让直接访问
 type ListParam struct {
-	Current__   uint   `json:"current"`
-	PageSize__  uint   `json:"pageSize"`
-	SortOrder__ string `json:"sortOrder"`
-	SortProp__  string `json:"sortProp"`
+	CurrentPage__ uint   `json:"currentPage"`
+	PageSize__    uint   `json:"pageSize"`
+	SortOrder__   string `json:"sortOrder"`
+	SortProp__    string `json:"sortProp"`
 }
 
 func (p *ListParam) PageIndex() uint {
-	if p.Current__ <= 0 {
+	if p.CurrentPage__ <= 0 {
 		return 0 // 默认值，第一页
 	}
-	return p.Current__ - 1
+	return p.CurrentPage__ - 1
 }
 
 func (p *ListParam) PageSize() uint {
