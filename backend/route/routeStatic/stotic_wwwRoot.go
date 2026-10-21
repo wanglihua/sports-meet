@@ -76,6 +76,8 @@ func staticWwwRootRoute(routerGroup *gin.RouterGroup) {
 				return err
 			}
 
+			// 这个 index.html 不缓存
+			c.Header("Cache-Control", "public, max-age=0")
 			c.Data(http.StatusOK, "text/html", file)
 
 			return nil

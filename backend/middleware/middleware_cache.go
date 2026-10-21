@@ -26,6 +26,8 @@ func Cache() gin.HandlerFunc {
 		}
 
 		if shouldCache {
+			// 这个放在 c.Next() 前面，如果具体route handler里面，有 Cache-Control 控制
+			// 这里的 Cache-Control 就不会起作用
 			c.Header("Cache-Control", "public, max-age=31536000") // 缓存一年
 		}
 
