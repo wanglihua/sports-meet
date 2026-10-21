@@ -32,7 +32,6 @@ TRUNCATE TABLE tbl_sport_event_score CASCADE;
 		Gender:       0,
 		Name:         "",
 		Score:        decimal.NewFromInt(0),
-		Rank:         0,
 	}
 
 	var saveResult SportEventScoreSaveActionResult
@@ -63,7 +62,6 @@ TRUNCATE TABLE tbl_sport_event_score CASCADE;
 		Gender:       0,
 		Name:         "",
 		Score:        decimal.NewFromInt(0),
-		Rank:         0,
 	}
 
 	var updateResult SportEventScoreSaveActionResult

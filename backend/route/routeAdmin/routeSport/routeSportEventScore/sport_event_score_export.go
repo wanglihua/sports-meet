@@ -258,9 +258,10 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 			// 复制数据
 			var sheetScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
-			for index, score := range scoreList {
-				sheetScoreList[index] = score
-			}
+			// for index, score := range scoreList {
+			// 	sheetScoreList[index] = score
+			// }
+			copy(sheetScoreList, scoreList)
 
 			for index, score := range sheetScoreList {
 				cell = fmt.Sprintf("A%d", index+2)
@@ -420,9 +421,10 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
 			{
 				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
-				for index, score := range scoreList {
-					tempScoreList[index] = score
-				}
+				// for index, score := range scoreList {
+				// 	tempScoreList[index] = score
+				// }
+				copy(tempScoreList, scoreList)
 
 				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
 					return int(a.Rank - b.Rank)
@@ -811,9 +813,10 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
 			{
 				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
-				for index, score := range scoreList {
-					tempScoreList[index] = score
-				}
+				// for index, score := range scoreList {
+				// 	tempScoreList[index] = score
+				// }
+				copy(tempScoreList, scoreList)
 
 				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
 					return int(a.Rank - b.Rank)
@@ -1108,9 +1111,10 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
 			{
 				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
-				for index, score := range scoreList {
-					tempScoreList[index] = score
-				}
+				// for index, score := range scoreList {
+				// 	tempScoreList[index] = score
+				// }
+				copy(tempScoreList, scoreList)
 
 				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
 					return int(a.Rank - b.Rank)
