@@ -51,6 +51,7 @@ func Site() gin.HandlerFunc {
 					fmt.Println(string(debug.Stack()))
 				}
 
+				// 这个好像不能发送给客户端
 				c.JSON(http.StatusOK, core.ResultMessage{
 					Success: false,
 					Message: fmt.Sprintf("系统出现错误#%s，请联系管理员！详细：%s", errorCode, errorDesc),
