@@ -53,11 +53,13 @@ func CreateGinEngine() *gin.Engine {
 
 	// 如果配置成是反向代理的后端，这个gip压缩就不需要了
 	// 这个必须放在 engine.Use(middleware.Site())，
-	//否则 Site() 中捕获异常后，压缩过程会被意外中断，造成客户端接收不到响应数据
-	engine.Use(gzip.Gzip(gzip.DefaultCompression))
+	// 否则 Site() 中捕获异常后，压缩过程会被意外中断，造成客户端接收不到响应数据
+	// engine.Use(gzip.Gzip(gzip.DefaultCompression))
 
 	engine.Use(middleware.Site())
 	engine.Use(middleware.CrossSite())
+
+	engine.Use(gzip.Gzip(gzip.DefaultCompression)) // 还是放在这里，主要错误由 action.Handle() 来处理
 
 	return engine
 }
