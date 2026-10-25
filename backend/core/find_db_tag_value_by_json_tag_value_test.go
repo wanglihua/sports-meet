@@ -21,7 +21,7 @@ type testEntity struct {
 }
 
 func TestReflect(t *testing.T) {
-	var itemType = reflect.TypeOf(testEntity{})
+	var itemType = reflect.TypeFor[testEntity]()
 	fmt.Println(itemType.Name())
 	fmt.Println(itemType.PkgPath())
 	fmt.Println(itemType.String())
