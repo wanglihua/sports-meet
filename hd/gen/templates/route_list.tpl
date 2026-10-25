@@ -14,7 +14,6 @@ import (
 	"github.com/doug-martin/goqu/v9/exp"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
-	"github.com/sirupsen/logrus"
 )
 
 type {{ entity.NamePascalCase }}ListActionParam struct {
@@ -52,9 +51,7 @@ func {{ entity.NameCamelCase }}ListRoute(routerGroup *gin.RouterGroup) {
 		var param ActionParam
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
-			err = fmt.Errorf("数据绑定错误，%w", err)
-			logrus.Error(err)
-			return err
+			return core.HandleCore(err)
 		}
 
 		var db = core.GetDb()
@@ -81,8 +78,7 @@ func {{ entity.NameCamelCase }}ListRoute(routerGroup *gin.RouterGroup) {
 			Where(criterionList...).
 			ScanVal(&{{ entity.NameCamelCase }}Count)
 		if err != nil {
-			logrus.Error(err)
-			return err
+			return core.HandleCore(err)
 		}
 
 		var sort = param.GetSort({{ entity.NameCamelCase }}ListItem, colMap)
@@ -96,9 +92,7 @@ func {{ entity.NameCamelCase }}ListRoute(routerGroup *gin.RouterGroup) {
 			Limit(param.PageSize()).
 			ScanVals(&{{ entity.NameCamelCase }}IdList)
 		if err != nil {
-			err = fmt.Errorf("获取{{ entity.Comment }}Id列表发生错误，%w", err)
-			logrus.Error(err)
-			return err
+			return core.HandleCore(err)
 		}
 
 		if len({{ entity.NameCamelCase }}IdList) == 0 {
@@ -112,9 +106,7 @@ func {{ entity.NameCamelCase }}ListRoute(routerGroup *gin.RouterGroup) {
 			Order(sort).
 			ScanStructs(&{{ entity.NameCamelCase }}List)
 		if err != nil {
-			err = fmt.Errorf("获取{{ entity.Comment }}列表发生错误，%w", err)
-			logrus.Error(err)
-			return err
+			return core.HandleCore(err)
 		}
 
 		c.JSON(http.StatusOK, ActionResult{

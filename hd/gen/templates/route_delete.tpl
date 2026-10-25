@@ -11,7 +11,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
-	"github.com/sirupsen/logrus"
 )
 
 type {{ entity.NamePascalCase }}DeleteActionParam struct {
@@ -42,9 +41,7 @@ func {{ entity.NameCamelCase }}DeleteRoute(routerGroup *gin.RouterGroup) {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
-			err = fmt.Errorf("数据绑定错误，%w", err)
-			logrus.Error(err)
-			return err
+			return core.HandleError(err)
 		}
 
 		err = param.Validate()
@@ -58,9 +55,7 @@ func {{ entity.NameCamelCase }}DeleteRoute(routerGroup *gin.RouterGroup) {
 
 		err = db.BatchDelete({{ entity.TableAlias }}, {{ entity.TableAlias }}.Id.In(param.IdList))
 		if err != nil {
-			err = fmt.Errorf("批量删除{{ entity.Comment }}发生错误，%w", err)
-			logrus.Error(err)
-			return err
+			return core.HandleError(err)
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
