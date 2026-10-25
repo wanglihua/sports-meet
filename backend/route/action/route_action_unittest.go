@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/middleware"
-	"sport/server"
-	"sport/service/auth/servicePassword"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/middleware"
+	"cube/server"
+	"cube/service/auth/servicePassword"
 
 	"github.com/gin-gonic/gin"
 )

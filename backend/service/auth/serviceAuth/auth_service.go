@@ -8,10 +8,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/domain/passRes"
-	"sport/service/auth/servicePassword"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes"
+	"cube/service/auth/servicePassword"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/erni27/imcache"

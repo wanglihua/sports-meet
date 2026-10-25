@@ -3,8 +3,8 @@ package routeSite
 import (
 	"testing"
 
-	"sport/route/action"
-	"sport/server"
+	"cube/route/action"
+	"cube/server"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"

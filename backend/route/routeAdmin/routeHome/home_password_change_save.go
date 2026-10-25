@@ -6,12 +6,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/domain/passRes"
-	"sport/route/action"
-	"sport/service/auth/serviceAuth"
-	"sport/service/auth/servicePassword"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes"
+	"cube/route/action"
+	"cube/service/auth/serviceAuth"
+	"cube/service/auth/servicePassword"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"

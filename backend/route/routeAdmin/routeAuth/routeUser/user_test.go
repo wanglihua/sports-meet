@@ -3,10 +3,10 @@ package routeUser
 import (
 	"testing"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/route/action"
-	"sport/server"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/route/action"
+	"cube/server"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"

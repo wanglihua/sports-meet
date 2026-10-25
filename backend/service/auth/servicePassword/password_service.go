@@ -1,7 +1,7 @@
 package servicePassword
 
 import (
-	"sport/core/hash"
+	"cube/core/hash"
 
 	"github.com/google/uuid"
 )

@@ -1,8 +1,8 @@
 package serviceTimeToken
 
 import (
-	"sport/core"
-	"sport/core/hash"
+	"cube/core"
+	"cube/core/hash"
 
 	"time"
 )

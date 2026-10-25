@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"sport/core"
-	"sport/service/auth/servicePassResCate"
+	"cube/core"
+	"cube/service/auth/servicePassResCate"
 
 	"github.com/sirupsen/logrus"
 )

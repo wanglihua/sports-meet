@@ -1,10 +1,10 @@
 package routeSport
 
 import (
-	"sport/route/routeAdmin/routeSport/routeSportEvent"
-	"sport/route/routeAdmin/routeSport/routeSportEventScore"
-	"sport/route/routeAdmin/routeSport/routeSportMeet"
-	"sport/route/routeAdmin/routeSport/routeSportMeetAthlete"
+	"cube/route/routeAdmin/routeSport/routeSportEvent"
+	"cube/route/routeAdmin/routeSport/routeSportEventScore"
+	"cube/route/routeAdmin/routeSport/routeSportMeet"
+	"cube/route/routeAdmin/routeSport/routeSportMeetAthlete"
 
 	"github.com/gin-gonic/gin"
 )

@@ -1,6 +1,6 @@
 package passResCate
 
-import "sport/domain/domainAuth"
+import "cube/domain/domainAuth"
 
 // Storage 仓储管理
 const Storage = int64(217080801497089)

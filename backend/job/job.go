@@ -3,9 +3,9 @@ package job
 import (
 	"fmt"
 
-	"sport/config"
-	"sport/core"
-	"sport/service/serviceMqtt"
+	"cube/config"
+	"cube/core"
+	"cube/service/serviceMqtt"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/robfig/cron/v3"

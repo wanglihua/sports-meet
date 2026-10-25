@@ -5,12 +5,12 @@ import (
 	"net/url"
 	"slices"
 
-	"sport/core"
-	"sport/core/excel"
-	"sport/domain/domainSport"
-	"sport/domain/passRes"
-	"sport/route/action"
-	"sport/service/serviceSportEventScore"
+	"cube/core"
+	"cube/core/excel"
+	"cube/domain/domainSport"
+	"cube/domain/passRes"
+	"cube/route/action"
+	"cube/service/serviceSportEventScore"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"

@@ -3,7 +3,7 @@ package serviceUser
 import (
 	"time"
 
-	"sport/core"
+	"cube/core"
 )
 
 type UserService interface {

@@ -4,8 +4,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"sport/config"
-	"sport/core"
+	"cube/config"
+	"cube/core"
 
 	"github.com/gin-gonic/gin"
 )

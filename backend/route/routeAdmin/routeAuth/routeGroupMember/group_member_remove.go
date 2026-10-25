@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"net/http"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/domain/passRes"
-	"sport/route/action"
-	"sport/service/auth/serviceAuth"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes"
+	"cube/route/action"
+	"cube/service/auth/serviceAuth"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"

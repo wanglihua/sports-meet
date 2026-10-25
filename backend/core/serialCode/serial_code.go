@@ -6,7 +6,7 @@ import (
 	"strings"
 	"uuid"
 
-	"sport/core/entityId"
+	"cube/core/entityId"
 
 	"github.com/lithammer/shortuuid/v5"
 )

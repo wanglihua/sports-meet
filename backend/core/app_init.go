@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"sport/config"
+	"cube/config"
 
 	"github.com/gin-gonic/gin"
 	fileRotateLogs "github.com/lestrrat-go/file-rotatelogs"

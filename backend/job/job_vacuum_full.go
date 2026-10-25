@@ -3,7 +3,7 @@ package job
 import (
 	"fmt"
 
-	"sport/core"
+	"cube/core"
 
 	"github.com/sirupsen/logrus"
 )

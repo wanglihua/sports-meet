@@ -3,9 +3,9 @@ package servicePassRes
 import (
 	"fmt"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/domain/passRes"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes"
 
 	"github.com/sirupsen/logrus"
 )

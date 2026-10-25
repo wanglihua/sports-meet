@@ -1,7 +1,7 @@
 package core
 
 import (
-	"sport/core/sortOrder"
+	"cube/core/sortOrder"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"

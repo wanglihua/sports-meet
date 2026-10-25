@@ -3,8 +3,8 @@ package server
 import (
 	"fmt"
 
-	"sport/config"
-	"sport/core"
+	"cube/config"
+	"cube/core"
 
 	mqtt "github.com/mochi-mqtt/server/v2"
 	"github.com/mochi-mqtt/server/v2/hooks/auth"

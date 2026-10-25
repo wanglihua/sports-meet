@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"sport/core"
+	"cube/core"
 
 	"github.com/dchest/captcha"
 	"github.com/gin-gonic/gin"

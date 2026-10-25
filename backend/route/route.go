@@ -1,11 +1,11 @@
 package route
 
 import (
-	"sport/middleware"
-	"sport/route/routeAdmin"
-	"sport/route/routeSite"
-	"sport/route/routeStatic"
-	"sport/server"
+	"cube/middleware"
+	"cube/route/routeAdmin"
+	"cube/route/routeSite"
+	"cube/route/routeStatic"
+	"cube/server"
 
 	"github.com/gin-gonic/gin"
 )

@@ -3,8 +3,8 @@ package serviceSportMeet
 import (
 	"fmt"
 
-	"sport/core"
-	"sport/domain/domainSport"
+	"cube/core"
+	"cube/domain/domainSport"
 
 	"github.com/sirupsen/logrus"
 )

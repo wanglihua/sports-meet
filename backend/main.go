@@ -3,10 +3,10 @@ package main
 import (
 	"fmt"
 
-	"sport/config"
-	"sport/core"
-	"sport/route"
-	"sport/server"
+	"cube/config"
+	"cube/core"
+	"cube/route"
+	"cube/server"
 )
 
 func main() {

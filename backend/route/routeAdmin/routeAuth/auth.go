@@ -1,13 +1,13 @@
 package routeAuth
 
 import (
-	"sport/route/routeAdmin/routeAuth/routeAdminUser"
-	"sport/route/routeAdmin/routeAuth/routeGroup"
-	"sport/route/routeAdmin/routeAuth/routeGroupMember"
-	"sport/route/routeAdmin/routeAuth/routeGroupPassRes"
-	"sport/route/routeAdmin/routeAuth/routePassRes"
-	"sport/route/routeAdmin/routeAuth/routeUser"
-	"sport/route/routeAdmin/routeAuth/routeUserLoginLog"
+	"cube/route/routeAdmin/routeAuth/routeAdminUser"
+	"cube/route/routeAdmin/routeAuth/routeGroup"
+	"cube/route/routeAdmin/routeAuth/routeGroupMember"
+	"cube/route/routeAdmin/routeAuth/routeGroupPassRes"
+	"cube/route/routeAdmin/routeAuth/routePassRes"
+	"cube/route/routeAdmin/routeAuth/routeUser"
+	"cube/route/routeAdmin/routeAuth/routeUserLoginLog"
 
 	"github.com/gin-gonic/gin"
 )

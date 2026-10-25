@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"testing"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/route/action"
-	"sport/server"
-	"sport/service/auth/servicePassword"
-	"sport/service/auth/serviceUser"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/route/action"
+	"cube/server"
+	"cube/service/auth/servicePassword"
+	"cube/service/auth/serviceUser"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"

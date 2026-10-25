@@ -3,9 +3,9 @@ package servicePassResCate
 import (
 	"fmt"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/domain/passRes/passResCate"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes/passResCate"
 
 	"github.com/sirupsen/logrus"
 )

@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"sport/core"
+	"cube/core"
 
 	"github.com/dchest/captcha"
 	"github.com/gin-gonic/gin"

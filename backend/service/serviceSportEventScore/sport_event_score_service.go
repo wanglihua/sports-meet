@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"slices"
 
-	"sport/core"
-	"sport/domain/domainSport"
+	"cube/core"
+	"cube/domain/domainSport"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/sirupsen/logrus"

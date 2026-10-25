@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"sport/core"
+	"cube/core"
 
 	"github.com/sirupsen/logrus"
 )

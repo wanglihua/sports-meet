@@ -3,7 +3,7 @@ package middleware
 import (
 	"strings"
 
-	"sport/config"
+	"cube/config"
 
 	"github.com/gin-gonic/gin"
 )

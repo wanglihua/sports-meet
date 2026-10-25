@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"net/http"
 
-	"sport/core"
-	"sport/domain/passRes"
-	"sport/route/action"
-	"sport/service/auth/servicePassRes"
-	"sport/service/auth/servicePassResCate"
+	"cube/core"
+	"cube/domain/passRes"
+	"cube/route/action"
+	"cube/service/auth/servicePassRes"
+	"cube/service/auth/servicePassResCate"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"

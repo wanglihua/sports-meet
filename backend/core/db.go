@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"sport/config"
+	"cube/config"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"

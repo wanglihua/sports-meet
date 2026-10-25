@@ -1,7 +1,7 @@
 package routeSystem
 
 import (
-	"sport/route/routeAdmin/routeSystem/routeJob"
+	"cube/route/routeAdmin/routeSystem/routeJob"
 
 	"github.com/gin-gonic/gin"
 )

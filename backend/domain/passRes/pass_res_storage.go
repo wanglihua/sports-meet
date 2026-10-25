@@ -1,8 +1,8 @@
 package passRes
 
 import (
-	"sport/domain/domainAuth"
-	"sport/domain/passRes/passResCate"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes/passResCate"
 )
 
 // Warehouse 仓库

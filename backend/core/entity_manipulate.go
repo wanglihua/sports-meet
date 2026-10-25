@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"sport/core/entityId"
+	"cube/core/entityId"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"

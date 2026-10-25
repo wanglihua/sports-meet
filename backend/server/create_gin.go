@@ -1,9 +1,9 @@
 package server
 
 import (
-	"sport/config"
-	"sport/core"
-	"sport/middleware"
+	"cube/config"
+	"cube/core"
+	"cube/middleware"
 
 	"github.com/gin-contrib/gzip"
 	"github.com/gin-contrib/sessions"

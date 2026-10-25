@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strings"
 
-	"sport/core"
-	"sport/{% if entity.DomainPkg == "" %}domain{% else %}domain/{{ entity.DomainPkg }}{% endif %}"
-	"sport/domain/passRes"
-	"sport/route/action"
+	"cube/core"
+	"cube/{% if entity.DomainPkg == "" %}domain{% else %}domain/{{ entity.DomainPkg }}{% endif %}"
+	"cube/domain/passRes"
+	"cube/route/action"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"

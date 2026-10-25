@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"sport/config"
-	"sport/service/serviceMqtt"
+	"cube/config"
+	"cube/service/serviceMqtt"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/sirupsen/logrus"

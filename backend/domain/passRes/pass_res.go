@@ -1,6 +1,6 @@
 package passRes
 
-import "sport/domain/domainAuth"
+import "cube/domain/domainAuth"
 
 // GetAllPassResList 获取所有授权资源列表
 func GetAllPassResList() []int64 {

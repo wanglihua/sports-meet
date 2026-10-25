@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"sport/core/timezone"
+	"cube/core/timezone"
 
 	"github.com/sirupsen/logrus"
 )

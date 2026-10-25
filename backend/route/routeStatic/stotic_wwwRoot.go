@@ -6,8 +6,8 @@ import (
 	"io/fs"
 	"net/http"
 
-	"sport/config"
-	"sport/core"
+	"cube/config"
+	"cube/core"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"

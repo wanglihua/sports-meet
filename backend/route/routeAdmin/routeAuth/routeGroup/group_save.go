@@ -6,10 +6,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"sport/core"
-	"sport/domain/domainAuth"
-	"sport/domain/passRes"
-	"sport/route/action"
+	"cube/core"
+	"cube/domain/domainAuth"
+	"cube/domain/passRes"
+	"cube/route/action"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"

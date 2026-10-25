@@ -1,4 +1,4 @@
-module sport
+module cube
 
 go 1.27
 

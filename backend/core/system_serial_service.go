@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"sport/core/hash"
+	"cube/core/hash"
 
 	"github.com/klauspost/cpuid/v2"
 )

@@ -3,9 +3,9 @@ package routePassRes
 import (
 	"testing"
 
-	"sport/core"
-	"sport/route/action"
-	"sport/server"
+	"cube/core"
+	"cube/route/action"
+	"cube/server"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"

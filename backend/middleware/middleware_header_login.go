@@ -1,8 +1,8 @@
 package middleware
 
 import (
-	"sport/core"
-	"sport/service/auth/serviceAuth"
+	"cube/core"
+	"cube/service/auth/serviceAuth"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"

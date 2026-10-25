@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"sport/core"
-	"sport/{% if entity.DomainPkg == "" %}domain{% else %}domain/{{ entity.DomainPkg }}{% endif %}"
-	"sport/domain/passRes"
-	"sport/route/action"
+	"cube/core"
+	"cube/{% if entity.DomainPkg == "" %}domain{% else %}domain/{{ entity.DomainPkg }}{% endif %}"
+	"cube/domain/passRes"
+	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"

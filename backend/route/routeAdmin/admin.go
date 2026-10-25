@@ -1,11 +1,11 @@
 package routeAdmin
 
 import (
-	"sport/route/routeAdmin/routeAuth"
-	"sport/route/routeAdmin/routeCommon"
-	"sport/route/routeAdmin/routeHome"
-	"sport/route/routeAdmin/routeSport"
-	"sport/route/routeAdmin/routeSystem"
+	"cube/route/routeAdmin/routeAuth"
+	"cube/route/routeAdmin/routeCommon"
+	"cube/route/routeAdmin/routeHome"
+	"cube/route/routeAdmin/routeSport"
+	"cube/route/routeAdmin/routeSystem"
 
 	"github.com/gin-gonic/gin"
 )

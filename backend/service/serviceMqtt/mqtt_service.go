@@ -3,7 +3,7 @@ package serviceMqtt
 import (
 	"fmt"
 
-	"sport/core/hash"
+	"cube/core/hash"
 )
 
 type MqttService interface {

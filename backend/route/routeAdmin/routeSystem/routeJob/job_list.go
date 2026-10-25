@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strings"
 
-	"sport/core"
-	"sport/domain/passRes"
-	"sport/job"
-	"sport/route/action"
+	"cube/core"
+	"cube/domain/passRes"
+	"cube/job"
+	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"

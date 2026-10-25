@@ -8,7 +8,7 @@ import (
 	"runtime/debug"
 	"time"
 
-	"sport/core"
+	"cube/core"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
