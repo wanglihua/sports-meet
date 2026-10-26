@@ -1,5 +1,7 @@
 package core
 
+var _ error = ValidationError("")
+
 // ValidationError 验证错误异常类型定义
 type ValidationError string
 
