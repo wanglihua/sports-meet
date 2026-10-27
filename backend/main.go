@@ -19,6 +19,9 @@ func main() {
 	var engine = server.CreateGinEngine()
 	route.Route(engine)
 
+	// server.StartMqtt(engine)
+	// job.StartJob()
+
 	var webPort = config.GetEnv(config.WebPortEnv, config.WebPortDefault)
 	err = engine.Run(fmt.Sprintf(":%s", webPort))
 	if err != nil {

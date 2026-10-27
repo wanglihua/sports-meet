@@ -37,7 +37,7 @@ func CreateGinEngine() *gin.Engine {
 			return nil
 		}
 
-		redisStore.SetKeyPrefix("sport:")
+		redisStore.SetKeyPrefix("cube:")
 		redisStore.SetMaxAge(sessionMaxAge + 60) // redis 中比 session cookie 中多存那么一会会
 	} else { // 生产环境暂时不用 redis，就放到内存中存储
 		store = memstore.NewStore([]byte(config.SessionSecret))

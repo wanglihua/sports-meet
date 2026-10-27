@@ -1,8 +1,8 @@
 const getMqttUrl = () => {
     if (window.location.protocol === 'https:') {
-        return `wss://${window.location.hostname}:8082`;
+        return `wss://${window.location.hostname}:${window.location.port}/websocket`;
     } else {
-        return `ws://${window.location.hostname}:8082`;
+        return `ws://${window.location.hostname}:${window.location.port}/websocket`;
     }
 }
 

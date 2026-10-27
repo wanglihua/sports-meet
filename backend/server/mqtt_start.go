@@ -3,15 +3,14 @@ package server
 import (
 	"fmt"
 
-	"cube/config"
 	"cube/core"
 
+	"github.com/gin-gonic/gin"
 	mqtt "github.com/mochi-mqtt/server/v2"
 	"github.com/mochi-mqtt/server/v2/hooks/auth"
-	"github.com/mochi-mqtt/server/v2/listeners"
 )
 
-func StartMqtt() {
+func StartMqtt(engine *gin.Engine) {
 	server := mqtt.New(nil)
 	var err = server.AddHook(new(auth.AllowHook), nil) // Allow all connections.
 	if err != nil {
@@ -19,8 +18,7 @@ func StartMqtt() {
 		return
 	}
 
-	var mqttWebsocketPort = config.GetEnv(config.MqttWebsocketPortEnv, config.MqttWebsocketPortDefault)
-	var webSocketListener = listeners.NewWebsocket(listeners.Config{ID: "mqtt_websocket", Address: fmt.Sprintf(":%s", mqttWebsocketPort)})
+	var webSocketListener = NewWebsocket(engine)
 	// var tcpListener = listeners.NewTCP(listeners.Config{ID: "mqtt_tcp", Address: fmt.Sprintf(":%s", "8083")})
 
 	err = server.AddListener(webSocketListener)
