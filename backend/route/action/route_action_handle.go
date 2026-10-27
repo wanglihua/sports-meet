@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"cube/core"
+	"cube/domain/passRes"
 	"cube/service/auth/serviceAuth"
 
 	"github.com/gin-gonic/gin"
@@ -61,28 +62,42 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 		}()
 
 		var transaction = false
-		var passRes = int64(0)
+		var pr = passRes.NoLoginRequired
 
 		if cfg != nil {
 			transaction = cfg.Transaction
-			passRes = cfg.PassRes
+			pr = cfg.PassRes
 		}
 
 		var authService = serviceAuth.GetAuthService(c)
 
 		core.ErrorHandle(c, func() error {
-			hasPassRes, err := authService.HasPassRes(passRes)
-			if err != nil {
-				err = fmt.Errorf("判断用户权限是发生错误，%w", err)
-				logrus.Error(err)
-				return err
+			var needCheckPassRes = true
+			if pr == passRes.NoLoginRequired {
+				needCheckPassRes = false
 			}
 
-			if hasPassRes == false {
-				return core.ValidationError("用户当前没有登录或没有对应权限")
+			if pr == passRes.LoginRequired {
+				var isLogin = authService.IsLogin()
+				if isLogin {
+					needCheckPassRes = false
+				}
 			}
 
-			if !transaction {
+			if needCheckPassRes {
+				hasPassRes, err := authService.HasPassRes(pr)
+				if err != nil {
+					err = fmt.Errorf("判断用户权限是发生错误，%w", err)
+					logrus.Error(err)
+					return err
+				}
+
+				if hasPassRes == false {
+					return core.ValidationError("用户当前没有登录或没有对应权限")
+				}
+			}
+
+			if transaction == false {
 				return fn(c)
 			}
 

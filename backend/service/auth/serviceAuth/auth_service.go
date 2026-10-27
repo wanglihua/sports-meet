@@ -69,7 +69,7 @@ func (s *AuthServiceImpl) GetLoginUserId() int64 {
 
 // IsLogin 是否已登录
 func (s *AuthServiceImpl) IsLogin() bool {
-	return s.GetLoginUserId() != 0
+	return s.GetLoginUserId() > 0
 }
 
 // SetLoginUserId 设置登录用户Id
