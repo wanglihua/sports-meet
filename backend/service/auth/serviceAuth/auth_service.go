@@ -356,14 +356,6 @@ func (s *AuthServiceImpl) ReLoadPassResListForAllCachedUser() error {
 }
 
 func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool, error) {
-	if passResId == passRes.NoLoginRequired {
-		return true, nil
-	}
-
-	if passResId == passRes.LoginRequired {
-		return true, nil
-	}
-
 	// read from cache
 	cacheKey := s.getUserPassResCacheKey(userId, passResId)
 	if val, ok := authCache.Get(cacheKey); ok {
@@ -425,12 +417,20 @@ func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool,
 }
 
 func (s *AuthServiceImpl) UserHasPassRes(userId int64, passResIdList ...int64) (bool, error) {
+	if len(passResIdList) == 0 {
+		return true, nil
+	}
+
+	if len(passResIdList) == 1 && passResIdList[0] == passRes.NoLoginRequired {
+		return true, nil
+	}
+
 	if userId <= 0 {
 		return false, nil
 	}
 
-	if len(passResIdList) == 0 {
-		return false, nil
+	if len(passResIdList) == 1 && passResIdList[0] == passRes.LoginRequired {
+		return true, nil
 	}
 
 	for _, passResId := range passResIdList {
