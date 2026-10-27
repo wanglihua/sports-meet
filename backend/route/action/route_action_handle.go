@@ -21,6 +21,7 @@ type Config struct {
 
 func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 	return func(c *gin.Context) {
+		// 有gzip.Gzip middleware放在 middleware_site后面时，可能是zip流被截断
 		// 同样的 panic 错误处理，放在这里可以，放在middleware_site里面却不能提示错误，只是能记录错误日志
 		defer func() {
 			if err := recover(); err != nil {
