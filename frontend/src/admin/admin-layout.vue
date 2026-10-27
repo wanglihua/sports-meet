@@ -1,7 +1,10 @@
 <script setup>
+import {onMounted, onUnmounted, ref} from "vue";
 import {useRouter} from "vue-router";
-import {store} from '../core/prelude.js';
-import {onMounted} from "vue";
+import {ElNotification} from "element-plus"
+import mqtt from "mqtt";
+import {getMqttUrl, post, postNoErrorHandleNoMask, showConfirm, showSuccess, store} from '../core/prelude.js';
+import {ArrowDown} from "@element-plus/icons-vue";
 
 defineOptions({
     name: 'admin-layout',
@@ -9,10 +12,76 @@ defineOptions({
 
 const router = useRouter();
 
-onMounted(() => {
-    store.loadLogoTitle()
-})
+const loginName = ref("");
+const userName = ref("");
+const messageTopic = ref("");
+const menu = ref({});
 
+let mqttClient = null;
+
+onMounted(() => {
+    // check login
+    postNoErrorHandleNoMask("/api/admin/layout", {}, function (res) {
+        if (res.needLogin === true) {
+            router.push("/admin/login"); // 这个可以让界面迅速转换
+            window.location.href = "/admin/login"; // 用这个方式可以把那些未登录的提示框清除掉
+        }
+
+        loginName.value = res.loginName;
+        userName.value = res.userName;
+        messageTopic.value = res.messageTopic;
+        menu.value = res.menu;
+
+        // connectMqtt();
+    });
+});
+
+onUnmounted(() => {
+    // if (mqttClient) {
+    //     mqttClient.end();
+    // }
+});
+
+function loginUserMenuPasswordClick() {
+    router.push('/admin/password');
+}
+
+function loginUserMenuLogoutClick() {
+    showConfirm("确实要退出吗？", function () {
+        post('/api/admin/logout', {}, function (res) {
+            showSuccess(res.message);
+            router.push('/admin/login');
+        });
+    });
+}
+
+function connectMqtt() {
+    mqttClient = mqtt.connect(getMqttUrl());
+
+    mqttClient.on("connect", () => {
+        mqttClient.subscribe(messageTopic.value);
+    });
+
+    mqttClient.on("message", (topic, message) => {
+        if (topic === messageTopic.value) {
+            // 加载消息列表
+            store.loadMessageList();
+
+            // 显示消息提示框
+            const msg = message.toString();
+            ElNotification({
+                title: '新消息提示',
+                message: msg,
+                type: "primary",
+                // 这个提示暂时先这样
+                // onClick: () => {
+                //     messageDetail.value.show(msg.id);
+                // },
+                customClass: 'msg-notification',
+            });
+        }
+    });
+}
 </script>
 
 <template>
@@ -24,6 +93,24 @@ onMounted(() => {
                     <div class="text">**高级中学 {{ store.logoTitle }}</div>
                 </div>
             </RouterLink>
+            <div class="user">
+                <el-dropdown size="large" style="color: white;">
+                    <span style="line-height: 55px; outline-style: none;">
+                        {{ loginName }} {{ userName }}<i class="iconfont icon-system-user"/>
+                        <el-icon class="el-icon--right"><arrow-down/></el-icon>
+                    </span>
+                    <template #dropdown>
+                        <el-dropdown-menu>
+                            <el-dropdown-item @click="loginUserMenuPasswordClick">
+                                <i class="iconfont icon-password"/>修改密码
+                            </el-dropdown-item>
+                            <el-dropdown-item @click="loginUserMenuLogoutClick">
+                                <i class="iconfont icon-logout"/>退出登录
+                            </el-dropdown-item>
+                        </el-dropdown-menu>
+                    </template>
+                </el-dropdown>
+            </div>
         </el-header>
         <el-container>
             <el-aside class="admin-layout-aside" :style="{width: store.navMenuCollapsed === true? '60px': '180px'}">

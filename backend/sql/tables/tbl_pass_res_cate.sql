@@ -18,6 +18,6 @@ COMMENT ON TABLE tbl_pass_res_cate IS '资源类别';
 COMMENT ON COLUMN tbl_pass_res_cate.id IS 'id';
 COMMENT ON COLUMN tbl_pass_res_cate.name IS '名称';
 COMMENT ON COLUMN tbl_pass_res_cate.description IS '描述';
-COMMENT ON COLUMN tbl_pass_res_cate.ordinal IS '排序号'
+COMMENT ON COLUMN tbl_pass_res_cate.ordinal IS '排序号';
 COMMENT ON COLUMN tbl_pass_res_cate.create_time IS '创建时间';
 COMMENT ON COLUMN tbl_pass_res_cate.update_time IS '更新时间';

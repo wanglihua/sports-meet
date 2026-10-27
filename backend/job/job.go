@@ -42,10 +42,10 @@ func StartJob() {
 
 func connectMqtt() {
 	var mqttClientOptions = mqtt.NewClientOptions()
+
 	// mqttClientOptions.AddBroker(fmt.Sprintf("tcp://localhost:%s", "8083"))
 
-	var mqttWebsocketPort = config.GetEnv(config.MqttWebsocketPortEnv, config.MqttWebsocketPortDefault)
-	mqttClientOptions.AddBroker(fmt.Sprintf("ws://localhost:%s", mqttWebsocketPort))
+	mqttClientOptions.AddBroker(config.GetLocalWebSocketUrl())
 	mqttClientOptions.SetClientID("go-mqtt-client-job-status")
 
 	var connectHandler mqtt.OnConnectHandler = func(client mqtt.Client) {
