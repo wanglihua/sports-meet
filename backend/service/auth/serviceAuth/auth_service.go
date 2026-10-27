@@ -364,6 +364,14 @@ func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool,
 
 	var hasRes = false
 
+	if passResId == passRes.NoLoginRequired {
+		return true, nil
+	}
+
+	if passResId == passRes.LoginRequired {
+		return true, nil
+	}
+
 	var isAdmin, err = s.IsAdminWithoutCache(userId)
 	if err != nil {
 		logrus.Error(err)
@@ -371,6 +379,10 @@ func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool,
 	}
 
 	authCache.Set(s.getUserAdminCacheKey(userId), isAdmin, imcache.WithExpiration(authCacheExpireTime))
+
+	if passResId == passRes.AdminOnly && !isAdmin {
+		return false, nil
+	}
 
 	if isAdmin {
 		hasRes = true
@@ -438,9 +450,21 @@ func (s *AuthServiceImpl) UserHasPassRes(userId int64, passResIdList ...int64) (
 
 // HasPassRes 是否有权限
 func (s *AuthServiceImpl) HasPassRes(passResIdList ...int64) (bool, error) {
+	if len(passResIdList) == 0 {
+		return true, nil
+	}
+
+	if len(passResIdList) == 1 && passResIdList[0] == passRes.NoLoginRequired {
+		return true, nil
+	}
+
 	userId := s.GetLoginUserId()
 	if userId <= 0 {
 		return false, nil
+	}
+
+	if len(passResIdList) == 1 && passResIdList[0] == passRes.LoginRequired {
+		return true, nil
 	}
 
 	return s.UserHasPassRes(userId, passResIdList...)
