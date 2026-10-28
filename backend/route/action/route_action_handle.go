@@ -77,14 +77,27 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 				needCheckPassRes = false
 			}
 
-			if pr == passRes.LoginRequired {
-				var isLogin = authService.IsLogin()
-				if isLogin {
-					needCheckPassRes = false
-				}
+			var loginUserId = authService.GetLoginUserId()
+			if pr == passRes.LoginRequired && loginUserId > 0 {
+				needCheckPassRes = false
 			}
 
 			if needCheckPassRes {
+				if loginUserId <= 0 {
+					return core.ValidationError("用户当前没有登录")
+				}
+
+				if pr == passRes.AdminOnly {
+					var isAdmin, err = authService.IsAdmin(loginUserId)
+					if err != nil {
+						return core.HandleError(err)
+					}
+
+					if isAdmin == false {
+						return core.ValidationError("用户当前没有管理权限")
+					}
+				}
+
 				hasPassRes, err := authService.HasPassRes(pr)
 				if err != nil {
 					err = fmt.Errorf("判断用户权限是发生错误，%w", err)
@@ -93,7 +106,7 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 				}
 
 				if hasPassRes == false {
-					return core.ValidationError("用户当前没有登录或没有对应权限")
+					return core.ValidationError("用户当前没有对应权限")
 				}
 			}
 
