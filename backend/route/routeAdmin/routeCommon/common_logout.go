@@ -21,7 +21,7 @@ type CommonLogoutActionResult struct {
 	core.ResultMessage
 }
 
-func commonLogoutRoute(routerGroup *gin.RouterGroup) {
+func commonLogoutRoute(router *gin.RouterGroup) {
 	type ActionParam = CommonLogoutActionParam
 	type ActionResult = CommonLogoutActionResult
 
@@ -30,7 +30,7 @@ func commonLogoutRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.NoLoginRequired,
 	}
 
-	routerGroup.POST("logout", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("logout", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

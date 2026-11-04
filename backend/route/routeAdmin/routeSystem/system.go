@@ -6,6 +6,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Route(routerGroup *gin.RouterGroup) {
-	routeJob.Route(routerGroup)
+func Route(router *gin.RouterGroup) {
+	routeJob.Route(router)
 }

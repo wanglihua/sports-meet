@@ -39,7 +39,7 @@ type CommonLoginActionResult struct {
 	core.ResultMessage
 }
 
-func commonLoginRoute(routerGroup *gin.RouterGroup) {
+func commonLoginRoute(router *gin.RouterGroup) {
 	type ActionParam = CommonLoginActionParam
 	type ActionResult = CommonLoginActionResult
 
@@ -48,7 +48,7 @@ func commonLoginRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.NoLoginRequired,
 	}
 
-	routerGroup.POST("login", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("login", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

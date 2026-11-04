@@ -23,7 +23,7 @@ type GroupDetailActionResult struct {
 	Group GroupDetailModel `json:"group"`
 }
 
-func groupDetailRoute(routerGroup *gin.RouterGroup) {
+func groupDetailRoute(router *gin.RouterGroup) {
 	type ActionParam = GroupDetailActionParam
 	type ActionResult = GroupDetailActionResult
 
@@ -32,7 +32,7 @@ func groupDetailRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("group_detail", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("group_detail", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

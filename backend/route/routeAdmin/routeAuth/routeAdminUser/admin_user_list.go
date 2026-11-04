@@ -50,7 +50,7 @@ func (p *AdminUserListItem) ColMap() map[string]exp.IdentifierExpression {
 	}
 }
 
-func adminUserListRoute(routerGroup *gin.RouterGroup) {
+func adminUserListRoute(router *gin.RouterGroup) {
 	type ActionParam = AdminUserListActionParam
 	type ActionResult = AdminUserListActionResult
 
@@ -59,7 +59,7 @@ func adminUserListRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("admin_user_list", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("admin_user_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

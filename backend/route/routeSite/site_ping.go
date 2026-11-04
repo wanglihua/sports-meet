@@ -21,7 +21,7 @@ type PingActionResult struct {
 	core.ResultMessage
 }
 
-func sitePingRoute(routerGroup *gin.RouterGroup) {
+func sitePingRoute(router *gin.RouterGroup) {
 	type ActionParam = PingActionParam
 	type ActionResult = PingActionResult
 
@@ -30,7 +30,7 @@ func sitePingRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.NoLoginRequired,
 	}
 
-	routerGroup.POST("ping", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("ping", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

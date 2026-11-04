@@ -10,10 +10,10 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Route(routerGroup *gin.RouterGroup) {
-	routeAuth.Route(routerGroup)
-	routeCommon.Route(routerGroup)
-	routeHome.Route(routerGroup)
-	routeSport.Route(routerGroup)
-	routeSystem.Route(routerGroup)
+func Route(router *gin.RouterGroup) {
+	routeAuth.Route(router)
+	routeCommon.Route(router)
+	routeHome.Route(router)
+	routeSport.Route(router)
+	routeSystem.Route(router)
 }

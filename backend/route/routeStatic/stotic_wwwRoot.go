@@ -28,16 +28,16 @@ dir - the directory and all contents recursively
 //go:embed wwwRoot
 var wwwRootFs embed.FS
 
-func staticWwwRootRoute(routerGroup *gin.RouterGroup) {
+func staticWwwRootRoute(router *gin.RouterGroup) {
 	staticFs, err := fs.Sub(wwwRootFs, "wwwRoot/static")
 	if err != nil {
 		fmt.Println(fmt.Sprint(err))
 		logrus.Fatal(err)
 	}
 
-	routerGroup.StaticFS(config.StaticRouteUrl, http.FS(staticFs))
+	router.StaticFS(config.StaticRouteUrl, http.FS(staticFs))
 
-	routerGroup.GET("/favicon.webp", func(c *gin.Context) {
+	router.GET("/favicon.webp", func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
 			fileContent, err := wwwRootFs.ReadFile("wwwRoot/favicon.webp")
 			if err != nil {
@@ -61,7 +61,7 @@ func staticWwwRootRoute(routerGroup *gin.RouterGroup) {
 		308 (http.StatusPermanentRedirect) — like 301, but the browser must preserve the original HTTP method.
 	*/
 
-	routerGroup.GET("/", func(c *gin.Context) {
+	router.GET("/", func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
 			c.Redirect(http.StatusFound, "/admin")
 			return nil
@@ -84,11 +84,11 @@ func staticWwwRootRoute(routerGroup *gin.RouterGroup) {
 		})
 	}
 
-	routerGroup.GET("/admin", func(c *gin.Context) {
+	router.GET("/admin", func(c *gin.Context) {
 		indexHtmlRoute(c)
 	})
 
-	routerGroup.GET("/admin/*any", func(c *gin.Context) {
+	router.GET("/admin/*any", func(c *gin.Context) {
 		indexHtmlRoute(c)
 	})
 }

@@ -9,9 +9,9 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Route(routerGroup *gin.RouterGroup) {
-	routeSportEvent.Route(routerGroup)
-	routeSportEventScore.Route(routerGroup)
-	routeSportMeet.Route(routerGroup)
-	routeSportMeetAthlete.Route(routerGroup)
+func Route(router *gin.RouterGroup) {
+	routeSportEvent.Route(router)
+	routeSportEventScore.Route(router)
+	routeSportMeet.Route(router)
+	routeSportMeetAthlete.Route(router)
 }

@@ -22,7 +22,7 @@ type HomeDataActionResult struct {
 	AppVersion string `json:"appVersion"`
 }
 
-func homeDataRoute(routerGroup *gin.RouterGroup) {
+func homeDataRoute(router *gin.RouterGroup) {
 	type ActionParam = HomeDataActionParam
 	type ActionResult = HomeDataActionResult
 
@@ -31,7 +31,7 @@ func homeDataRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.LoginRequired,
 	}
 
-	routerGroup.POST("home_data", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("home_data", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

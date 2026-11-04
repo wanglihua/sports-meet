@@ -23,7 +23,7 @@ type HomeUploadFileResult struct {
 
 // 文件上传并限制上传大小的一个示例
 // https://github.com/gin-gonic/examples/tree/master/upload-file/limit-bytes
-func homeUploadFileRoute(routerGroup *gin.RouterGroup) {
+func homeUploadFileRoute(router *gin.RouterGroup) {
 	const maxUploadSize = 1 << 24 // 1 << 20 1MB, 1 << 24 16MB
 
 	type ActionParam = HomeUploadFileParam
@@ -36,7 +36,7 @@ func homeUploadFileRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.LoginRequired,
 	}
 
-	routerGroup.POST("home_upload_file", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("home_upload_file", action.Handle(actionConfig, func(c *gin.Context) error {
 		// Wrap the body reader so only MaxUploadSize bytes are allowed
 		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxUploadSize)
 

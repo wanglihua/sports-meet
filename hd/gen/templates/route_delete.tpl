@@ -28,7 +28,7 @@ type {{ entity.NamePascalCase }}DeleteActionResult struct {
 	core.ResultMessage
 }
 
-func {{ entity.NameCamelCase }}DeleteRoute(routerGroup *gin.RouterGroup) {
+func {{ entity.NameCamelCase }}DeleteRoute(router *gin.RouterGroup) {
 	type ActionParam = {{ entity.NamePascalCase }}DeleteActionParam
 	type ActionResult = {{ entity.NamePascalCase }}DeleteActionResult
 
@@ -37,7 +37,7 @@ func {{ entity.NameCamelCase }}DeleteRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("{{ entity.NameSnakeCase }}_delete", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("{{ entity.NameSnakeCase }}_delete", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

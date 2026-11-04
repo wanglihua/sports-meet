@@ -37,7 +37,7 @@ type GroupPassResRemoveActionResult struct {
 	core.ResultMessage
 }
 
-func groupPassResRemoveRoute(routerGroup *gin.RouterGroup) {
+func groupPassResRemoveRoute(router *gin.RouterGroup) {
 	type ActionParam = GroupPassResRemoveActionParam
 	type ActionResult = GroupPassResRemoveActionResult
 
@@ -46,7 +46,7 @@ func groupPassResRemoveRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("group_pass_res_remove", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("group_pass_res_remove", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

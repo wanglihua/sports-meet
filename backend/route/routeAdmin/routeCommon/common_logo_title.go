@@ -22,7 +22,7 @@ type CommonLogoActionResult struct {
 	Title string `json:"title"`
 }
 
-func commonLogoTitleRoute(routerGroup *gin.RouterGroup) {
+func commonLogoTitleRoute(router *gin.RouterGroup) {
 	type ActionParam = CommonLogoActionParam
 	type ActionResult = CommonLogoActionResult
 
@@ -31,7 +31,7 @@ func commonLogoTitleRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.LoginRequired,
 	}
 
-	routerGroup.POST("logo_title", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("logo_title", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

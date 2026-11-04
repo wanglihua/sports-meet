@@ -48,7 +48,7 @@ type GroupSaveActionResult struct {
 	Id int64 `json:"id"`
 }
 
-func groupSaveRoute(routerGroup *gin.RouterGroup) {
+func groupSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = GroupSaveActionParam
 	type ActionResult = GroupSaveActionResult
 
@@ -57,7 +57,7 @@ func groupSaveRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("group_save", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("group_save", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

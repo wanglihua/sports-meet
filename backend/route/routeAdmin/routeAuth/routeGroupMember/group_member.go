@@ -2,10 +2,10 @@ package routeGroupMember
 
 import "github.com/gin-gonic/gin"
 
-func Route(routerGroup *gin.RouterGroup) {
-	groupMemberAddRoute(routerGroup)
-	groupMemberGroupListRoute(routerGroup)
-	groupMemberRemoveRoute(routerGroup)
-	groupMemberUserListRoute(routerGroup)
+func Route(router *gin.RouterGroup) {
+	groupMemberAddRoute(router)
+	groupMemberGroupListRoute(router)
+	groupMemberRemoveRoute(router)
+	groupMemberUserListRoute(router)
 
 }

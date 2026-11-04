@@ -2,9 +2,9 @@ package routeGroupPassRes
 
 import "github.com/gin-gonic/gin"
 
-func Route(routerGroup *gin.RouterGroup) {
-	groupPassResAddRoute(routerGroup)
-	groupPassResGroupListRoute(routerGroup)
-	groupPassResPassResListRoute(routerGroup)
-	groupPassResRemoveRoute(routerGroup)
+func Route(router *gin.RouterGroup) {
+	groupPassResAddRoute(router)
+	groupPassResGroupListRoute(router)
+	groupPassResPassResListRoute(router)
+	groupPassResRemoveRoute(router)
 }

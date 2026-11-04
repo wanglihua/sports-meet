@@ -2,6 +2,6 @@ package routeUserLoginLog
 
 import "github.com/gin-gonic/gin"
 
-func Route(routerGroup *gin.RouterGroup) {
-	userLoginLogListRoute(routerGroup)
+func Route(router *gin.RouterGroup) {
+	userLoginLogListRoute(router)
 }

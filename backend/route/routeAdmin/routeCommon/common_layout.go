@@ -29,7 +29,7 @@ type CommonLayoutActionResult struct {
 	Menu         map[string]any `json:"menu"`
 }
 
-func commonLayoutRoute(routerGroup *gin.RouterGroup) {
+func commonLayoutRoute(router *gin.RouterGroup) {
 	type ActionParam = CommonLayoutActionParam
 	type ActionResult = CommonLayoutActionResult
 
@@ -41,7 +41,7 @@ func commonLayoutRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.NoLoginRequired,
 	}
 
-	routerGroup.POST("layout", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("layout", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

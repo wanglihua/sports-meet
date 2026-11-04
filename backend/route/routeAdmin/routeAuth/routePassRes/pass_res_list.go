@@ -49,7 +49,7 @@ type PassResListActionResult struct {
 	PassResCount int               `json:"passResCount"`
 }
 
-func passResListRoute(routerGroup *gin.RouterGroup) {
+func passResListRoute(router *gin.RouterGroup) {
 	type ActionParam = PassResListActionParam
 	type ActionResult = PassResListActionResult
 
@@ -58,7 +58,7 @@ func passResListRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("pass_res_list", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("pass_res_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param ActionParam
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

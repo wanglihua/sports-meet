@@ -63,7 +63,7 @@ type SportEventSaveActionResult struct {
 	Id int64 `json:"id"`
 }
 
-func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
+func sportEventSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = SportEventSaveActionParam
 	type ActionResult = SportEventSaveActionResult
 
@@ -74,7 +74,7 @@ func sportEventSaveRoute(routerGroup *gin.RouterGroup) {
 
 	var sportMeetService = serviceSportMeet.GetSportMeetService()
 
-	routerGroup.POST("sport_event_save", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_event_save", action.Handle(actionConfig, func(c *gin.Context) error {
 		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()
 		if err != nil {
 			err = fmt.Errorf("获取当前举行中运动会Id，发生错误，%w", err)

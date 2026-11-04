@@ -41,7 +41,7 @@ type {{ entity.NamePascalCase }}SaveActionResult struct {
 	Id int64 `json:"id"`
 }
 
-func {{ entity.NameCamelCase }}SaveRoute(routerGroup *gin.RouterGroup) {
+func {{ entity.NameCamelCase }}SaveRoute(router *gin.RouterGroup) {
 	type ActionParam = {{ entity.NamePascalCase }}SaveActionParam
 	type ActionResult = {{ entity.NamePascalCase }}SaveActionResult
 
@@ -50,7 +50,7 @@ func {{ entity.NameCamelCase }}SaveRoute(routerGroup *gin.RouterGroup) {
 		PassRes:	 passRes.AdminOnly,
 	}
 
-	routerGroup.POST("{{ entity.NameSnakeCase }}_save", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("{{ entity.NameSnakeCase }}_save", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

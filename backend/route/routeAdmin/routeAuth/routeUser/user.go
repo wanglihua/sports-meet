@@ -2,9 +2,9 @@ package routeUser
 
 import "github.com/gin-gonic/gin"
 
-func Route(routerGroup *gin.RouterGroup) {
-	userDeleteRoute(routerGroup)
-	userDetailRoute(routerGroup)
-	userListRoute(routerGroup)
-	userSaveRoute(routerGroup)
+func Route(router *gin.RouterGroup) {
+	userDeleteRoute(router)
+	userDetailRoute(router)
+	userListRoute(router)
+	userSaveRoute(router)
 }

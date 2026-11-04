@@ -22,7 +22,7 @@ type {{ entity.NamePascalCase }}DetailActionResult struct {
 	{{ entity.NamePascalCase }} {{ entity.NamePascalCase }}DetailModel `json:"{{ entity.NameCamelCase }}"`
 }
 
-func {{ entity.NameCamelCase }}DetailRoute(routerGroup *gin.RouterGroup) {
+func {{ entity.NameCamelCase }}DetailRoute(router *gin.RouterGroup) {
 	type ActionParam = {{ entity.NamePascalCase }}DetailActionParam
 	type ActionResult = {{ entity.NamePascalCase }}DetailActionResult
 
@@ -31,7 +31,7 @@ func {{ entity.NameCamelCase }}DetailRoute(routerGroup *gin.RouterGroup) {
 		PassRes:	 passRes.AdminOnly,
 	}
 
-	routerGroup.POST("{{ entity.NameSnakeCase }}_detail", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("{{ entity.NameSnakeCase }}_detail", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

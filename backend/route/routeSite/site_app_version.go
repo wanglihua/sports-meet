@@ -14,10 +14,10 @@ type SiteAppVersionActionResult struct {
 	Version string `json:"version"`
 }
 
-func siteAppVersion(routerGroup *gin.RouterGroup) {
+func siteAppVersion(router *gin.RouterGroup) {
 	type ActionResult = SiteAppVersionActionResult
 
-	routerGroup.POST("version", func(c *gin.Context) {
+	router.POST("version", func(c *gin.Context) {
 		var version = config.AppVersion
 
 		c.JSON(http.StatusOK, ActionResult{

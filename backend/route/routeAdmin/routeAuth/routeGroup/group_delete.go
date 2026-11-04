@@ -29,7 +29,7 @@ type GroupDeleteActionResult struct {
 	core.ResultMessage
 }
 
-func groupDeleteRoute(routerGroup *gin.RouterGroup) {
+func groupDeleteRoute(router *gin.RouterGroup) {
 	type ActionParam = GroupDeleteActionParam
 	type ActionResult = GroupDeleteActionResult
 
@@ -38,7 +38,7 @@ func groupDeleteRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("group_delete", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("group_delete", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

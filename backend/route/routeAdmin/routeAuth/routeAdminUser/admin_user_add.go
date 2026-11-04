@@ -32,7 +32,7 @@ type AdminUserAddResult struct {
 	core.ResultMessage
 }
 
-func adminUserAddRoute(routerGroup *gin.RouterGroup) {
+func adminUserAddRoute(router *gin.RouterGroup) {
 	type ActionParam = AdminUserAddParam
 	type ActionResult = AdminUserAddResult
 
@@ -41,7 +41,7 @@ func adminUserAddRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("admin_user_add", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("admin_user_add", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

@@ -32,7 +32,7 @@ type AdminUserRemoveResult struct {
 	core.ResultMessage
 }
 
-func adminUserRemoveRoute(routerGroup *gin.RouterGroup) {
+func adminUserRemoveRoute(router *gin.RouterGroup) {
 	type ActionParam = AdminUserRemoveParam
 	type ActionResult = AdminUserRemoveResult
 
@@ -41,7 +41,7 @@ func adminUserRemoveRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("admin_user_remove", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("admin_user_remove", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

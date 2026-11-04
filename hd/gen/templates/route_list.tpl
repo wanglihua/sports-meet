@@ -38,7 +38,7 @@ type {{ entity.NamePascalCase }}ListActionResult struct {
 	{{ entity.NamePascalCase }}Count int             `json:"{{ entity.NameCamelCase }}Count"`
 }
 
-func {{ entity.NameCamelCase }}ListRoute(routerGroup *gin.RouterGroup) {
+func {{ entity.NameCamelCase }}ListRoute(router *gin.RouterGroup) {
 	type ActionParam = {{ entity.NamePascalCase }}ListActionParam
 	type ActionResult = {{ entity.NamePascalCase }}ListActionResult
 
@@ -47,7 +47,7 @@ func {{ entity.NameCamelCase }}ListRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("{{ entity.NameSnakeCase }}_list", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("{{ entity.NameSnakeCase }}_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param ActionParam
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

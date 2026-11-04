@@ -32,10 +32,10 @@ func (p *SiteCaptchaVerifyActionParam) Validate() error {
 	return nil
 }
 
-func siteCaptchaVerifyRoute(routerGroup *gin.RouterGroup) {
+func siteCaptchaVerifyRoute(router *gin.RouterGroup) {
 	type ActionParam = SiteCaptchaVerifyActionParam
 
-	routerGroup.POST("captcha_verify", func(c *gin.Context) {
+	router.POST("captcha_verify", func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
 			var param = ActionParam{}
 			var err = c.ShouldBindWith(&param, binding.JSON)

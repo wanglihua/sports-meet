@@ -23,7 +23,7 @@ type SportMeetDetailActionResult struct {
 	SportMeet SportMeetDetailModel `json:"sportMeet"`
 }
 
-func sportMeetDetailRoute(routerGroup *gin.RouterGroup) {
+func sportMeetDetailRoute(router *gin.RouterGroup) {
 	type ActionParam = SportMeetDetailActionParam
 	type ActionResult = SportMeetDetailActionResult
 
@@ -32,7 +32,7 @@ func sportMeetDetailRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("sport_meet_detail", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_meet_detail", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

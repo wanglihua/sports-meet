@@ -24,7 +24,7 @@ type HomePasswordChangeShowResult struct {
 	UserName  string `json:"userName"`
 }
 
-func homePasswordChangeShowRoute(routerGroup *gin.RouterGroup) {
+func homePasswordChangeShowRoute(router *gin.RouterGroup) {
 	type ActionParam = HomePasswordChangeShowParam
 	type ActionResult = HomePasswordChangeShowResult
 
@@ -33,7 +33,7 @@ func homePasswordChangeShowRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.LoginRequired,
 	}
 
-	routerGroup.POST("password_change_show", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("password_change_show", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

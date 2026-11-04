@@ -31,7 +31,7 @@ type SportEventScoreRankActionResult struct {
 	core.ResultMessage
 }
 
-func sportEventScoreRankRoute(routerGroup *gin.RouterGroup) {
+func sportEventScoreRankRoute(router *gin.RouterGroup) {
 	type ActionParam = SportEventScoreRankActionParam
 	type ActionResult = SportEventScoreRankActionResult
 
@@ -42,7 +42,7 @@ func sportEventScoreRankRoute(routerGroup *gin.RouterGroup) {
 
 	var sportEventScoreService = serviceSportEventScore.GetSportEventScoreService()
 
-	routerGroup.POST("sport_event_score_rank", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_event_score_rank", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

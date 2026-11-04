@@ -2,7 +2,7 @@ package routeStatic
 
 import "github.com/gin-gonic/gin"
 
-func Route(routerGroup *gin.RouterGroup) {
-	staticUploadRoute(routerGroup)
-	staticWwwRootRoute(routerGroup)
+func Route(router *gin.RouterGroup) {
+	staticUploadRoute(router)
+	staticWwwRootRoute(router)
 }

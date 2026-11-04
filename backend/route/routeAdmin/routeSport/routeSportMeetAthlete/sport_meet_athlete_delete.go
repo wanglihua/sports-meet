@@ -29,7 +29,7 @@ type SportMeetAthleteDeleteActionResult struct {
 	core.ResultMessage
 }
 
-func sportMeetAthleteDeleteRoute(routerGroup *gin.RouterGroup) {
+func sportMeetAthleteDeleteRoute(router *gin.RouterGroup) {
 	type ActionParam = SportMeetAthleteDeleteActionParam
 	type ActionResult = SportMeetAthleteDeleteActionResult
 
@@ -38,7 +38,7 @@ func sportMeetAthleteDeleteRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("sport_meet_athlete_delete", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_meet_athlete_delete", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

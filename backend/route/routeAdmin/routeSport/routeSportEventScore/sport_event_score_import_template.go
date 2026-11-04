@@ -31,7 +31,7 @@ type SportEventScoreImportTemplateActionResult struct {
 	core.ResultMessage
 }
 
-func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
+func sportEventScoreImportTemplateRoute(router *gin.RouterGroup) {
 	type ActionParam = SportEventScoreImportTemplateActionParam
 	type ActionResult = SportEventScoreImportTemplateActionResult
 
@@ -40,7 +40,7 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("sport_event_score_import_template", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_event_score_import_template", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
@@ -102,12 +102,12 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		//err = excelFile.SetCellValue(sheetName, "B1", "年级")
-		//if err != nil {
+		// err = excelFile.SetCellValue(sheetName, "B1", "年级")
+		// if err != nil {
 		//	err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 		//	logrus.Error(err)
 		//	return err
-		//}
+		// }
 
 		err = excelFile.SetCellValue(sheetName, "B1", "班级")
 		if err != nil {
@@ -139,12 +139,12 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		//err = excelFile.SetCellValue(sheetName, "B2", gradeName)
-		//if err != nil {
+		// err = excelFile.SetCellValue(sheetName, "B2", gradeName)
+		// if err != nil {
 		//	err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 		//	logrus.Error(err)
 		//	return err
-		//}
+		// }
 
 		err = excelFile.SetCellValue(sheetName, "B2", fmt.Sprintf("%s%d", gradeAlias, 1))
 		if err != nil {
@@ -175,12 +175,12 @@ func sportEventScoreImportTemplateRoute(routerGroup *gin.RouterGroup) {
 			return err
 		}
 
-		//err = excelFile.SetCellValue(sheetName, "B3", gradeName)
-		//if err != nil {
+		// err = excelFile.SetCellValue(sheetName, "B3", gradeName)
+		// if err != nil {
 		//	err = fmt.Errorf("写入单元格内容，发生错误，%w", err)
 		//	logrus.Error(err)
 		//	return err
-		//}
+		// }
 
 		err = excelFile.SetCellValue(sheetName, "B3", fmt.Sprintf("%s%d", gradeAlias, 2))
 		if err != nil {

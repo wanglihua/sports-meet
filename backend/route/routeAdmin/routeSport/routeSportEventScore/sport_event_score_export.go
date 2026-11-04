@@ -35,7 +35,7 @@ type SportEventScoreExportActionResult struct {
 	core.ResultMessage
 }
 
-func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
+func sportEventScoreExportRoute(router *gin.RouterGroup) {
 	type ActionParam = SportEventScoreExportActionParam
 	type ActionResult = SportEventScoreExportActionResult
 
@@ -46,7 +46,7 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 	var sportEventScoreService = serviceSportEventScore.GetSportEventScoreService()
 
-	routerGroup.POST("sport_event_score_export", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_event_score_export", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
@@ -437,14 +437,14 @@ func sportEventScoreExportRoute(routerGroup *gin.RouterGroup) {
 
 			if len(sheetScoreList) >= 8 {
 				var tempScoreList = make([]domainSport.SportEventScoreEntity, 8)
-				//tempScoreList[0] = sheetScoreList[3]
-				//tempScoreList[1] = sheetScoreList[4]
-				//tempScoreList[2] = sheetScoreList[2]
-				//tempScoreList[3] = sheetScoreList[5]
-				//tempScoreList[4] = sheetScoreList[1]
-				//tempScoreList[5] = sheetScoreList[6]
-				//tempScoreList[6] = sheetScoreList[0]
-				//tempScoreList[7] = sheetScoreList[7]
+				// tempScoreList[0] = sheetScoreList[3]
+				// tempScoreList[1] = sheetScoreList[4]
+				// tempScoreList[2] = sheetScoreList[2]
+				// tempScoreList[3] = sheetScoreList[5]
+				// tempScoreList[4] = sheetScoreList[1]
+				// tempScoreList[5] = sheetScoreList[6]
+				// tempScoreList[6] = sheetScoreList[0]
+				// tempScoreList[7] = sheetScoreList[7]
 
 				tempScoreList[0] = sheetScoreList[6] // 7
 				tempScoreList[1] = sheetScoreList[4] // 5

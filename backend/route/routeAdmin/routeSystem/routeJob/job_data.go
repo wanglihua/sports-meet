@@ -22,7 +22,7 @@ type JobDataActionResult struct {
 	JobStatusTopic string `json:"jobStatusTopic"`
 }
 
-func jobDataRoute(routerGroup *gin.RouterGroup) {
+func jobDataRoute(router *gin.RouterGroup) {
 	type ActionParam = JobDataActionParam
 	type ActionResult = JobDataActionResult
 
@@ -33,7 +33,7 @@ func jobDataRoute(routerGroup *gin.RouterGroup) {
 
 	var mqttService = serviceMqtt.GetMqttService()
 
-	routerGroup.POST("job_data", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("job_data", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

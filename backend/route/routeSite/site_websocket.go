@@ -10,7 +10,7 @@ import (
 )
 
 // just a websocket demo
-func siteWebsocketRoute(routerGroup *gin.RouterGroup) {
+func siteWebsocketRoute(router *gin.RouterGroup) {
 
 	var upgrader = websocket.Upgrader{
 		// Allow all origins for development; restrict this in production.
@@ -19,7 +19,7 @@ func siteWebsocketRoute(routerGroup *gin.RouterGroup) {
 		},
 	}
 
-	routerGroup.GET("websocket", func(c *gin.Context) {
+	router.GET("websocket", func(c *gin.Context) {
 		conn, err := upgrader.Upgrade(c.Writer, c.Request, nil)
 		if err != nil {
 			logrus.Errorf("WebSocket upgrade error: %v", err)

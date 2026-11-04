@@ -67,7 +67,7 @@ type GroupPassResPassResListActionResult struct {
 	ListModeList []GroupPassResListMode        `json:"listModeList"`
 }
 
-func groupPassResPassResListRoute(routerGroup *gin.RouterGroup) {
+func groupPassResPassResListRoute(router *gin.RouterGroup) {
 	type ActionParam = GroupPassResPassResListActionParam
 	type ActionResult = GroupPassResPassResListActionResult
 
@@ -76,7 +76,7 @@ func groupPassResPassResListRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("group_pass_res_pass_res_list", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("group_pass_res_pass_res_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param ActionParam
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

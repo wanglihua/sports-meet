@@ -10,7 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func staticUploadRoute(routerGroup *gin.RouterGroup) {
+func staticUploadRoute(router *gin.RouterGroup) {
 	// 这个目录可以用户存放下载文件
 	var uploadFileDir = filepath.Join(core.GetAppPath(), "static", "upload")
 	if _, err := os.Stat(uploadFileDir); os.IsNotExist(err) { // 判断文件文件夹是不是存在
@@ -21,5 +21,5 @@ func staticUploadRoute(routerGroup *gin.RouterGroup) {
 		}
 	}
 
-	routerGroup.Static(config.UploadRouteUrl, uploadFileDir)
+	router.Static(config.UploadRouteUrl, uploadFileDir)
 }

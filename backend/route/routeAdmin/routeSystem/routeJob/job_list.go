@@ -35,7 +35,7 @@ type JobListActionResult struct {
 	JobCount int                `json:"jobCount"`
 }
 
-func jobListRoute(routerGroup *gin.RouterGroup) {
+func jobListRoute(router *gin.RouterGroup) {
 	type ActionParam = JobListActionParam
 	type ActionResult = JobListActionResult
 
@@ -44,7 +44,7 @@ func jobListRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("job_list", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("job_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

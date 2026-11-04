@@ -29,7 +29,7 @@ type SportMeetSetCurrentActionResult struct {
 	core.ResultMessage
 }
 
-func sportMeetSetCurrentRoute(routerGroup *gin.RouterGroup) {
+func sportMeetSetCurrentRoute(router *gin.RouterGroup) {
 	type ActionParam = SportMeetSetCurrentActionParam
 	type ActionResult = SportMeetSetCurrentActionResult
 
@@ -38,7 +38,7 @@ func sportMeetSetCurrentRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("sport_meet_set_current", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_meet_set_current", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

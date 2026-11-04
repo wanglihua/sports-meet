@@ -19,10 +19,10 @@ type SiteCaptchaCreateActionResult struct {
 	Image string `json:"image"`
 }
 
-func siteCaptchaCreateRoute(routerGroup *gin.RouterGroup) {
+func siteCaptchaCreateRoute(router *gin.RouterGroup) {
 	type ActionResult = SiteCaptchaCreateActionResult
 
-	routerGroup.POST("captcha_create", func(c *gin.Context) {
+	router.POST("captcha_create", func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
 			// length := captcha.DefaultLen
 			length := 4

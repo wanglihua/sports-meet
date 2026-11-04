@@ -35,7 +35,7 @@ type SportEventScoreImportActionResult struct {
 	core.ResultMessage
 }
 
-func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
+func sportEventScoreImportRoute(router *gin.RouterGroup) {
 	type ActionParam = SportEventScoreImportActionParam
 	type ActionResult = SportEventScoreImportActionResult
 
@@ -44,7 +44,7 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("sport_event_score_import", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_event_score_import", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.Bind(&param)
 		if err != nil {
@@ -173,9 +173,9 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 					score.Code = value
 				}
 
-				//// 年级
-				//current++
-				//if index == current {
+				// // 年级
+				// current++
+				// if index == current {
 				//	if value == "" {
 				//		return core.ValidationError(fmt.Sprintf("第%d行，年级不能为空", rowIndex+1))
 				//	}
@@ -186,7 +186,7 @@ func sportEventScoreImportRoute(routerGroup *gin.RouterGroup) {
 				//	}
 				//
 				//	score.Grade = grade.Id
-				//}
+				// }
 
 				// 班级
 				current++

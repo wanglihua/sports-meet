@@ -37,7 +37,7 @@ type GroupPassResAddActionResult struct {
 	core.ResultMessage
 }
 
-func groupPassResAddRoute(routerGroup *gin.RouterGroup) {
+func groupPassResAddRoute(router *gin.RouterGroup) {
 	type ActionParam = GroupPassResAddActionParam
 	type ActionResult = GroupPassResAddActionResult
 
@@ -46,7 +46,7 @@ func groupPassResAddRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("group_pass_res_add", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("group_pass_res_add", action.Handle(actionConfig, func(c *gin.Context) error {
 		var authService = serviceAuth.GetAuthService(c)
 
 		var param = ActionParam{}

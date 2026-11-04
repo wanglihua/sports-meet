@@ -12,12 +12,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Route(routerGroup *gin.RouterGroup) {
-	routeAdminUser.Route(routerGroup)
-	routeGroup.Route(routerGroup)
-	routeGroupMember.Route(routerGroup)
-	routeGroupPassRes.Route(routerGroup)
-	routePassRes.Route(routerGroup)
-	routeUser.Route(routerGroup)
-	routeUserLoginLog.Route(routerGroup)
+func Route(router *gin.RouterGroup) {
+	routeAdminUser.Route(router)
+	routeGroup.Route(router)
+	routeGroupMember.Route(router)
+	routeGroupPassRes.Route(router)
+	routePassRes.Route(router)
+	routeUser.Route(router)
+	routeUserLoginLog.Route(router)
 }

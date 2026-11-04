@@ -73,7 +73,7 @@ type SportEventListActionResult struct {
 	StageList       []domainSport.SportEventStage `json:"stageList"`
 }
 
-func sportEventListRoute(routerGroup *gin.RouterGroup) {
+func sportEventListRoute(router *gin.RouterGroup) {
 	type ActionParam = SportEventListActionParam
 	type ActionResult = SportEventListActionResult
 
@@ -84,7 +84,7 @@ func sportEventListRoute(routerGroup *gin.RouterGroup) {
 
 	var sportMeetService = serviceSportMeet.GetSportMeetService()
 
-	routerGroup.POST("sport_event_list", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("sport_event_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()
 		if err != nil {
 			err = fmt.Errorf("获取当前举行中运动会Id，发生错误，%w", err)

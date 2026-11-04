@@ -26,7 +26,7 @@ type PassResInitDataActionResult struct {
 	core.ResultMessage
 }
 
-func passResInitDataRoute(routerGroup *gin.RouterGroup) {
+func passResInitDataRoute(router *gin.RouterGroup) {
 	type ActionParam = PassResInitDataActionParam
 	type ActionResult = PassResInitDataActionResult
 
@@ -38,7 +38,7 @@ func passResInitDataRoute(routerGroup *gin.RouterGroup) {
 		PassRes:     passRes.AdminOnly,
 	}
 
-	routerGroup.POST("pass_res_init_data", action.Handle(actionConfig, func(c *gin.Context) error {
+	router.POST("pass_res_init_data", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

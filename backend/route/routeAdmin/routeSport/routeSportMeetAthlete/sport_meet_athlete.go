@@ -2,9 +2,9 @@ package routeSportMeetAthlete
 
 import "github.com/gin-gonic/gin"
 
-func Route(routerGroup *gin.RouterGroup) {
-	sportMeetAthleteDeleteRoute(routerGroup)
-	sportMeetAthleteDetailRoute(routerGroup)
-	sportMeetAthleteListRoute(routerGroup)
-	sportMeetAthleteSaveRoute(routerGroup)
+func Route(router *gin.RouterGroup) {
+	sportMeetAthleteDeleteRoute(router)
+	sportMeetAthleteDetailRoute(router)
+	sportMeetAthleteListRoute(router)
+	sportMeetAthleteSaveRoute(router)
 }
