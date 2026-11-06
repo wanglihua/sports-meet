@@ -20,7 +20,7 @@ func SetEnv(key, value string) error {
 }
 
 func LoadEnvFile() error {
-	appEnv := os.Getenv("APP_ENV")
+	appEnv := os.Getenv("SPORT_APP_ENV")
 	fileName := ".env"
 	if appEnv != "" {
 		fileName = ".env." + appEnv
