@@ -3,8 +3,6 @@
 .reasonix
 /backend/vendor
 /backend/logs
-/backend/route/routeStatic/wwwRoot
-/backend/route/static_route/wwwRoot
 /backend/route/static_route/www_root
 /backend/*.7z
 /hd/vendor

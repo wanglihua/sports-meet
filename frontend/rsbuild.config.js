@@ -20,7 +20,7 @@ export default defineConfig(({env, command, envMode}) => {
             filenameHash: 'contenthash:8',
             distPath: {
                 // root: './dist',
-                root: '../backend/route/routeStatic/wwwRoot',
+                root: '../backend/route/static_route/www_root',
                 html: './',
                 js: 'static/js',
                 css: 'static/css',
