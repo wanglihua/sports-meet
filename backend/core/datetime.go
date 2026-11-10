@@ -13,8 +13,8 @@ import (
 // Date 日期
 type Date time.Time
 
-func (d *Date) MarshalJSON() ([]byte, error) {
-	t := time.Time(*d)
+func (d Date) MarshalJSON() ([]byte, error) {
+	t := time.Time(d)
 	if y := t.Year(); y < 0 || y >= 10000 {
 		return nil, errors.New("DateTime.MarshalJSON: 年份不在[0,9999]范围内")
 	}
@@ -36,8 +36,8 @@ func (d *Date) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (d *Date) String() string {
-	return time.Time(*d).Format("2006-01-02")
+func (d Date) String() string {
+	return time.Time(d).Format("2006-01-02")
 }
 
 func (d *Date) Scan(value any) error {
@@ -62,8 +62,8 @@ func (d *Date) Value() (driver.Value, error) {
 // DateTime 日期时间
 type DateTime time.Time
 
-func (dt *DateTime) MarshalJSON() ([]byte, error) {
-	t := time.Time(*dt)
+func (dt DateTime) MarshalJSON() ([]byte, error) {
+	t := time.Time(dt)
 	if y := t.Year(); y < 0 || y >= 10000 {
 		return nil, errors.New("DateTime.MarshalJSON: 年份不在[0,9999]范围内")
 	}
@@ -85,8 +85,8 @@ func (dt *DateTime) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (dt *DateTime) String() string {
-	return time.Time(*dt).Format("2006-01-02 15:04")
+func (dt DateTime) String() string {
+	return time.Time(dt).Format("2006-01-02 15:04")
 }
 
 func (dt *DateTime) Scan(value any) error {
@@ -111,8 +111,8 @@ func (dt *DateTime) Value() (driver.Value, error) {
 // LongDateTime 长日期时间
 type LongDateTime time.Time
 
-func (ldt *LongDateTime) MarshalJSON() ([]byte, error) {
-	t := time.Time(*ldt)
+func (ldt LongDateTime) MarshalJSON() ([]byte, error) {
+	t := time.Time(ldt)
 	if y := t.Year(); y < 0 || y >= 10000 {
 		return nil, errors.New("DateTime.MarshalJSON: 年份不在[0,9999]范围内")
 	}
@@ -134,8 +134,8 @@ func (ldt *LongDateTime) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (ldt *LongDateTime) String() string {
-	return time.Time(*ldt).Format("2006-01-02 15:04:05")
+func (ldt LongDateTime) String() string {
+	return time.Time(ldt).Format("2006-01-02 15:04:05")
 }
 
 func (ldt *LongDateTime) Scan(value any) error {
