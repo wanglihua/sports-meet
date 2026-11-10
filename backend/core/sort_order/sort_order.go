@@ -1,4 +1,4 @@
-package sortOrder
+package sort_order
 
 import (
 	"strings"

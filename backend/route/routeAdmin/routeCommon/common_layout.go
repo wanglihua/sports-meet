@@ -6,7 +6,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
 	"cube/service/serviceMqtt"
@@ -38,7 +38,7 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.NoLoginRequired,
+		PassRes:     pass_res.NoLoginRequired,
 	}
 
 	router.POST("layout", action.Handle(actionConfig, func(c *gin.Context) error {
@@ -83,18 +83,18 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 		var loginUserId = authService.GetLoginUserId()
 
 		var menuMap = map[string]any{
-			"storage":          passRes.GetStoragePassResList(),
-			"storageWarehouse": passRes.Warehouse,
+			"storage":          pass_res.GetStoragePassResList(),
+			"storageWarehouse": pass_res.Warehouse,
 
-			"auth":             passRes.AdminOnly,
-			"authUser":         passRes.AdminOnly,
-			"authGroup":        passRes.AdminOnly,
-			"authPassRes":      passRes.AdminOnly,
-			"authAdminUser":    passRes.AdminOnly,
-			"authUserLoginLog": passRes.AdminOnly,
+			"auth":             pass_res.AdminOnly,
+			"authUser":         pass_res.AdminOnly,
+			"authGroup":        pass_res.AdminOnly,
+			"authPassRes":      pass_res.AdminOnly,
+			"authAdminUser":    pass_res.AdminOnly,
+			"authUserLoginLog": pass_res.AdminOnly,
 
-			"system":    passRes.AdminOnly,
-			"systemJob": passRes.AdminOnly,
+			"system":    pass_res.AdminOnly,
+			"systemJob": pass_res.AdminOnly,
 		}
 
 		for key, val := range menuMap {

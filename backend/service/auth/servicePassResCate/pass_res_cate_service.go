@@ -5,7 +5,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes/passResCate"
+	"cube/domain/pass_res/pass_res_cate"
 
 	"github.com/sirupsen/logrus"
 )
@@ -26,7 +26,7 @@ type PassResCateServiceImpl struct{}
 
 func (p PassResCateServiceImpl) InitData() error {
 	// cateList
-	var cateList = passResCate.GetAllPassResCateEntityList()
+	var cateList = pass_res_cate.GetAllPassResCateEntityList()
 
 	// cateIdList
 	var cateIdList = make([]int64, 0)

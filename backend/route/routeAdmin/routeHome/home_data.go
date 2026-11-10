@@ -6,7 +6,7 @@ import (
 
 	"cube/config"
 	"cube/core"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -28,7 +28,7 @@ func homeDataRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.LoginRequired,
+		PassRes:     pass_res.LoginRequired,
 	}
 
 	router.POST("home_data", action.Handle(actionConfig, func(c *gin.Context) error {

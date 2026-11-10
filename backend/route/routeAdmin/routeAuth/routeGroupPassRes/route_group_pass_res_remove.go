@@ -6,7 +6,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
 
@@ -43,7 +43,7 @@ func groupPassResRemoveRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	router.POST("group_pass_res_remove", action.Handle(actionConfig, func(c *gin.Context) error {

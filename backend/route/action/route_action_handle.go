@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"cube/core"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/service/auth/serviceAuth"
 
 	"github.com/gin-gonic/gin"
@@ -62,7 +62,7 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 		}()
 
 		var transaction = false
-		var pr = passRes.NoLoginRequired
+		var pr = pass_res.NoLoginRequired
 
 		if cfg != nil {
 			transaction = cfg.Transaction
@@ -73,12 +73,12 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 
 		core.ErrorHandle(c, func() error {
 			var needCheckPassRes = true
-			if pr == passRes.NoLoginRequired {
+			if pr == pass_res.NoLoginRequired {
 				needCheckPassRes = false
 			}
 
 			var loginUserId = authService.GetLoginUserId()
-			if pr == passRes.LoginRequired && loginUserId > 0 {
+			if pr == pass_res.LoginRequired && loginUserId > 0 {
 				needCheckPassRes = false
 			}
 
@@ -87,7 +87,7 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 					return core.ValidationError("用户当前没有登录")
 				}
 
-				if pr == passRes.AdminOnly {
+				if pr == pass_res.AdminOnly {
 					var isAdmin, err = authService.IsAdmin(loginUserId)
 					if err != nil {
 						return core.HandleError(err)

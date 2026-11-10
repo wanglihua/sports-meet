@@ -1,4 +1,4 @@
-package serialCode
+package serial_code
 
 import (
 	"fmt"

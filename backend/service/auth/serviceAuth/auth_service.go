@@ -10,7 +10,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/service/auth/servicePassword"
 
 	"github.com/doug-martin/goqu/v9"
@@ -312,7 +312,7 @@ func (s *AuthServiceImpl) LoadPassResList() (map[int64]bool, error) {
 		return make(map[int64]bool, 0), nil
 	}
 
-	var passResIdList = passRes.GetAllPassResList()
+	var passResIdList = pass_res.GetAllPassResList()
 	var isAdmin, err = s.IsAdminWithoutCache(userId)
 	if err != nil {
 		logrus.Error(err)
@@ -342,7 +342,7 @@ func (s *AuthServiceImpl) ReLoadPassResListForAllCachedUser() error {
 		return err
 	}
 
-	var passResIdList = passRes.GetAllPassResList()
+	var passResIdList = pass_res.GetAllPassResList()
 	for _, userId := range userList {
 		var isAdmin = slices.Contains(adminUserIdList, userId)
 		_, err = s.loadPassResListInternal(userId, passResIdList, isAdmin)
@@ -372,7 +372,7 @@ func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool,
 
 	authCache.Set(s.getUserAdminCacheKey(userId), isAdmin, imcache.WithExpiration(authCacheExpireTime))
 
-	if passResId == passRes.AdminOnly && !isAdmin {
+	if passResId == pass_res.AdminOnly && !isAdmin {
 		return false, nil
 	}
 
@@ -406,7 +406,7 @@ func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool,
 	authCache.Set(cacheKey, hasRes, imcache.WithExpiration(authCacheExpireTime))
 
 	// 同时重新加载用户所有授权缓存，前面最上面缓存判断失败的时候，这里才会被执行
-	var passResIdList = passRes.GetAllPassResList()
+	var passResIdList = pass_res.GetAllPassResList()
 	_, err = s.loadPassResListInternal(userId, passResIdList, isAdmin)
 	if err != nil {
 		logrus.Error(err)
@@ -421,7 +421,7 @@ func (s *AuthServiceImpl) UserHasPassRes(userId int64, passResIdList ...int64) (
 		return true, nil
 	}
 
-	if len(passResIdList) == 1 && passResIdList[0] == passRes.NoLoginRequired {
+	if len(passResIdList) == 1 && passResIdList[0] == pass_res.NoLoginRequired {
 		return true, nil
 	}
 
@@ -429,7 +429,7 @@ func (s *AuthServiceImpl) UserHasPassRes(userId int64, passResIdList ...int64) (
 		return false, nil
 	}
 
-	if len(passResIdList) == 1 && passResIdList[0] == passRes.LoginRequired {
+	if len(passResIdList) == 1 && passResIdList[0] == pass_res.LoginRequired {
 		return true, nil
 	}
 
@@ -454,7 +454,7 @@ func (s *AuthServiceImpl) HasPassRes(passResIdList ...int64) (bool, error) {
 		return true, nil
 	}
 
-	if len(passResIdList) == 1 && passResIdList[0] == passRes.NoLoginRequired {
+	if len(passResIdList) == 1 && passResIdList[0] == pass_res.NoLoginRequired {
 		return true, nil
 	}
 
@@ -463,7 +463,7 @@ func (s *AuthServiceImpl) HasPassRes(passResIdList ...int64) (bool, error) {
 		return false, nil
 	}
 
-	if len(passResIdList) == 1 && passResIdList[0] == passRes.LoginRequired {
+	if len(passResIdList) == 1 && passResIdList[0] == pass_res.LoginRequired {
 		return true, nil
 	}
 

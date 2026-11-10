@@ -8,7 +8,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
 	"cube/service/auth/servicePassword"
@@ -76,7 +76,7 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.LoginRequired,
+		PassRes:     pass_res.LoginRequired,
 	}
 
 	router.POST("password_change_save", action.Handle(actionConfig, func(c *gin.Context) error {

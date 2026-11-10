@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/serviceSportEventScore"
 
@@ -37,7 +37,7 @@ func sportEventScoreRankRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	var sportEventScoreService = serviceSportEventScore.GetSportEventScoreService()

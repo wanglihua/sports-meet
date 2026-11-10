@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
 
@@ -45,7 +45,7 @@ func commonLoginRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.NoLoginRequired,
+		PassRes:     pass_res.NoLoginRequired,
 	}
 
 	router.POST("login", action.Handle(actionConfig, func(c *gin.Context) error {

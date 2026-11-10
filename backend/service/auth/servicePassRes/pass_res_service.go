@@ -5,7 +5,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 
 	"github.com/sirupsen/logrus"
 )
@@ -26,7 +26,7 @@ type PassResServiceImpl struct{}
 
 func (p PassResServiceImpl) InitData() error {
 	// passResList
-	var passResList = passRes.GetAllPassResEntityList()
+	var passResList = pass_res.GetAllPassResEntityList()
 
 	// passResIdList
 	var passResIdList = make([]int64, 0)

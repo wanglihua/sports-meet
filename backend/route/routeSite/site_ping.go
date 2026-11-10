@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -27,7 +27,7 @@ func sitePingRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.NoLoginRequired,
+		PassRes:     pass_res.NoLoginRequired,
 	}
 
 	router.POST("ping", action.Handle(actionConfig, func(c *gin.Context) error {

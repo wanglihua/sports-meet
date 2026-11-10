@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/servicePassRes"
 	"cube/service/auth/servicePassResCate"
@@ -35,7 +35,7 @@ func passResInitDataRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	router.POST("pass_res_init_data", action.Handle(actionConfig, func(c *gin.Context) error {

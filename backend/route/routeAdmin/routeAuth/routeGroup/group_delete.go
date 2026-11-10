@@ -6,7 +6,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -35,7 +35,7 @@ func groupDeleteRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	router.POST("group_delete", action.Handle(actionConfig, func(c *gin.Context) error {

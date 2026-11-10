@@ -7,7 +7,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainAuth"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/doug-martin/goqu/v9"
@@ -73,7 +73,7 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	routerGroupMember.POST("group_member_user_list", action.Handle(actionConfig, func(c *gin.Context) error {

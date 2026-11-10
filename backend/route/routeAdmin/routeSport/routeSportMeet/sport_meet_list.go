@@ -7,7 +7,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainSport"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/doug-martin/goqu/v9"
@@ -53,7 +53,7 @@ func sportMeetListRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	router.POST("sport_meet_list", action.Handle(actionConfig, func(c *gin.Context) error {

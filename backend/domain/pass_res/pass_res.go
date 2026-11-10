@@ -1,4 +1,4 @@
-package passRes
+package pass_res
 
 import "cube/domain/domainAuth"
 

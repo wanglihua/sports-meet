@@ -6,7 +6,7 @@ import (
 
 	"cube/core"
 	"cube/domain/domainSport"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -33,7 +33,7 @@ func sportEventDetailRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:     passRes.AdminOnly,
+		PassRes:     pass_res.AdminOnly,
 	}
 
 	router.POST("sport_event_detail", action.Handle(actionConfig, func(c *gin.Context) error {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"cube/core/entityId"
+	"cube/core/entity_id"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -157,7 +157,7 @@ func entityInsertInternal(db *Db, table exp.IdentifierExpression, dataRecord Rec
 	}
 
 	if !has || !ok {
-		id = entityId.NewId()
+		id = entity_id.NewId()
 		record[idColName] = id
 	}
 
@@ -189,11 +189,11 @@ func entityInsertInternal(db *Db, table exp.IdentifierExpression, dataRecord Rec
 		return 0, err
 	}
 
-	//id, err := result.LastInsertId()
-	//if err != nil {
+	// id, err := result.LastInsertId()
+	// if err != nil {
 	//	err = fmt.Errorf("获取 last insert id 失败，%w", err)
 	//	return 0, err
-	//}
+	// }
 
 	return id, nil
 }

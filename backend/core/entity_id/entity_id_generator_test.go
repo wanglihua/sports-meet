@@ -1,4 +1,4 @@
-package entityId
+package entity_id
 
 import (
 	"fmt"

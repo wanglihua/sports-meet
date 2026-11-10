@@ -1,7 +1,7 @@
 package core
 
 import (
-	"cube/core/sortOrder"
+	"cube/core/sort_order"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -47,7 +47,7 @@ func (p *ListParam) GetSort(listItemInstance any, colMap map[string]exp.Identifi
 	if found {
 		sortCol, ok := colMap[sortColDbName]
 		if ok == true { // colMap里面存在的排序列才是合法的
-			if sortOrder.Ascending(sortOdr) == true {
+			if sort_order.Ascending(sortOdr) == true {
 				sort = sortCol.Asc()
 			} else {
 				sort = sortCol.Desc()

@@ -1,12 +1,10 @@
-package serialCode
+package serial_code
 
 import (
 	"encoding/binary"
 	"math"
 	"strings"
 	"uuid"
-
-	"cube/core/entityId"
 
 	"github.com/lithammer/shortuuid/v5"
 )
@@ -16,7 +14,7 @@ var encoder = shortuuid.NewEncoder(encoderChars)
 
 // CreateSerialCode 创建一个递增的序列号，可用于各种编码，包括 订单编号，邀请码，上传图片文件名，
 func CreateSerialCode() string {
-	var newId = entityId.NewId()
+	var newId = entity_id.NewId()
 	var newIdBytes = make([]byte, 8)
 	binary.LittleEndian.PutUint64(newIdBytes, uint64(newId))
 

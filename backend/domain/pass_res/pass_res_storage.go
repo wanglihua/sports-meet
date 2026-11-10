@@ -1,8 +1,8 @@
-package passRes
+package pass_res
 
 import (
 	"cube/domain/domainAuth"
-	"cube/domain/passRes/passResCate"
+	"cube/domain/pass_res/pass_res_cate"
 )
 
 // Warehouse 仓库
@@ -30,21 +30,21 @@ func GetStoragePassResEntityList() []domainAuth.PassResEntity {
 	return []domainAuth.PassResEntity{
 		domainAuth.PassResEntity{
 			Id:          Warehouse,
-			CateId:      passResCate.Storage,
+			CateId:      pass_res_cate.Storage,
 			Name:        "仓库",
 			Description: "仓库",
 			Ordinal:     100,
 		},
 		domainAuth.PassResEntity{
 			Id:          Shelf,
-			CateId:      passResCate.Storage,
+			CateId:      pass_res_cate.Storage,
 			Name:        "货架",
 			Description: "货架",
 			Ordinal:     200,
 		},
 		domainAuth.PassResEntity{
 			Id:          StorageLoc,
-			CateId:      passResCate.Storage,
+			CateId:      pass_res_cate.Storage,
 			Name:        "仓位",
 			Description: "仓位",
 			Ordinal:     300,

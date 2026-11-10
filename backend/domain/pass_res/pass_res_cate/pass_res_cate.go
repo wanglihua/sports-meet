@@ -1,4 +1,4 @@
-package passResCate
+package pass_res_cate
 
 import "cube/domain/domainAuth"
 
