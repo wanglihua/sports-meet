@@ -5,7 +5,7 @@ import (
 
 	"cube/config"
 	"cube/core"
-	"cube/service/serviceMqtt"
+	"cube/service/mqtt_service"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/robfig/cron/v3"
@@ -66,7 +66,7 @@ func connectMqtt() {
 		logrus.Error(err)
 	}
 
-	var mqttService = serviceMqtt.GetMqttService()
+	var mqttService = mqtt_service.GetMqttService()
 	jobStatusTopic = mqttService.GetJobStatusTopic()
 }
 

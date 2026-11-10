@@ -8,7 +8,7 @@ import (
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/serviceAuth"
+	"cube/service/auth/auth_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -49,7 +49,7 @@ func commonLoginRoute(router *gin.RouterGroup) {
 	}
 
 	router.POST("login", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = serviceAuth.GetAuthService(c)
+		var authService = auth_service.GetAuthService(c)
 
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)

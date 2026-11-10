@@ -8,7 +8,7 @@ import (
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/serviceAuth"
+	"cube/service/auth/auth_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
@@ -47,7 +47,7 @@ func groupPassResAddRoute(router *gin.RouterGroup) {
 	}
 
 	router.POST("group_pass_res_add", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = serviceAuth.GetAuthService(c)
+		var authService = auth_service.GetAuthService(c)
 
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)

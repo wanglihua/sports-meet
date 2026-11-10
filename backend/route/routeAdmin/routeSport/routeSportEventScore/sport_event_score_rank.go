@@ -7,7 +7,7 @@ import (
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/serviceSportEventScore"
+	"cube/service/sport_event_score_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -40,7 +40,7 @@ func sportEventScoreRankRoute(router *gin.RouterGroup) {
 		PassRes:     pass_res.AdminOnly,
 	}
 
-	var sportEventScoreService = serviceSportEventScore.GetSportEventScoreService()
+	var sportEventScoreService = sport_event_score_service.GetSportEventScoreService()
 
 	router.POST("sport_event_score_rank", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}

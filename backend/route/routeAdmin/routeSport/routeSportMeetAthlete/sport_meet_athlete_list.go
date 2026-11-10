@@ -6,10 +6,10 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
 	"cube/route/action"
-	"cube/service/serviceSportMeet"
+	"cube/service/sport_meet_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -66,7 +66,7 @@ func sportMeetAthleteListRoute(router *gin.RouterGroup) {
 		PassRes:     pass_res.AdminOnly,
 	}
 
-	var sportMeetService = serviceSportMeet.GetSportMeetService()
+	var sportMeetService = sport_meet_service.GetSportMeetService()
 
 	router.POST("sport_meet_athlete_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()

@@ -7,8 +7,8 @@ import (
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/servicePassRes"
-	"cube/service/auth/servicePassResCate"
+	"cube/service/auth/pass_res_cate_service"
+	"cube/service/auth/pass_res_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -30,8 +30,8 @@ func passResInitDataRoute(router *gin.RouterGroup) {
 	type ActionParam = PassResInitDataActionParam
 	type ActionResult = PassResInitDataActionResult
 
-	var passResService = servicePassRes.GetPassResService()
-	var passResCateService = servicePassResCate.GetPassResCateService()
+	var passResService = pass_res_service.GetPassResService()
+	var passResCateService = pass_res_cate_service.GetPassResCateService()
 
 	var actionConfig = &action.Config{
 		Transaction: true,

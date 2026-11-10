@@ -1,4 +1,4 @@
-package serviceUser
+package user_service
 
 import (
 	"time"

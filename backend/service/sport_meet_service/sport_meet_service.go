@@ -1,4 +1,4 @@
-package serviceSportMeet
+package sport_meet_service
 
 import (
 	"fmt"

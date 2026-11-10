@@ -1,4 +1,4 @@
-package servicePassResCate
+package pass_res_cate_service
 
 import (
 	"fmt"

@@ -13,7 +13,7 @@ import (
 	"cube/domain/auth_domain"
 	"cube/middleware"
 	"cube/server"
-	"cube/service/auth/servicePassword"
+	"cube/service/auth/password_service"
 
 	"github.com/gin-gonic/gin"
 )
@@ -28,7 +28,7 @@ type TestOption struct {
 
 func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine) error, actionUrl string, option TestOption, actionParam TActionParam, actionResult *TActionResult) error {
 
-	var passwordService = servicePassword.GetPasswordService()
+	var passwordService = password_service.GetPasswordService()
 
 	gin.SetMode(gin.TestMode)
 

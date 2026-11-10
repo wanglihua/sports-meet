@@ -7,10 +7,10 @@ import (
 
 	"cube/core"
 	"cube/core/excel"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
 	"cube/route/action"
-	"cube/service/serviceSportEventScore"
+	"cube/service/sport_event_score_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
@@ -44,7 +44,7 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 		PassRes:     pass_res.AdminOnly,
 	}
 
-	var sportEventScoreService = serviceSportEventScore.GetSportEventScoreService()
+	var sportEventScoreService = sport_event_score_service.GetSportEventScoreService()
 
 	router.POST("sport_event_score_export", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}

@@ -1,4 +1,4 @@
-package servicePassword
+package password_service
 
 import (
 	"fmt"

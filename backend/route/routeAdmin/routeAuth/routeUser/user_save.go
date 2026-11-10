@@ -10,8 +10,8 @@ import (
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/servicePassword"
-	"cube/service/auth/serviceUser"
+	"cube/service/auth/password_service"
+	"cube/service/auth/user_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
@@ -89,8 +89,8 @@ func userSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = UserSaveActionParam
 	type ActionResult = UserSaveActionResult
 
-	var passwordService = servicePassword.GetPasswordService()
-	var userService = serviceUser.GetUserService()
+	var passwordService = password_service.GetPasswordService()
+	var userService = user_service.GetUserService()
 
 	var actionConfig = &action.Config{
 		Transaction: true,

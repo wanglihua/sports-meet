@@ -8,8 +8,8 @@ import (
 	"cube/domain/auth_domain"
 	"cube/route/action"
 	"cube/server"
-	"cube/service/auth/servicePassword"
-	"cube/service/auth/serviceUser"
+	"cube/service/auth/password_service"
+	"cube/service/auth/user_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
@@ -26,8 +26,8 @@ TRUNCATE TABLE tbl_admin_user CASCADE;
 		t.Fatal(err)
 	}
 
-	var passwordService = servicePassword.GetPasswordService()
-	var userService = serviceUser.GetUserService()
+	var passwordService = password_service.GetPasswordService()
+	var userService = user_service.GetUserService()
 
 	var u = auth_domain.UserTable()
 

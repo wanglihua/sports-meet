@@ -10,8 +10,8 @@ import (
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/serviceAuth"
-	"cube/service/auth/servicePassword"
+	"cube/service/auth/auth_service"
+	"cube/service/auth/password_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -72,7 +72,7 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = HomePasswordChangeSaveParam
 	type ActionResult = HomePasswordChangeSaveResult
 
-	var passwordService = servicePassword.GetPasswordService()
+	var passwordService = password_service.GetPasswordService()
 
 	var actionConfig = &action.Config{
 		Transaction: true,
@@ -80,7 +80,7 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 	}
 
 	router.POST("password_change_save", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = serviceAuth.GetAuthService(c)
+		var authService = auth_service.GetAuthService(c)
 
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)

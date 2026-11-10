@@ -1,4 +1,4 @@
-package serviceMqtt
+package mqtt_service
 
 import (
 	"fmt"

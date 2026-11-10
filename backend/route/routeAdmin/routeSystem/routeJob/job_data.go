@@ -7,7 +7,7 @@ import (
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/serviceMqtt"
+	"cube/service/mqtt_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -31,7 +31,7 @@ func jobDataRoute(router *gin.RouterGroup) {
 		PassRes:     pass_res.AdminOnly,
 	}
 
-	var mqttService = serviceMqtt.GetMqttService()
+	var mqttService = mqtt_service.GetMqttService()
 
 	router.POST("job_data", action.Handle(actionConfig, func(c *gin.Context) error {
 		var param = ActionParam{}

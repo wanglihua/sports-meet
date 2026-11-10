@@ -1,4 +1,4 @@
-package serviceSportEvent
+package sport_event_service
 
 type SportEventService interface {
 }

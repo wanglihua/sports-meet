@@ -1,4 +1,4 @@
-package serviceSportMeetAthlete
+package sport_meet_athlete_service
 
 type SportMeetAthleteService interface {
 }

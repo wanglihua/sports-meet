@@ -2,7 +2,7 @@ package middleware
 
 import (
 	"cube/core"
-	"cube/service/auth/serviceAuth"
+	"cube/service/auth/auth_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
@@ -11,7 +11,7 @@ import (
 func HeaderLoginForRouteTest() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
-			var authService = serviceAuth.GetAuthService(c)
+			var authService = auth_service.GetAuthService(c)
 
 			var loginName = c.GetHeader("loginName")
 			if loginName != "" {

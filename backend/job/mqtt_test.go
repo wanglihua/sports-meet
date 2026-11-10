@@ -5,14 +5,14 @@ import (
 	"testing"
 
 	"cube/config"
-	"cube/service/serviceMqtt"
+	"cube/service/mqtt_service"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/sirupsen/logrus"
 )
 
 func TestMqtt(t *testing.T) {
-	var mqttService = serviceMqtt.GetMqttService()
+	var mqttService = mqtt_service.GetMqttService()
 
 	var mqttClientOptions = mqtt.NewClientOptions()
 

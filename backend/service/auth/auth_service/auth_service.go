@@ -1,4 +1,4 @@
-package serviceAuth
+package auth_service
 
 import (
 	"fmt"
@@ -11,7 +11,7 @@ import (
 	"cube/core"
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
-	"cube/service/auth/servicePassword"
+	"cube/service/auth/password_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/erni27/imcache"
@@ -41,7 +41,7 @@ type AuthService interface {
 func GetAuthService(context *gin.Context) AuthService {
 	return &AuthServiceImpl{
 		context:         context,
-		passwordService: servicePassword.GetPasswordService(),
+		passwordService: password_service.GetPasswordService(),
 	}
 }
 
@@ -49,7 +49,7 @@ var _ AuthService = (*AuthServiceImpl)(nil)
 
 type AuthServiceImpl struct {
 	context         *gin.Context
-	passwordService servicePassword.PasswordService
+	passwordService password_service.PasswordService
 }
 
 // GetLoginUserId 获取登录用户Id

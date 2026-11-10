@@ -8,8 +8,8 @@ import (
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/serviceAuth"
-	"cube/service/serviceMqtt"
+	"cube/service/auth/auth_service"
+	"cube/service/mqtt_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -34,7 +34,7 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 	type ActionResult = CommonLayoutActionResult
 
 	var db = core.GetDb()
-	var mqttService = serviceMqtt.GetMqttService()
+	var mqttService = mqtt_service.GetMqttService()
 
 	var actionConfig = &action.Config{
 		Transaction: true,
@@ -42,7 +42,7 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 	}
 
 	router.POST("layout", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = serviceAuth.GetAuthService(c)
+		var authService = auth_service.GetAuthService(c)
 
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)

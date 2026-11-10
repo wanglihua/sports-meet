@@ -1,4 +1,4 @@
-package serviceTimeToken
+package time_token_service
 
 import (
 	"cube/core"

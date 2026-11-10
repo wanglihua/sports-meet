@@ -1,4 +1,4 @@
-package serviceSportEventScore
+package sport_event_score_service
 
 import (
 	"fmt"

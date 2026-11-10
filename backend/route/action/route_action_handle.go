@@ -9,7 +9,7 @@ import (
 
 	"cube/core"
 	"cube/domain/pass_res"
-	"cube/service/auth/serviceAuth"
+	"cube/service/auth/auth_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
@@ -69,7 +69,7 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 			pr = cfg.PassRes
 		}
 
-		var authService = serviceAuth.GetAuthService(c)
+		var authService = auth_service.GetAuthService(c)
 
 		core.ErrorHandle(c, func() error {
 			var needCheckPassRes = true

@@ -6,10 +6,10 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
 	"cube/route/action"
-	"cube/service/serviceSportMeet"
+	"cube/service/sport_meet_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -65,8 +65,8 @@ func (p *SportEventListItem) ColMap() map[string]exp.IdentifierExpression {
 
 type SportEventListActionResult struct {
 	core.ResultMessage
-	SportEventList  []SportEventListItem          `json:"sportEventList"`
-	SportEventCount int                           `json:"sportEventCount"`
+	SportEventList  []SportEventListItem           `json:"sportEventList"`
+	SportEventCount int                            `json:"sportEventCount"`
 	GradeList       []sport_domain.AthleteGrade    `json:"gradeList"`
 	GenderList      []sport_domain.AthleteGender   `json:"genderList"`
 	TypeList        []sport_domain.SportEventType  `json:"typeList"`
@@ -82,7 +82,7 @@ func sportEventListRoute(router *gin.RouterGroup) {
 		PassRes:     pass_res.AdminOnly,
 	}
 
-	var sportMeetService = serviceSportMeet.GetSportMeetService()
+	var sportMeetService = sport_meet_service.GetSportMeetService()
 
 	router.POST("sport_event_list", action.Handle(actionConfig, func(c *gin.Context) error {
 		sportMeetId, err := sportMeetService.GetCurrentSportMeetId()

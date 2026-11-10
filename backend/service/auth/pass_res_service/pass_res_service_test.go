@@ -1,11 +1,11 @@
-package servicePassRes
+package pass_res_service
 
 import (
 	"fmt"
 	"testing"
 
 	"cube/core"
-	"cube/service/auth/servicePassResCate"
+	"cube/service/auth/pass_res_cate_service"
 
 	"github.com/sirupsen/logrus"
 )
@@ -23,7 +23,7 @@ TRUNCATE TABLE tbl_pass_res CASCADE;
 		t.Error(err)
 	}
 
-	var passResCateService = servicePassResCate.GetPassResCateService()
+	var passResCateService = pass_res_cate_service.GetPassResCateService()
 	err = passResCateService.InitData()
 	if err != nil {
 		err = fmt.Errorf("错误，%w", err)

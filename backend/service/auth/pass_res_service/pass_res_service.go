@@ -1,4 +1,4 @@
-package servicePassRes
+package pass_res_service
 
 import (
 	"fmt"

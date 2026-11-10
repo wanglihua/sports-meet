@@ -1,4 +1,4 @@
-package serviceWarehouse
+package warehouse_service
 
 type WarehouseService interface {
 }
