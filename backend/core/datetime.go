@@ -55,8 +55,8 @@ func (d *Date) Scan(value any) error {
 	return nil
 }
 
-func (d *Date) Value() (driver.Value, error) {
-	return time.Time(*d), nil
+func (d Date) Value() (driver.Value, error) {
+	return time.Time(d), nil
 }
 
 // DateTime 日期时间
@@ -104,8 +104,8 @@ func (dt *DateTime) Scan(value any) error {
 	return nil
 }
 
-func (dt *DateTime) Value() (driver.Value, error) {
-	return time.Time(*dt), nil
+func (dt DateTime) Value() (driver.Value, error) {
+	return time.Time(dt), nil
 }
 
 // LongDateTime 长日期时间
@@ -153,6 +153,6 @@ func (ldt *LongDateTime) Scan(value any) error {
 	return nil
 }
 
-func (ldt *LongDateTime) Value() (driver.Value, error) {
-	return time.Time(*ldt), nil
+func (ldt LongDateTime) Value() (driver.Value, error) {
+	return time.Time(ldt), nil
 }
