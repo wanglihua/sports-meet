@@ -1,4 +1,4 @@
-package route{{ entity.NamePascalCase }}
+package {{ entity.NameSnakeCase }}_route
 
 import (
 	"testing"

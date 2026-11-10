@@ -1,4 +1,4 @@
-package service{{ entity.NamePascalCase }}
+package {{ entity.NameSnakeCase }}_service
 
 type {{ entity.NamePascalCase }}Service interface {
 }

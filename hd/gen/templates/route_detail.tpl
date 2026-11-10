@@ -1,4 +1,4 @@
-package route{{ entity.NamePascalCase }}
+package {{ entity.NameSnakeCase }}_route
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 
 	"cube/core"
 	"cube/{% if entity.DomainPkg == "" %}domain{% else %}domain/{{ entity.DomainPkg }}{% endif %}"
-	"cube/domain/passRes"
+	"cube/domain/pass_res"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -28,7 +28,7 @@ func {{ entity.NameCamelCase }}DetailRoute(router *gin.RouterGroup) {
 
 	var actionConfig = &action.Config{
 		Transaction: true,
-		PassRes:	 passRes.AdminOnly,
+		PassRes:	 pass_res.AdminOnly,
 	}
 
 	router.POST("{{ entity.NameSnakeCase }}_detail", action.Handle(actionConfig, func(c *gin.Context) error {

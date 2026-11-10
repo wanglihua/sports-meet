@@ -1,4 +1,4 @@
-package route{{ entity.NamePascalCase }}
+package {{ entity.NameSnakeCase }}_route
 
 import "github.com/gin-gonic/gin"
 

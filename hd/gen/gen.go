@@ -61,7 +61,7 @@ func Gen(justTableComment bool) {
 
 	prefixLen := len("tbl_")
 	var tableNameWithoutPrefix = tableName[prefixLen:]
-	var entityNamePascalCase = util.ToPascalCase(tableNameWithoutPrefix)
+	// var entityNamePascalCase = util.ToPascalCase(tableNameWithoutPrefix)
 	var entityNameSnakeCase = util.ToSnakeCase(tableNameWithoutPrefix)
 	var entityNameKebabCase = util.ToKebabCase(tableNameWithoutPrefix)
 
@@ -142,13 +142,13 @@ func Gen(justTableComment bool) {
 		panic(err)
 	}
 
-	var entityServiceDir = path.Join(serviceDir, fmt.Sprintf("service%s", entityNamePascalCase))
+	var entityServiceDir = path.Join(serviceDir, fmt.Sprintf("%s_service", entityNameSnakeCase))
 	err = os.Mkdir(entityServiceDir, 0644)
 	if err != nil {
 		panic(err)
 	}
 
-	var serviceFileName = path.Join(entityServiceDir, entityNameSnakeCase+"_service.go")
+	var serviceFileName = path.Join(entityServiceDir, fmt.Sprintf("%s_service.go", entityNameSnakeCase))
 
 	serviceTplOutput, err := serviceTpl.Execute(tplContext)
 	if err != nil {
@@ -167,13 +167,13 @@ func Gen(justTableComment bool) {
 		panic(err)
 	}
 
-	var routeAdminDir = path.Join(routeDir, "routeAdmin")
+	var routeAdminDir = path.Join(routeDir, "admin_route")
 	err = os.Mkdir(routeAdminDir, 0644)
 	if err != nil {
 		panic(err)
 	}
 
-	var entityRouteDir = path.Join(routeAdminDir, fmt.Sprintf("route%s", entityNamePascalCase))
+	var entityRouteDir = path.Join(routeAdminDir, fmt.Sprintf("%s_route", entityNameSnakeCase))
 	err = os.Mkdir(entityRouteDir, 0644)
 	if err != nil {
 		panic(err)
