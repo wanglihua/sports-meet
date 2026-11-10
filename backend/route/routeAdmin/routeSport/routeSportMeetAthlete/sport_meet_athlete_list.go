@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/serviceSportMeet"
@@ -37,7 +37,7 @@ type SportMeetAthleteListItem struct {
 }
 
 func (p *SportMeetAthleteListItem) ColMap() map[string]exp.IdentifierExpression {
-	var sma = domainSport.SportMeetAthleteTable()
+	var sma = sport_domain.SportMeetAthleteTable()
 	return map[string]exp.IdentifierExpression{
 		"id":            sma.Id,
 		"sport_meet_id": sma.SportMeetId,
@@ -86,7 +86,7 @@ func sportMeetAthleteListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sma = domainSport.SportMeetAthleteTable()
+		var sma = sport_domain.SportMeetAthleteTable()
 
 		var sportMeetAthleteListItem = SportMeetAthleteListItem{}
 

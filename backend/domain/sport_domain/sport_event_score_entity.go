@@ -1,4 +1,4 @@
-package domainSport
+package sport_domain
 
 import (
 	"cube/core"

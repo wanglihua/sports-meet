@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -32,7 +32,7 @@ func (p *SportEventScoreDetailActionParam) Validate() error {
 type SportEventScoreDetailActionResult struct {
 	core.ResultMessage
 	SportEventScore SportEventScoreDetailModel `json:"sportEventScore"`
-	GradeList       []domainSport.AthleteGrade `json:"gradeList"`
+	GradeList       []sport_domain.AthleteGrade `json:"gradeList"`
 	ClassList       []int                      `json:"classList"`
 }
 
@@ -61,8 +61,8 @@ func sportEventScoreDetailRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
-		var sportEvent domainSport.SportEventEntity
+		var se = sport_domain.SportEventTable()
+		var sportEvent sport_domain.SportEventEntity
 		has, err := db.GetById(se, param.EventId, &sportEvent)
 		if err != nil {
 			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
@@ -76,11 +76,11 @@ func sportEventScoreDetailRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var sec = domainSport.SportEventScoreTable()
+		var sec = sport_domain.SportEventScoreTable()
 
-		var sportEventScore domainSport.SportEventScoreEntity
+		var sportEventScore sport_domain.SportEventScoreEntity
 		if param.Id <= 0 {
-			sportEventScore = domainSport.SportEventScoreEntity{
+			sportEventScore = sport_domain.SportEventScoreEntity{
 				Id:           0,
 				SportMeetId:  sportEvent.SportMeetId,
 				SportEventId: sportEvent.Id,
@@ -125,7 +125,7 @@ func sportEventScoreDetailRoute(router *gin.RouterGroup) {
 				Name:         sportEventScore.Name,
 				Score:        sportEventScore.Score,
 			},
-			GradeList: domainSport.AthleteGrade{}.GetList(),
+			GradeList: sport_domain.AthleteGrade{}.GetList(),
 			ClassList: classList,
 		})
 

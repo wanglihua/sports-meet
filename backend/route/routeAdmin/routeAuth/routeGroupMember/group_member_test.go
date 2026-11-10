@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/route/action"
 	"cube/server"
 	"cube/service/auth/servicePassword"
@@ -30,8 +30,8 @@ TRUNCATE TABLE tbl_group_member CASCADE;
 	var passwordService = servicePassword.GetPasswordService()
 	var userService = serviceUser.GetUserService()
 
-	var g = domainAuth.GroupTable()
-	var u = domainAuth.UserTable()
+	var g = auth_domain.GroupTable()
+	var u = auth_domain.UserTable()
 
 	// data prepare
 
@@ -53,7 +53,7 @@ TRUNCATE TABLE tbl_group_member CASCADE;
 
 	var userIdList = make([]int64, 0)
 
-	var us = domainAuth.UserStatus{}
+	var us = auth_domain.UserStatus{}
 	for num := 1; num <= 5; num++ {
 		var salt = passwordService.GenerateSalt()
 		var password = passwordService.Encrypt("111111", salt)

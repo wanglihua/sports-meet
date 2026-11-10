@@ -1,4 +1,4 @@
-package domainSport
+package sport_domain
 
 type SportEventStage struct {
 	Id   int32  `json:"id"`

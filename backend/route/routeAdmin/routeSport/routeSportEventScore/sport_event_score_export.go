@@ -7,7 +7,7 @@ import (
 
 	"cube/core"
 	"cube/core/excel"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/serviceSportEventScore"
@@ -62,11 +62,11 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sm = domainSport.SportMeetTable()
-		var se = domainSport.SportEventTable()
-		var sec = domainSport.SportEventScoreTable()
+		var sm = sport_domain.SportMeetTable()
+		var se = sport_domain.SportEventTable()
+		var sec = sport_domain.SportEventScoreTable()
 
-		var sportEvent domainSport.SportEventEntity
+		var sportEvent sport_domain.SportEventEntity
 		has, err := db.GetById(se, param.EventId, &sportEvent)
 		if err != nil {
 			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
@@ -80,7 +80,7 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 		}
 
 		var meetId = sportEvent.SportMeetId
-		var meet domainSport.SportMeetEntity
+		var meet sport_domain.SportMeetEntity
 		has, err = db.GetById(sm, meetId, &meet)
 		if err != nil {
 			err = fmt.Errorf("按id获取运动会记录发生错误，%w", err)
@@ -102,7 +102,7 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 		}
 
 		// 数据
-		var scoreList = make([]domainSport.SportEventScoreEntity, 0)
+		var scoreList = make([]sport_domain.SportEventScoreEntity, 0)
 		err = db.From(sec).
 			Select(goqu.Star()).
 			Where(sec.SportEventId.Eq(param.EventId)).
@@ -115,12 +115,12 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 
 		var numLimit uint = 8 // 取前8名， 可能长跑的时候不一样一些
 
-		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade)
+		var grade = sport_domain.AthleteGrade{}.GetById(sportEvent.Grade)
 		var gradeName = grade.Name
 		var gradeAlias = grade.Alias
 
-		var gender = domainSport.AthleteGender{}.GetById(sportEvent.Gender).Name
-		var stage = domainSport.SportEventStage{}.GetById(sportEvent.Stage).Name
+		var gender = sport_domain.AthleteGender{}.GetById(sportEvent.Gender).Name
+		var stage = sport_domain.SportEventStage{}.GetById(sportEvent.Stage).Name
 
 		excelFile := excelize.NewFile()
 		defer func() {
@@ -257,7 +257,7 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 			}
 
 			// 复制数据
-			var sheetScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+			var sheetScoreList = make([]sport_domain.SportEventScoreEntity, len(scoreList))
 			// for index, score := range scoreList {
 			// 	sheetScoreList[index] = score
 			// }
@@ -418,15 +418,15 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 				sheetScoreCount = len(scoreList)
 			}
 
-			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
+			var sheetScoreList = make([]sport_domain.SportEventScoreEntity, sheetScoreCount)
 			{
-				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+				var tempScoreList = make([]sport_domain.SportEventScoreEntity, len(scoreList))
 				// for index, score := range scoreList {
 				// 	tempScoreList[index] = score
 				// }
 				copy(tempScoreList, scoreList)
 
-				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+				slices.SortFunc(tempScoreList, func(a, b sport_domain.SportEventScoreEntity) int {
 					return int(a.Rank - b.Rank)
 				})
 
@@ -436,7 +436,7 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 			}
 
 			if len(sheetScoreList) >= 8 {
-				var tempScoreList = make([]domainSport.SportEventScoreEntity, 8)
+				var tempScoreList = make([]sport_domain.SportEventScoreEntity, 8)
 				// tempScoreList[0] = sheetScoreList[3]
 				// tempScoreList[1] = sheetScoreList[4]
 				// tempScoreList[2] = sheetScoreList[2]
@@ -810,15 +810,15 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 				sheetScoreCount = len(scoreList)
 			}
 
-			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
+			var sheetScoreList = make([]sport_domain.SportEventScoreEntity, sheetScoreCount)
 			{
-				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+				var tempScoreList = make([]sport_domain.SportEventScoreEntity, len(scoreList))
 				// for index, score := range scoreList {
 				// 	tempScoreList[index] = score
 				// }
 				copy(tempScoreList, scoreList)
 
-				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+				slices.SortFunc(tempScoreList, func(a, b sport_domain.SportEventScoreEntity) int {
 					return int(a.Rank - b.Rank)
 				})
 
@@ -1108,15 +1108,15 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 
 			// 数据
 			var sheetScoreCount = len(scoreList)
-			var sheetScoreList = make([]domainSport.SportEventScoreEntity, sheetScoreCount)
+			var sheetScoreList = make([]sport_domain.SportEventScoreEntity, sheetScoreCount)
 			{
-				var tempScoreList = make([]domainSport.SportEventScoreEntity, len(scoreList))
+				var tempScoreList = make([]sport_domain.SportEventScoreEntity, len(scoreList))
 				// for index, score := range scoreList {
 				// 	tempScoreList[index] = score
 				// }
 				copy(tempScoreList, scoreList)
 
-				slices.SortFunc(tempScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+				slices.SortFunc(tempScoreList, func(a, b sport_domain.SportEventScoreEntity) int {
 					return int(a.Rank - b.Rank)
 				})
 

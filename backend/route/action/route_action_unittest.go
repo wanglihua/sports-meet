@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/middleware"
 	"cube/server"
 	"cube/service/auth/servicePassword"
@@ -66,9 +66,9 @@ func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine
 
 			var db = core.GetDb()
 
-			var u = domainAuth.UserTable()
+			var u = auth_domain.UserTable()
 
-			var user domainAuth.UserEntity
+			var user auth_domain.UserEntity
 			has, err := db.GetById(u, adminUserId, &user)
 			if err != nil {
 				return err
@@ -80,7 +80,7 @@ func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine
 
 				var salt = passwordService.GenerateSalt()
 				var passwordEncrypt = passwordService.Encrypt(adminUserPassword, salt)
-				var userStatus = domainAuth.UserStatus{}
+				var userStatus = auth_domain.UserStatus{}
 
 				_, err = db.Save(u, core.Record{
 					u.Id:            adminUserId,
@@ -96,7 +96,7 @@ func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine
 					return err
 				}
 
-				var au = domainAuth.AdminUserTable()
+				var au = auth_domain.AdminUserTable()
 				_, err = db.SaveNoUpdateTime(au, core.Record{
 					au.Id:     adminUserId,
 					au.UserId: adminUserId,

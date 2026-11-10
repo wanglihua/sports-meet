@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/servicePassword"
@@ -71,7 +71,7 @@ func (p *UserSaveActionParam) Validate() error {
 	}
 
 	// Status
-	var us = domainAuth.UserStatus{}
+	var us = auth_domain.UserStatus{}
 	var status = us.GetById(p.Status)
 	if status.Id == us.None().Id {
 		return fmt.Errorf("状态不能为空")
@@ -113,7 +113,7 @@ func userSaveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var u = domainAuth.UserTable()
+		var u = auth_domain.UserTable()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {

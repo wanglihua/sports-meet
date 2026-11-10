@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -67,7 +67,7 @@ func sportMeetSaveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sm = domainSport.SportMeetTable()
+		var sm = sport_domain.SportMeetTable()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {

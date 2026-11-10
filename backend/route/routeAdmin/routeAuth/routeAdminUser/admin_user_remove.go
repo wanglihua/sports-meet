@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -61,7 +61,7 @@ func adminUserRemoveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var u = domainAuth.UserTable()
+		var u = auth_domain.UserTable()
 
 		// 获取 userId 对应的用户
 		var userIdForCheck int64
@@ -80,7 +80,7 @@ func adminUserRemoveRoute(router *gin.RouterGroup) {
 			return fmt.Errorf("指定的用户# %d 不存在", userId)
 		}
 
-		var au = domainAuth.AdminUserTable()
+		var au = auth_domain.AdminUserTable()
 
 		// 获取该用户的对应管理员记录
 		var adminUserId int64

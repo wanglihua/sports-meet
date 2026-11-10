@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 
 	"github.com/sirupsen/logrus"
 )
@@ -28,7 +28,7 @@ type SportMeetServiceImpl struct {
 func (sm SportMeetServiceImpl) GetCurrentSportMeetId() (int64, error) {
 	var db = core.GetDb()
 
-	var t = domainSport.SportMeetTable()
+	var t = sport_domain.SportMeetTable()
 
 	var currentIdList = make([]int64, 0)
 	var err = db.From(t).

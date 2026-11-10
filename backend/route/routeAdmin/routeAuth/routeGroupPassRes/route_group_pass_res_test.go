@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/route/action"
 	"cube/server"
 
@@ -27,9 +27,9 @@ TRUNCATE TABLE tbl_group_pass_res CASCADE;
 		t.Fatal(err)
 	}
 
-	var g = domainAuth.GroupTable()
-	var rc = domainAuth.PassResCateTable()
-	var pr = domainAuth.PassResTable()
+	var g = auth_domain.GroupTable()
+	var rc = auth_domain.PassResCateTable()
+	var pr = auth_domain.PassResTable()
 
 	// data prepare
 

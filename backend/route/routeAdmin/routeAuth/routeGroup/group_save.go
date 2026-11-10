@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -73,7 +73,7 @@ func groupSaveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var g = domainAuth.GroupTable()
+		var g = auth_domain.GroupTable()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {

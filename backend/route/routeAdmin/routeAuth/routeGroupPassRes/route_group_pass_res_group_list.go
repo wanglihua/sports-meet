@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -44,7 +44,7 @@ type GroupPassResGroupListItem struct {
 }
 
 func (p *GroupPassResGroupListItem) ColMap() map[string]exp.IdentifierExpression {
-	var g = domainAuth.GroupTable()
+	var g = auth_domain.GroupTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          g.Id,
 		"name":        g.Name,
@@ -88,8 +88,8 @@ func groupPassResGroupListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var g = domainAuth.GroupTable()
-		var gpr = domainAuth.GroupPassResTable()
+		var g = auth_domain.GroupTable()
+		var gpr = auth_domain.GroupPassResTable()
 
 		var groupListItem = GroupPassResGroupListItem{}
 
@@ -146,7 +146,7 @@ func groupPassResGroupListRoute(router *gin.RouterGroup) {
 		}
 
 		// 只查询已授权群组时，这里其实是多余的，auth 肯定是 true
-		var groupPassResList = make([]domainAuth.GroupPassResEntity, 0)
+		var groupPassResList = make([]auth_domain.GroupPassResEntity, 0)
 		err = db.From(gpr).
 			Where(goqu.And(
 				gpr.PassResId.Eq(passResId),

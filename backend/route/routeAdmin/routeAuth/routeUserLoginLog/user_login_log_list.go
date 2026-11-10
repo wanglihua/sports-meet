@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -33,8 +33,8 @@ type UserLoginLogListItem struct {
 }
 
 func (p *UserLoginLogListItem) ColMap() map[string]exp.IdentifierExpression {
-	var ll = domainAuth.UserLoginLogTable()
-	var u = domainAuth.UserTable()
+	var ll = auth_domain.UserLoginLogTable()
+	var u = auth_domain.UserTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          ll.Id,
 		"login_name":  u.LoginName,
@@ -71,8 +71,8 @@ func userLoginLogListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var ll = domainAuth.UserLoginLogTable()
-		var u = domainAuth.UserTable()
+		var ll = auth_domain.UserLoginLogTable()
+		var u = auth_domain.UserTable()
 
 		var userLoginLogListItem = UserLoginLogListItem{}
 

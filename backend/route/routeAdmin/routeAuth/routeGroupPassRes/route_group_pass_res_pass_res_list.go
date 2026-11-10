@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -47,8 +47,8 @@ type GroupPassResPassResListItem struct {
 }
 
 func (p *GroupPassResPassResListItem) ColMap() map[string]exp.IdentifierExpression {
-	var rc = domainAuth.PassResCateTable()
-	var pr = domainAuth.PassResTable()
+	var rc = auth_domain.PassResCateTable()
+	var pr = auth_domain.PassResTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          pr.Id,
 		"cate_name":   rc.Name,
@@ -94,9 +94,9 @@ func groupPassResPassResListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var rc = domainAuth.PassResCateTable()
-		var pr = domainAuth.PassResTable()
-		var gpr = domainAuth.GroupPassResTable()
+		var rc = auth_domain.PassResCateTable()
+		var pr = auth_domain.PassResTable()
+		var gpr = auth_domain.GroupPassResTable()
 
 		var passResListItem = GroupPassResPassResListItem{}
 
@@ -159,7 +159,7 @@ func groupPassResPassResListRoute(router *gin.RouterGroup) {
 		}
 
 		// 只查询已授权资源时，这里其实是多余的，auth 肯定是 true
-		var groupPassResList = make([]domainAuth.GroupPassResEntity, 0)
+		var groupPassResList = make([]auth_domain.GroupPassResEntity, 0)
 		err = db.From(gpr).
 			Where(goqu.And(
 				gpr.GroupId.Eq(groupId),

@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -61,9 +61,9 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 		if isLogin {
 			var userId = authService.GetLoginUserId()
 
-			var user = domainAuth.UserEntity{}
+			var user = auth_domain.UserEntity{}
 
-			var u = domainAuth.UserTable()
+			var u = auth_domain.UserTable()
 			found, err := db.GetById(u, userId, &user)
 			if err != nil {
 				logrus.Error(err)

@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -67,10 +67,10 @@ func groupMemberAddRoute(routerGroupMember *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var g = domainAuth.GroupTable()
-		var u = domainAuth.UserTable()
+		var g = auth_domain.GroupTable()
+		var u = auth_domain.UserTable()
 
-		var group domainAuth.GroupEntity
+		var group auth_domain.GroupEntity
 		found, err := db.GetById(g, groupId, &group)
 		if err != nil {
 			return fmt.Errorf("获取群组信息发生错误，%w", err)
@@ -80,7 +80,7 @@ func groupMemberAddRoute(routerGroupMember *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprintf("指定的群组#%d 不存在", groupId))
 		}
 
-		var user domainAuth.UserEntity
+		var user auth_domain.UserEntity
 		found, err = db.GetById(u, userId, &user)
 		if err != nil {
 			return fmt.Errorf("获取用户信息发生错误，%w", err)
@@ -90,7 +90,7 @@ func groupMemberAddRoute(routerGroupMember *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprintf("指定的用户#%d 不存在", userId))
 		}
 
-		var gm = domainAuth.GroupMemberTable()
+		var gm = auth_domain.GroupMemberTable()
 
 		var groupMemberId int64
 		found, err = db.From(gm).

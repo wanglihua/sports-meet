@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/serviceSportMeet"
@@ -35,22 +35,22 @@ func (p *SportEventSaveActionParam) Validate() error {
 		return fmt.Errorf("名称不能超过255个字符")
 	}
 
-	var isGradeNone = domainSport.AthleteGrade{}.IsNone(p.Grade)
+	var isGradeNone = sport_domain.AthleteGrade{}.IsNone(p.Grade)
 	if isGradeNone {
 		return fmt.Errorf("年级不能为空")
 	}
 
-	var isGenderNone = domainSport.AthleteGender{}.IsNone(p.Gender)
+	var isGenderNone = sport_domain.AthleteGender{}.IsNone(p.Gender)
 	if isGenderNone {
 		return fmt.Errorf("性别不能为空")
 	}
 
-	var isTypeNone = domainSport.SportEventType{}.IsNone(p.Type)
+	var isTypeNone = sport_domain.SportEventType{}.IsNone(p.Type)
 	if isTypeNone {
 		return fmt.Errorf("类型不能为空")
 	}
 
-	var isStageNone = domainSport.SportEventStage{}.IsNone(p.Stage)
+	var isStageNone = sport_domain.SportEventStage{}.IsNone(p.Stage)
 	if isStageNone {
 		return fmt.Errorf("预决赛不能为空")
 	}
@@ -97,7 +97,7 @@ func sportEventSaveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
+		var se = sport_domain.SportEventTable()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {
@@ -117,7 +117,7 @@ func sportEventSaveRoute(router *gin.RouterGroup) {
 				return err
 			}
 		} else {
-			var sportEvent domainSport.SportEventEntity
+			var sportEvent sport_domain.SportEventEntity
 
 			var found, err = db.From(se).
 				Select(goqu.Star()).

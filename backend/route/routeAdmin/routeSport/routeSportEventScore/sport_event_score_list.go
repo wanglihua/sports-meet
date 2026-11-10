@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -40,7 +40,7 @@ type SportEventScoreListItem struct {
 }
 
 func (p *SportEventScoreListItem) ColMap() map[string]exp.IdentifierExpression {
-	var sec = domainSport.SportEventScoreTable()
+	var sec = sport_domain.SportEventScoreTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          sec.Id,
 		"code":        sec.Code,
@@ -87,8 +87,8 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
-		var sportEvent domainSport.SportEventEntity
+		var se = sport_domain.SportEventTable()
+		var sportEvent sport_domain.SportEventEntity
 		has, err := db.GetById(se, param.EventId, &sportEvent)
 		if err != nil {
 			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
@@ -102,13 +102,13 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var grade = domainSport.AthleteGrade{}.GetById(sportEvent.Grade).Name
-		var gender = domainSport.AthleteGender{}.GetById(sportEvent.Gender).Name
-		var typ = domainSport.SportEventType{}.GetById(sportEvent.Type).Name
-		var stage = domainSport.SportEventStage{}.GetById(sportEvent.Stage).Name
+		var grade = sport_domain.AthleteGrade{}.GetById(sportEvent.Grade).Name
+		var gender = sport_domain.AthleteGender{}.GetById(sportEvent.Gender).Name
+		var typ = sport_domain.SportEventType{}.GetById(sportEvent.Type).Name
+		var stage = sport_domain.SportEventStage{}.GetById(sportEvent.Stage).Name
 		var eventTitle = fmt.Sprintf("%s %s %s %s %s", grade, gender, typ, sportEvent.Name, stage)
 
-		var sec = domainSport.SportEventScoreTable()
+		var sec = sport_domain.SportEventScoreTable()
 
 		var sportEventScoreListItem = SportEventScoreListItem{}
 
@@ -172,7 +172,7 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var agd = domainSport.AthleteGrade{}
+		var agd = sport_domain.AthleteGrade{}
 		for index, _ := range sportEventScoreList {
 			var item = &sportEventScoreList[index]
 			item.Grade = agd.GetById(item.GradeId).Name

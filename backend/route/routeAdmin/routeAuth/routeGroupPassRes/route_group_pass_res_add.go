@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -67,10 +67,10 @@ func groupPassResAddRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var g = domainAuth.GroupTable()
-		var pr = domainAuth.PassResTable()
+		var g = auth_domain.GroupTable()
+		var pr = auth_domain.PassResTable()
 
-		var group domainAuth.GroupEntity
+		var group auth_domain.GroupEntity
 		found, err := db.GetById(g, groupId, &group)
 		if err != nil {
 			return fmt.Errorf("获取群组信息发生错误，%w", err)
@@ -80,7 +80,7 @@ func groupPassResAddRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprintf("指定的群组#%d 不存在", groupId))
 		}
 
-		var res domainAuth.PassResEntity
+		var res auth_domain.PassResEntity
 		found, err = db.GetById(pr, passResId, &res)
 		if err != nil {
 			return fmt.Errorf("获取授权资源信息发生错误，%w", err)
@@ -90,7 +90,7 @@ func groupPassResAddRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprintf("指定的授权资源#%d 不存在", passResId))
 		}
 
-		var gr = domainAuth.GroupPassResTable()
+		var gr = auth_domain.GroupPassResTable()
 
 		var groupPassResId int64
 		found, err = db.From(gr).

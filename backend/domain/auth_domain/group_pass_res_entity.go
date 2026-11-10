@@ -1,4 +1,4 @@
-package domainAuth
+package auth_domain
 
 import (
 	"cube/core"
@@ -7,42 +7,41 @@ import (
 	"github.com/doug-martin/goqu/v9/exp"
 )
 
-// GroupMemberEntity 群组成员
-type GroupMemberEntity struct {
-	Id         int64         `db:"id" json:"id"`                  // id
+type GroupPassResEntity struct {
+	Id         int64         `db:"id" json:"id"`                  // Id
 	GroupId    int64         `db:"group_id" json:"groupId"`       // 群组
-	UserId     int64         `db:"user_id" json:"userId"`         // 用户
+	PassResId  int64         `db:"pass_res_id" json:"passResId"`  // 资源
 	CreateTime core.DateTime `db:"create_time" json:"createTime"` // 创建时间
 }
 
-func (e *GroupMemberEntity) GetColMap() map[string]exp.IdentifierExpression {
-	var t = GroupMemberTable()
+func (e *GroupPassResEntity) GetColMap() map[string]exp.IdentifierExpression {
+	var t = GroupPassResTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,
 		"group_id":    t.GroupId,
-		"user_id":     t.UserId,
+		"pass_res_id": t.PassResId,
 		"create_time": t.CreateTime,
 	}
 }
 
-type TGroupMemberTable struct {
+type TGroupPassResTable struct {
 	exp.IdentifierExpression
 
-	Id         exp.IdentifierExpression // id
+	Id         exp.IdentifierExpression // Id
 	GroupId    exp.IdentifierExpression // 群组
-	UserId     exp.IdentifierExpression // 用户
+	PassResId  exp.IdentifierExpression // 资源
 	CreateTime exp.IdentifierExpression // 创建时间
 }
 
-func GroupMemberTable() TGroupMemberTable {
-	var t = goqu.T("tbl_group_member")
+func GroupPassResTable() TGroupPassResTable {
+	var t = goqu.T("tbl_group_pass_res")
 
-	var table = TGroupMemberTable{
+	var table = TGroupPassResTable{
 		IdentifierExpression: t,
 
 		Id:         t.Col("id"),
 		GroupId:    t.Col("group_id"),
-		UserId:     t.Col("user_id"),
+		PassResId:  t.Col("pass_res_id"),
 		CreateTime: t.Col("create_time"),
 	}
 

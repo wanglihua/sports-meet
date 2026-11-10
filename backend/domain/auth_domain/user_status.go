@@ -1,4 +1,4 @@
-package domainAuth
+package auth_domain
 
 type UserStatus struct {
 	Id   int32  `json:"id"`

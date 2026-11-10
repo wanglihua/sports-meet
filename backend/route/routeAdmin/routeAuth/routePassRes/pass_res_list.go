@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -32,8 +32,8 @@ type PassResListItem struct {
 }
 
 func (p *PassResListItem) ColMap() map[string]exp.IdentifierExpression {
-	var rc = domainAuth.PassResCateTable()
-	var pr = domainAuth.PassResTable()
+	var rc = auth_domain.PassResCateTable()
+	var pr = auth_domain.PassResTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          pr.Id,
 		"cate_name":   rc.Name,
@@ -69,8 +69,8 @@ func passResListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var rc = domainAuth.PassResCateTable()
-		var pr = domainAuth.PassResTable()
+		var rc = auth_domain.PassResCateTable()
+		var pr = auth_domain.PassResTable()
 
 		var passResListItem = PassResListItem{}
 

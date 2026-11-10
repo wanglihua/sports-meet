@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -60,8 +60,8 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
-		var sportEvent domainSport.SportEventEntity
+		var se = sport_domain.SportEventTable()
+		var sportEvent sport_domain.SportEventEntity
 		has, err := db.GetById(se, param.EventId, &sportEvent)
 		if err != nil {
 			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
@@ -139,9 +139,9 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 		rows.Next()
 
 		// 循环数据行
-		var scoreList = make([]domainSport.SportEventScoreEntity, 0)
+		var scoreList = make([]sport_domain.SportEventScoreEntity, 0)
 
-		var ag = domainSport.AthleteGrade{}
+		var ag = sport_domain.AthleteGrade{}
 		var rowIndex = 0
 		for rows.Next() {
 			rowIndex++
@@ -153,7 +153,7 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 				return err
 			}
 
-			var score domainSport.SportEventScoreEntity
+			var score sport_domain.SportEventScoreEntity
 
 			var rowComplete = false
 
@@ -261,8 +261,8 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 			return core.ValidationError("导入的数据列表不能为空")
 		}
 
-		var sec = domainSport.SportEventScoreTable()
-		var scoreListExisting = make([]domainSport.SportEventScoreEntity, 0)
+		var sec = sport_domain.SportEventScoreTable()
+		var scoreListExisting = make([]sport_domain.SportEventScoreEntity, 0)
 		err = db.From(sec).Select(goqu.Star()).Where(sec.SportEventId.Eq(param.EventId)).ScanStructs(&scoreListExisting)
 		if err != nil {
 			err = fmt.Errorf("查询已存在的得分列表，发生错误，%w", err)
@@ -270,7 +270,7 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var findExistingScore = func(code string) *domainSport.SportEventScoreEntity {
+		var findExistingScore = func(code string) *sport_domain.SportEventScoreEntity {
 			for _, score := range scoreListExisting {
 				if score.Code == code {
 					return &score

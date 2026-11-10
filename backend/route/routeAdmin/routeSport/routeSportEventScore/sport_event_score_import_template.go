@@ -5,7 +5,7 @@ import (
 	"net/url"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -56,8 +56,8 @@ func sportEventScoreImportTemplateRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
-		var sportEvent domainSport.SportEventEntity
+		var se = sport_domain.SportEventTable()
+		var sportEvent sport_domain.SportEventEntity
 		has, err := db.GetById(se, param.EventId, &sportEvent)
 		if err != nil {
 			err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
@@ -71,7 +71,7 @@ func sportEventScoreImportTemplateRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var grd = domainSport.AthleteGrade{}.GetById(sportEvent.Grade)
+		var grd = sport_domain.AthleteGrade{}.GetById(sportEvent.Grade)
 		// var gradeName = grd.Name
 		var gradeAlias = grd.Alias
 

@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -64,7 +64,7 @@ func groupPassResRemoveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var gpr = domainAuth.GroupPassResTable()
+		var gpr = auth_domain.GroupPassResTable()
 
 		var groupPassResId int64
 		found, err := db.From(gpr).

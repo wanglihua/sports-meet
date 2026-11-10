@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -43,7 +43,7 @@ func commonLogoTitleRoute(router *gin.RouterGroup) {
 		var db = core.GetDb()
 
 		var title = ""
-		var sm = domainSport.SportMeetTable()
+		var sm = sport_domain.SportMeetTable()
 		_, err = db.From(sm).
 			Where(sm.Current.Eq(true)).
 			Select(sm.Name).

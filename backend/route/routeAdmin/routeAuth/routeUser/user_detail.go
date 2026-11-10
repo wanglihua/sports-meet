@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -21,7 +21,7 @@ type UserDetailActionParam struct {
 type UserDetailActionResult struct {
 	core.ResultMessage
 	User       UserDetailModel         `json:"user"`
-	StatusList []domainAuth.UserStatus `json:"statusList"`
+	StatusList []auth_domain.UserStatus `json:"statusList"`
 }
 
 func userDetailRoute(routerUser *gin.RouterGroup) {
@@ -43,12 +43,12 @@ func userDetailRoute(routerUser *gin.RouterGroup) {
 		}
 
 		var db = core.GetDb()
-		var e = domainAuth.UserTable()
+		var e = auth_domain.UserTable()
 
-		var user domainAuth.UserEntity
+		var user auth_domain.UserEntity
 		if param.Id <= 0 {
-			var us = domainAuth.UserStatus{}
-			user = domainAuth.UserEntity{
+			var us = auth_domain.UserStatus{}
+			user = auth_domain.UserEntity{
 				Id:        0,
 				LoginName: "",
 				UserName:  "",
@@ -69,7 +69,7 @@ func userDetailRoute(routerUser *gin.RouterGroup) {
 			}
 		}
 
-		var us = domainAuth.UserStatus{}
+		var us = auth_domain.UserStatus{}
 		var statusList = us.GetList()
 
 		c.JSON(http.StatusOK, ActionResult{

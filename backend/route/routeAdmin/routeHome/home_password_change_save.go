@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -98,8 +98,8 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 		var loginUserId = authService.GetLoginUserId()
 		var db = core.GetDb()
 
-		var u = domainAuth.UserTable()
-		var loginUser domainAuth.UserEntity
+		var u = auth_domain.UserTable()
+		var loginUser auth_domain.UserEntity
 		has, err := db.GetById(u, loginUserId, &loginUser)
 		if err != nil {
 			err = fmt.Errorf("获取用户数据，发生错误，%w", err)

@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -43,11 +43,11 @@ func sportMeetDetailRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sm = domainSport.SportMeetTable()
+		var sm = sport_domain.SportMeetTable()
 
-		var sportMeet domainSport.SportMeetEntity
+		var sportMeet sport_domain.SportMeetEntity
 		if param.Id <= 0 {
-			sportMeet = domainSport.SportMeetEntity{
+			sportMeet = sport_domain.SportMeetEntity{
 				Id:      0,
 				Name:    "",
 				Current: false,

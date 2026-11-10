@@ -5,7 +5,7 @@ import (
 	"slices"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/sirupsen/logrus"
@@ -28,8 +28,8 @@ type SportEventScoreServiceImpl struct{}
 func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 	var db = core.GetDb()
 
-	var se = domainSport.SportEventTable()
-	var sportEvent domainSport.SportEventEntity
+	var se = sport_domain.SportEventTable()
+	var sportEvent sport_domain.SportEventEntity
 	has, err := db.GetById(se, eventId, &sportEvent)
 	if err != nil {
 		err = fmt.Errorf("按Id获取比赛信息，发生错误，%w", err)
@@ -43,9 +43,9 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 		return err
 	}
 
-	var sec = domainSport.SportEventScoreTable()
+	var sec = sport_domain.SportEventScoreTable()
 
-	var eventScoreList []domainSport.SportEventScoreEntity
+	var eventScoreList []sport_domain.SportEventScoreEntity
 	err = db.From(sec).
 		Select(goqu.Star()).
 		//Where(
@@ -62,15 +62,15 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 		return err
 	}
 
-	var set = domainSport.SportEventType{}
+	var set = sport_domain.SportEventType{}
 	var typ = set.GetById(sportEvent.Type)
 
 	if typ == set.Track() || typ == set.LongDistanceRace() {
-		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+		slices.SortFunc(eventScoreList, func(a, b sport_domain.SportEventScoreEntity) int {
 			return a.Score.Compare(b.Score)
 		})
 	} else {
-		slices.SortFunc(eventScoreList, func(a, b domainSport.SportEventScoreEntity) int {
+		slices.SortFunc(eventScoreList, func(a, b sport_domain.SportEventScoreEntity) int {
 			return -a.Score.Compare(b.Score)
 		})
 	}

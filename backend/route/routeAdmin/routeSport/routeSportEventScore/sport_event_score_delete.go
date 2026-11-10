@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -54,7 +54,7 @@ func sportEventScoreDeleteRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sec = domainSport.SportEventScoreTable()
+		var sec = sport_domain.SportEventScoreTable()
 
 		err = db.BatchDelete(sec, sec.Id.In(param.IdList))
 		if err != nil {

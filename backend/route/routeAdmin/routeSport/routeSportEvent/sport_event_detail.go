@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -21,10 +21,10 @@ type SportEventDetailActionParam struct {
 type SportEventDetailActionResult struct {
 	core.ResultMessage
 	SportEvent SportEventDetailModel         `json:"sportEvent"`
-	GradeList  []domainSport.AthleteGrade    `json:"gradeList"`
-	GenderList []domainSport.AthleteGender   `json:"genderList"`
-	TypeList   []domainSport.SportEventType  `json:"typeList"`
-	StageList  []domainSport.SportEventStage `json:"stageList"`
+	GradeList  []sport_domain.AthleteGrade    `json:"gradeList"`
+	GenderList []sport_domain.AthleteGender   `json:"genderList"`
+	TypeList   []sport_domain.SportEventType  `json:"typeList"`
+	StageList  []sport_domain.SportEventStage `json:"stageList"`
 }
 
 func sportEventDetailRoute(router *gin.RouterGroup) {
@@ -47,11 +47,11 @@ func sportEventDetailRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
+		var se = sport_domain.SportEventTable()
 
-		var sportEvent domainSport.SportEventEntity
+		var sportEvent sport_domain.SportEventEntity
 		if param.Id <= 0 {
-			sportEvent = domainSport.SportEventEntity{
+			sportEvent = sport_domain.SportEventEntity{
 				Id:          0,
 				SportMeetId: 0,
 				Name:        "",
@@ -87,10 +87,10 @@ func sportEventDetailRoute(router *gin.RouterGroup) {
 				Stage:    sportEvent.Stage,
 				OrderNum: sportEvent.OrderNum,
 			},
-			GradeList:  domainSport.AthleteGrade{}.GetList(),
-			GenderList: domainSport.AthleteGender{}.GetList(),
-			TypeList:   domainSport.SportEventType{}.GetList(),
-			StageList:  domainSport.SportEventStage{}.GetList(),
+			GradeList:  sport_domain.AthleteGrade{}.GetList(),
+			GenderList: sport_domain.AthleteGender{}.GetList(),
+			TypeList:   sport_domain.SportEventType{}.GetList(),
+			StageList:  sport_domain.SportEventStage{}.GetList(),
 		})
 
 		return nil

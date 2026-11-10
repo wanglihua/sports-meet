@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/serviceSportMeet"
@@ -88,7 +88,7 @@ func sportMeetAthleteSaveRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sma = domainSport.SportMeetAthleteTable()
+		var sma = sport_domain.SportMeetAthleteTable()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {
@@ -124,7 +124,7 @@ func sportMeetAthleteSaveRoute(router *gin.RouterGroup) {
 				return err
 			}
 		} else {
-			var sportMeetAthlete domainSport.SportMeetAthleteEntity
+			var sportMeetAthlete sport_domain.SportMeetAthleteEntity
 
 			var found, err = db.From(sma).
 				Select(goqu.Star()).

@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -49,7 +49,7 @@ type GroupMemberUserListItem struct {
 }
 
 func (p *GroupMemberUserListItem) ColMap() map[string]exp.IdentifierExpression {
-	var u = domainAuth.UserTable()
+	var u = auth_domain.UserTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          u.Id,
 		"login_name":  u.LoginName,
@@ -94,8 +94,8 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var u = domainAuth.UserTable()
-		var gm = domainAuth.GroupMemberTable()
+		var u = auth_domain.UserTable()
+		var gm = auth_domain.GroupMemberTable()
 
 		var userListItem = GroupMemberUserListItem{}
 
@@ -161,7 +161,7 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 		}
 
 		// 只查询成员时，这里其实是多余的，member 肯定是 true
-		var groupMemberList = make([]domainAuth.GroupMemberEntity, 0)
+		var groupMemberList = make([]auth_domain.GroupMemberEntity, 0)
 		err = db.From(gm).
 			Where(goqu.And(
 				gm.GroupId.Eq(groupId),
@@ -184,7 +184,7 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 			return false
 		}
 
-		var us = domainAuth.UserStatus{}
+		var us = auth_domain.UserStatus{}
 		for index := range userList {
 			var user = &userList[index]
 			var status = us.GetById(user.Status)

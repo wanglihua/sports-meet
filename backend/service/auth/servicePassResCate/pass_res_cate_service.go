@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res/pass_res_cate"
 
 	"github.com/sirupsen/logrus"
@@ -36,8 +36,8 @@ func (p PassResCateServiceImpl) InitData() error {
 
 	var db = core.GetDb()
 
-	var rc = domainAuth.PassResCateTable()
-	var cateListInDb = make([]domainAuth.PassResCateEntity, 0)
+	var rc = auth_domain.PassResCateTable()
+	var cateListInDb = make([]auth_domain.PassResCateEntity, 0)
 	var err = db.From(rc).
 		Where(rc.Id.In(cateIdList)).
 		ScanStructs(&cateListInDb)
@@ -47,7 +47,7 @@ func (p PassResCateServiceImpl) InitData() error {
 		return err
 	}
 
-	var findCateInDb = func(cateId int64) *domainAuth.PassResCateEntity {
+	var findCateInDb = func(cateId int64) *auth_domain.PassResCateEntity {
 		for _, v := range cateListInDb {
 			if v.Id == cateId {
 				return &v

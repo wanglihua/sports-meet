@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 
 	"github.com/sirupsen/logrus"
@@ -36,8 +36,8 @@ func (p PassResServiceImpl) InitData() error {
 
 	var db = core.GetDb()
 
-	var pr = domainAuth.PassResTable()
-	var passResListInDb = make([]domainAuth.PassResEntity, 0)
+	var pr = auth_domain.PassResTable()
+	var passResListInDb = make([]auth_domain.PassResEntity, 0)
 	var err = db.From(pr).
 		Where(pr.Id.In(passResIdList)).
 		ScanStructs(&passResListInDb)
@@ -47,7 +47,7 @@ func (p PassResServiceImpl) InitData() error {
 		return err
 	}
 
-	var findPassResInDb = func(passResId int64) *domainAuth.PassResEntity {
+	var findPassResInDb = func(passResId int64) *auth_domain.PassResEntity {
 		for _, v := range passResListInDb {
 			if v.Id == passResId {
 				return &v

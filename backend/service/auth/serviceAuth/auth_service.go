@@ -9,7 +9,7 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/service/auth/servicePassword"
 
@@ -88,9 +88,9 @@ func (s *AuthServiceImpl) SetLoginUserId(userId int64) error {
 func (s *AuthServiceImpl) loginInternal(loginName string, password string) error {
 	var db = core.GetDb()
 
-	var u = domainAuth.UserTable()
+	var u = auth_domain.UserTable()
 
-	var user domainAuth.UserEntity
+	var user auth_domain.UserEntity
 	found, err := db.From(u).
 		Where(u.LoginName.Eq(loginName)).
 		Select(u.All()).
@@ -115,7 +115,7 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 	}
 
 	// 记录登录日志
-	var ll = domainAuth.UserLoginLogTable()
+	var ll = auth_domain.UserLoginLogTable()
 
 	var clientIp = s.context.ClientIP()
 	var userAgent = s.context.GetHeader("User-Agent")
@@ -277,8 +277,8 @@ func (s *AuthServiceImpl) loadPassResListInternal(userId int64, passResIdList []
 			result[passResId] = true
 		}
 	} else {
-		var gm = domainAuth.GroupMemberTable()
-		var gpr = domainAuth.GroupPassResTable()
+		var gm = auth_domain.GroupMemberTable()
+		var gpr = auth_domain.GroupPassResTable()
 
 		var passResIdListFromQueryResult []int64
 		var err = db.From(gm).
@@ -327,7 +327,7 @@ func (s *AuthServiceImpl) ReLoadPassResListForAllCachedUser() error {
 	var db = core.GetDb()
 
 	var adminUserIdList = make([]int64, 0)
-	var au = domainAuth.AdminUserTable()
+	var au = auth_domain.AdminUserTable()
 	var err = db.From(au).
 		Select(au.UserId).
 		ScanVals(&adminUserIdList)
@@ -382,10 +382,10 @@ func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool,
 
 	if !hasRes {
 		var db = core.GetDb()
-		var gm = domainAuth.GroupMemberTable()
-		var gpr = domainAuth.GroupPassResTable()
+		var gm = auth_domain.GroupMemberTable()
+		var gpr = auth_domain.GroupPassResTable()
 
-		var entity domainAuth.GroupMemberEntity
+		var entity auth_domain.GroupMemberEntity
 		found, err := db.From(gm).
 			InnerJoin(gpr, goqu.On(gm.GroupId.Eq(gpr.GroupId))).
 			Where(goqu.And(gm.UserId.Eq(userId), gpr.PassResId.Eq(passResId))).
@@ -476,9 +476,9 @@ func (s *AuthServiceImpl) IsAdminWithoutCache(userId int64) (bool, error) {
 	}
 
 	var db = core.GetDb()
-	var au = domainAuth.AdminUserTable()
+	var au = auth_domain.AdminUserTable()
 
-	var entity domainAuth.AdminUserEntity
+	var entity auth_domain.AdminUserEntity
 	found, err := db.From(au).
 		Where(au.UserId.Eq(userId)).
 		Select(au.All()).

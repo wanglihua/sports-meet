@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -54,7 +54,7 @@ func sportMeetSetCurrentRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sm = domainSport.SportMeetTable()
+		var sm = sport_domain.SportMeetTable()
 
 		var sportMeetId int64
 		found, err := db.From(sm).

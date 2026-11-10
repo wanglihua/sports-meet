@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -56,7 +56,7 @@ func sportMeetDeleteRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var sma = domainSport.SportMeetAthleteTable()
+		var sma = sport_domain.SportMeetAthleteTable()
 		var meetId int64
 		has, err := db.From(sma).
 			Select(sma.SportMeetId).
@@ -73,7 +73,7 @@ func sportMeetDeleteRoute(router *gin.RouterGroup) {
 			return core.ValidationError("运动会数据在运动员有引用，不能删除")
 		}
 
-		var se = domainSport.SportEventTable()
+		var se = sport_domain.SportEventTable()
 		has, err = db.From(se).
 			Select(se.SportMeetId).
 			Where(se.SportMeetId.In(idList)).
@@ -89,7 +89,7 @@ func sportMeetDeleteRoute(router *gin.RouterGroup) {
 			return core.ValidationError("运动会数据在比赛中有引用，不能删除")
 		}
 
-		var sec = domainSport.SportEventScoreTable()
+		var sec = sport_domain.SportEventScoreTable()
 		has, err = db.From(sec).
 			Select(sec.SportMeetId).
 			Where(sec.SportMeetId.In(idList)).
@@ -105,7 +105,7 @@ func sportMeetDeleteRoute(router *gin.RouterGroup) {
 			return core.ValidationError("运动会数据在比赛得分中有引用，不能删除")
 		}
 
-		var sm = domainSport.SportMeetTable()
+		var sm = sport_domain.SportMeetTable()
 
 		err = db.BatchDelete(sm, sm.Id.In(idList))
 		if err != nil {

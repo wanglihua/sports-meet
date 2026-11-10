@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -31,7 +31,7 @@ type GroupListItem struct {
 }
 
 func (p *GroupListItem) ColMap() map[string]exp.IdentifierExpression {
-	var g = domainAuth.GroupTable()
+	var g = auth_domain.GroupTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          g.Id,
 		"name":        g.Name,
@@ -67,7 +67,7 @@ func groupListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var g = domainAuth.GroupTable()
+		var g = auth_domain.GroupTable()
 		var groupListItem = GroupListItem{}
 
 		var colMap = groupListItem.ColMap()

@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -61,7 +61,7 @@ func adminUserAddRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var u = domainAuth.UserTable()
+		var u = auth_domain.UserTable()
 
 		// 获取 loginName 对应的用户
 		var userId int64
@@ -80,7 +80,7 @@ func adminUserAddRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprintf("指定的登录名 %s 不存在", loginName))
 		}
 
-		var au = domainAuth.AdminUserTable()
+		var au = auth_domain.AdminUserTable()
 
 		// 检查该用户是否已经是管理员
 		var adminUserId int64

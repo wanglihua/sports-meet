@@ -6,6 +6,8 @@ import (
 	"strings"
 	"uuid"
 
+	"cube/core/entity_id"
+
 	"github.com/lithammer/shortuuid/v5"
 )
 

@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -42,11 +42,11 @@ func groupDetailRoute(router *gin.RouterGroup) {
 		}
 
 		var db = core.GetDb()
-		var g = domainAuth.GroupTable()
+		var g = auth_domain.GroupTable()
 
-		var group domainAuth.GroupEntity
+		var group auth_domain.GroupEntity
 		if param.Id <= 0 {
-			group = domainAuth.GroupEntity{
+			group = auth_domain.GroupEntity{
 				Id:          0,
 				Name:        "",
 				Description: "",

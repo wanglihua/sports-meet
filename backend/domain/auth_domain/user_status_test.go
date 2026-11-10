@@ -1,4 +1,4 @@
-package domainAuth
+package auth_domain
 
 import "testing"
 

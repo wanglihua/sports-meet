@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainSport"
+	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/serviceSportMeet"
@@ -48,7 +48,7 @@ type SportEventListItem struct {
 }
 
 func (p *SportEventListItem) ColMap() map[string]exp.IdentifierExpression {
-	var se = domainSport.SportEventTable()
+	var se = sport_domain.SportEventTable()
 	return map[string]exp.IdentifierExpression{
 		"id":            se.Id,
 		"sport_meet_id": se.SportMeetId,
@@ -67,10 +67,10 @@ type SportEventListActionResult struct {
 	core.ResultMessage
 	SportEventList  []SportEventListItem          `json:"sportEventList"`
 	SportEventCount int                           `json:"sportEventCount"`
-	GradeList       []domainSport.AthleteGrade    `json:"gradeList"`
-	GenderList      []domainSport.AthleteGender   `json:"genderList"`
-	TypeList        []domainSport.SportEventType  `json:"typeList"`
-	StageList       []domainSport.SportEventStage `json:"stageList"`
+	GradeList       []sport_domain.AthleteGrade    `json:"gradeList"`
+	GenderList      []sport_domain.AthleteGender   `json:"genderList"`
+	TypeList        []sport_domain.SportEventType  `json:"typeList"`
+	StageList       []sport_domain.SportEventStage `json:"stageList"`
 }
 
 func sportEventListRoute(router *gin.RouterGroup) {
@@ -102,7 +102,7 @@ func sportEventListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var se = domainSport.SportEventTable()
+		var se = sport_domain.SportEventTable()
 
 		var sportEventListItem = SportEventListItem{}
 
@@ -119,22 +119,22 @@ func sportEventListRoute(router *gin.RouterGroup) {
 		var query = db.From(se).
 			Where(se.SportMeetId.Eq(sportMeetId))
 
-		var agd = domainSport.AthleteGrade{}
+		var agd = sport_domain.AthleteGrade{}
 		if agd.IsNone(param.Grade) == false {
 			query = query.Where(se.Grade.Eq(param.Grade))
 		}
 
-		var agr = domainSport.AthleteGender{}
+		var agr = sport_domain.AthleteGender{}
 		if agr.IsNone(param.Gender) == false {
 			query = query.Where(se.Gender.Eq(param.Gender))
 		}
 
-		var set = domainSport.SportEventType{}
+		var set = sport_domain.SportEventType{}
 		if set.IsNone(param.Type) == false {
 			query = query.Where(se.Type.Eq(param.Type))
 		}
 
-		var ses = domainSport.SportEventStage{}
+		var ses = sport_domain.SportEventStage{}
 		if ses.IsNone(param.Stage) == false {
 			query = query.Where(se.Stage.Eq(param.Stage))
 		}

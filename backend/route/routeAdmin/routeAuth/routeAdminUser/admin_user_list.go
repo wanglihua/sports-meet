@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -39,8 +39,8 @@ type AdminUserListItem struct {
 }
 
 func (p *AdminUserListItem) ColMap() map[string]exp.IdentifierExpression {
-	var au = domainAuth.AdminUserTable()
-	var u = domainAuth.UserTable()
+	var au = auth_domain.AdminUserTable()
+	var u = auth_domain.UserTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          au.Id,
 		"user_id":     au.UserId,
@@ -70,8 +70,8 @@ func adminUserListRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var au = domainAuth.AdminUserTable()
-		var u = domainAuth.UserTable()
+		var au = auth_domain.AdminUserTable()
+		var u = auth_domain.UserTable()
 		var adminUserListItem = AdminUserListItem{}
 
 		var colMap = adminUserListItem.ColMap()

@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -54,7 +54,7 @@ func groupDeleteRoute(router *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var g = domainAuth.GroupTable()
+		var g = auth_domain.GroupTable()
 
 		err = db.BatchDelete(g, g.Id.In(param.IdList))
 		if err != nil {

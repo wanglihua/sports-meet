@@ -1,6 +1,6 @@
 package pass_res
 
-import "cube/domain/domainAuth"
+import "cube/domain/auth_domain"
 
 // GetAllPassResList 获取所有授权资源列表
 func GetAllPassResList() []int64 {
@@ -16,8 +16,8 @@ func GetAllPassResList() []int64 {
 	return allPassResList
 }
 
-func GetAllPassResEntityList() []domainAuth.PassResEntity {
-	var entityList = make([]domainAuth.PassResEntity, 0)
+func GetAllPassResEntityList() []auth_domain.PassResEntity {
+	var entityList = make([]auth_domain.PassResEntity, 0)
 
 	entityList = append(entityList, GetStoragePassResEntityList()...) // 仓储管理
 

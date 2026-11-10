@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/domainAuth"
+	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/serviceAuth"
@@ -64,7 +64,7 @@ func groupMemberRemoveRoute(routerGroupMember *gin.RouterGroup) {
 
 		var db = core.GetDb()
 
-		var gm = domainAuth.GroupMemberTable()
+		var gm = auth_domain.GroupMemberTable()
 
 		var groupMemberId int64
 		found, err := db.From(gm).
