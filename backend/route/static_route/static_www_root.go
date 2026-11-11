@@ -29,7 +29,7 @@ dir - the directory and all contents recursively
 var wwwRootFs embed.FS
 
 func staticWwwRootRoute(router *gin.RouterGroup) {
-	staticFs, err := fs.Sub(wwwRootFs, "wwwRoot/static")
+	staticFs, err := fs.Sub(wwwRootFs, "www_root/static")
 	if err != nil {
 		fmt.Println(fmt.Sprint(err))
 		logrus.Fatal(err)
@@ -39,7 +39,7 @@ func staticWwwRootRoute(router *gin.RouterGroup) {
 
 	router.GET("/favicon.webp", func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
-			fileContent, err := wwwRootFs.ReadFile("wwwRoot/favicon.webp")
+			fileContent, err := wwwRootFs.ReadFile("www_root/favicon.webp")
 			if err != nil {
 				logrus.Error(err)
 				return err
@@ -70,7 +70,7 @@ func staticWwwRootRoute(router *gin.RouterGroup) {
 
 	var indexHtmlRoute = func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
-			file, err := wwwRootFs.ReadFile("wwwRoot/index.html")
+			file, err := wwwRootFs.ReadFile("www_root/index.html")
 			if err != nil {
 				logrus.Error(err)
 				return err
