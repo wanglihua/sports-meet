@@ -2,6 +2,7 @@ package {{ entity.NameSnakeCase }}_route
 
 import (
 	"fmt"
+	"maps"
 	"net/http"
 	"strings"
 	"unicode/utf8"
@@ -62,9 +63,13 @@ func {{ entity.NameCamelCase }}SaveRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprint(err))
 		}
 
-		var db = core.GetDb()
-
 		var {{ entity.TableAlias }} = {% if entity.DomainPkg == "" %}domain{% else %}{{ entity.DomainPkg }}{% endif %}.{{ entity.NamePascalCase }}Table()
+
+		var paramRecord = core.Record{ {% for field in fieldListWithoutIdCreateUpdateTime %}
+			{{ entity.TableAlias }}.{{ field.NamePascalCase }}: param.{{ field.NamePascalCase }},{% endfor %}
+		}
+
+		var db = core.GetDb()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {
@@ -85,10 +90,10 @@ func {{ entity.NameCamelCase }}SaveRoute(router *gin.RouterGroup) {
 			}
 			*/
 
-			idSaved, err = db.Save({{ entity.TableAlias }}, core.Record{ {% for field in fieldListWithoutIdCreateUpdateTime %}
-				{{ entity.TableAlias }}.{{ field.NamePascalCase }}: param.{{ field.NamePascalCase }},{% endfor %}
-			})
+            var record = {% if entity.DomainPkg == "" %}domain{% else %}{{ entity.DomainPkg }}{% endif %}.{{ entity.NamePascalCase }}Entity{}.GetRecord()
+			maps.Copy(record, paramRecord)
 
+			idSaved, err = db.Save({{ entity.TableAlias }}, record)
 			if err != nil {
 				return core.HandleError(err)
 			}
@@ -128,10 +133,12 @@ func {{ entity.NameCamelCase }}SaveRoute(router *gin.RouterGroup) {
 			}
 			*/
 
-			_, err = db.Update({{ entity.TableAlias }}, core.Record{ {% for field in fieldListWithoutCreateUpdateTime %}
-				{{ entity.TableAlias }}.{{ field.NamePascalCase }}: param.{{ field.NamePascalCase }},{% endfor %}
-			})
+			var record = core.Record{
+				g.Id: param.Id,
+			}
+			maps.Copy(record, paramRecord)
 
+			_, err = db.Update({{ entity.TableAlias }}, record)
 			if err != nil {
 				return core.HandleError(err)
 			}
@@ -140,7 +147,7 @@ func {{ entity.NameCamelCase }}SaveRoute(router *gin.RouterGroup) {
 		c.JSON(http.StatusOK, ActionResult{
 			Success: true,
 			Message: "保存成功",
-			Id:	  idSaved,
+			Id:	     idSaved,
 		})
 
 		return nil
