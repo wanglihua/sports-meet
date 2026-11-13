@@ -156,7 +156,7 @@ func entityInsertInternal(db *Db, table exp.IdentifierExpression, dataRecord Rec
 		}
 	}
 
-	if !has || !ok {
+	if !has || !ok || id <= 0 {
 		id = entity_id.NewId()
 		record[idColName] = id
 	}
