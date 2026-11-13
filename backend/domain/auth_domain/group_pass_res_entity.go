@@ -14,7 +14,7 @@ type GroupPassResEntity struct {
 	CreateTime core.DateTime `db:"create_time" json:"createTime"` // 创建时间
 }
 
-func (e *GroupPassResEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e GroupPassResEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = GroupPassResTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

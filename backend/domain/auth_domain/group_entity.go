@@ -15,7 +15,7 @@ type GroupEntity struct {
 	UpdateTime  core.DateTime `db:"update_time" json:"updateTime"`  // 更新时间
 }
 
-func (e *GroupEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e GroupEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = GroupTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

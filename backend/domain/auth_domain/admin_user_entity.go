@@ -13,7 +13,7 @@ type AdminUserEntity struct {
 	CreateTime core.DateTime `db:"create_time" json:"createTime"` // 创建时间
 }
 
-func (e *AdminUserEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e AdminUserEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = AdminUserTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

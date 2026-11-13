@@ -18,7 +18,7 @@ type PassResEntity struct {
 	UpdateTime  core.DateTime `db:"update_time" json:"updateTime"`  // 更新时间
 }
 
-func (e *PassResEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e PassResEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = PassResTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

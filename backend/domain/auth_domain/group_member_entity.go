@@ -15,7 +15,7 @@ type GroupMemberEntity struct {
 	CreateTime core.DateTime `db:"create_time" json:"createTime"` // 创建时间
 }
 
-func (e *GroupMemberEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e GroupMemberEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = GroupMemberTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

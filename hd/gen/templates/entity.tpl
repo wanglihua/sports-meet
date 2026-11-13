@@ -13,7 +13,7 @@ type {{ entity.NamePascalCase }}Entity struct { {% for field in fieldList %}
 	{{ field.NamePascalCase }} {{ field.Type }} `db:"{{ field.ColumnName }}" json:"{{ field.NameCamelCase }}"` // {{ field.Comment }}{% endfor %}
 }
 
-func (e *{{ entity.NamePascalCase }}Entity) GetColMap() map[string]exp.IdentifierExpression {
+func (e {{ entity.NamePascalCase }}Entity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = {{ entity.NamePascalCase }}Table()
 	return map[string]exp.IdentifierExpression{ {% for field in fieldList %}
 		"{{ field.ColumnName }}": t.{{ field.NamePascalCase }},{% endfor %}

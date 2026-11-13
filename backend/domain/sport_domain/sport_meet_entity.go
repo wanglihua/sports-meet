@@ -16,7 +16,7 @@ type SportMeetEntity struct {
 	UpdateTime core.DateTime `db:"update_time" json:"updateTime"` // 更新时间
 }
 
-func (e *SportMeetEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e SportMeetEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = SportMeetTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

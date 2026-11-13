@@ -17,7 +17,7 @@ type CatEntity struct {
 	UpdateTime core.DateTime   `db:"update_time" json:"updateTime"` // 更新时间
 }
 
-func (e *CatEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e CatEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = CatTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,

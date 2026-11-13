@@ -16,7 +16,7 @@ type UserLoginLogEntity struct {
 	CreateTime core.DateTime `db:"create_time" json:"createTime"` // 登录时间
 }
 
-func (e *UserLoginLogEntity) GetColMap() map[string]exp.IdentifierExpression {
+func (e UserLoginLogEntity) GetColMap() map[string]exp.IdentifierExpression {
 	var t = UserLoginLogTable()
 	return map[string]exp.IdentifierExpression{
 		"id":          t.Id,
