@@ -20,6 +20,15 @@ func (e {{ entity.NamePascalCase }}Entity) GetColMap() map[string]exp.Identifier
 	}
 }
 
+func (e {{ entity.NamePascalCase }}Entity) GetRecord() core.Record {
+	// 可以通过这里判断和修改的方式给字段默认值
+
+	var t = {{ entity.NamePascalCase }}Table()
+	return core.Record{ {% for field in fieldList %}
+		t.{{ field.NamePascalCase }}: e.{{ field.NamePascalCase }},{% endfor %}
+	}
+}
+
 type T{{ entity.NamePascalCase }}Table struct {
 	exp.IdentifierExpression
 {% for field in fieldList %}
