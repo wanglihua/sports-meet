@@ -26,15 +26,13 @@ type UserListActionParam struct {
 }
 
 type UserListItem struct {
-	Id            int64         `db:"id" json:"id"`
-	LoginName     string        `db:"login_name" json:"loginName"`
-	UserName      string        `db:"user_name" json:"userName"`
-	LastLoginTime core.DateTime `db:"last_login_time" json:"lastLoginTime"`
-	Status        int32         `db:"status" json:"status"`
-	StatusName    string        `db:"-" json:"statusName"`
-	StatusTag     string        `db:"-" json:"statusTag"`
-	CreateTime    core.DateTime `db:"create_time" json:"createTime"`
-	UpdateTime    core.DateTime `db:"update_time" json:"updateTime"`
+	Id            int64                  `db:"id" json:"id"`
+	LoginName     string                 `db:"login_name" json:"loginName"`
+	UserName      string                 `db:"user_name" json:"userName"`
+	LastLoginTime core.DateTime          `db:"last_login_time" json:"lastLoginTime"`
+	Status        user_status.UserStatus `db:"status" json:"status"`
+	CreateTime    core.DateTime          `db:"create_time" json:"createTime"`
+	UpdateTime    core.DateTime          `db:"update_time" json:"updateTime"`
 }
 
 func (p *UserListItem) ColMap() map[string]exp.IdentifierExpression {
@@ -94,7 +92,7 @@ func userListRoute(router *gin.RouterGroup) {
 			criterionList = append(criterionList, u.UserName.Like("%"+param.UserName+"%"))
 		}
 
-		if param.Status != 0 {
+		if user_status.IsNone(param.Status) == false {
 			criterionList = append(criterionList, u.Status.Eq(param.Status))
 		}
 
@@ -122,14 +120,6 @@ func userListRoute(router *gin.RouterGroup) {
 			err = fmt.Errorf("获取用户列表发生错误，%w", err)
 			logrus.Error(err)
 			return err
-		}
-
-		for index := range userList {
-			var user = &userList[index]
-			var status = user_status.GetById(user.Status)
-
-			user.StatusName = status.Name
-			user.StatusTag = status.Tag
 		}
 
 		c.JSON(http.StatusOK, ActionResult{

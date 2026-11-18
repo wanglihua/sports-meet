@@ -153,7 +153,7 @@ export default {
                     <el-table-column prop="lastLoginTime" label="最近登录" width="150"/>
                     <el-table-column prop="status" label="状态" width="150">
                         <template #default="cell">
-                            <el-tag :type="cell.row.statusTag">{{ cell.row.statusName }}</el-tag>
+                            <el-tag :type="cell.row.status.tag">{{ cell.row.status.name }}</el-tag>
                         </template>
                     </el-table-column>
                     <el-table-column prop="id" label="操作" min-width="300">
