@@ -37,7 +37,7 @@ func CreateGinEngine() *gin.Engine {
 			return nil
 		}
 
-		redisStore.SetKeyPrefix("cube:")
+		redisStore.SetKeyPrefix("sport:")
 		redisStore.SetMaxAge(sessionMaxAge + 60) // redis 中比 session cookie 中多存那么一会会
 	} else { // 生产环境暂时不用 redis，就放到内存中存储
 		store = memstore.NewStore([]byte(config.SessionSecret))
@@ -52,7 +52,7 @@ func CreateGinEngine() *gin.Engine {
 	// 最上面的中间件先执行后退出
 
 	// 如果配置成是反向代理的后端，这个gip压缩就不需要了
-	// 这个必须放在 engine.Use(middleware.Site())，
+	// 这个必须放在 engine.Use(middleware.Site())后面，
 	// 否则 Site() 中捕获异常后，压缩过程会被意外中断，造成客户端接收不到响应数据
 	// engine.Use(gzip.Gzip(gzip.DefaultCompression))
 

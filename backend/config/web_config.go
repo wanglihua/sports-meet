@@ -8,7 +8,7 @@ const WebPortDefault = "81"
 const WebPortEnv = "WEB_PORT"
 const MqttWebSocketUrl = "/websocket"
 const MqttWebSocketProtocol = "ws"
-const SessionTimeoutSeconds = 40 * 60 // 40 分钟
+const SessionTimeoutSeconds = 60 * 60 // 60 分钟
 
 const StaticRouteUrl = "/static"
 const UploadRouteUrl = "/upload"
