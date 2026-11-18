@@ -90,10 +90,19 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 
 	var u = auth_domain.UserTable()
 
-	var user auth_domain.UserEntity
+	var user struct {
+		Id       int64  `db:"id"`
+		Password string `db:"password"`
+		Salt     string `db:"salt"`
+	}
+
 	found, err := db.From(u).
 		Where(u.LoginName.Eq(loginName)).
-		Select(u.All()).
+		Select(
+			u.Id.As("id"),
+			u.Password.As("password"),
+			u.Salt.As("salt"),
+		).
 		ScanStruct(&user)
 	if err != nil {
 		logrus.Error(err)
@@ -133,6 +142,15 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 		err = fmt.Errorf("保存用户登录日志错误，%w", err)
 		logrus.Error(err)
 		return err
+	}
+
+	// 更新用户最后登录时间
+	_, err = db.Update(u, core.Record{
+		u.Id:            user.Id,
+		u.LastLoginTime: time.Now(),
+	})
+	if err != nil {
+		return core.HandleError(err)
 	}
 
 	// 加载授权缓存
