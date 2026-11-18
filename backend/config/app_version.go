@@ -1,3 +1,4 @@
 package config
 
-const AppVersion = "%s"
+const appVersion = "debug"
+const appMode = "test"

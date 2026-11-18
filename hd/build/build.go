@@ -30,14 +30,21 @@ func Build(action string) {
 	// build or publish
 	if pub || build {
 		var appVersion = time.Now().Format("200601021504")
-		var configVersionFile = filepath.Join(goBuildDir, "config", "app_version.go")
-		var configVersion = `package config
+		var appConfigFile = filepath.Join(goBuildDir, "config", "app_cfg.go")
+		var appConfigTemplate = `package config
 
-const AppVersion = "%s"
+const appVersion = "%s"
+const appMode = "%s"
 `
-		var configVersionWithValue = fmt.Sprintf(configVersion, appVersion)
+		// appVersion 测试开发时的值是 debug, 发布时是具体的 发布时间戳
 
-		err := os.WriteFile(configVersionFile, []byte(configVersionWithValue), 0644)
+		// appMode 可能的值有 test debug release
+		// test    用于运行单元测试
+		// debug   用于调试开发
+		// release 用户正式发布
+
+		var appConfigContentRelease = fmt.Sprintf(appConfigTemplate, appVersion, "release")
+		err := os.WriteFile(appConfigFile, []byte(appConfigContentRelease), 0644)
 		if err != nil {
 			panic(err)
 		}
@@ -50,7 +57,8 @@ const AppVersion = "%s"
 			fmt.Println("go build failed")
 		}
 
-		err = os.WriteFile(configVersionFile, []byte(configVersion), 0644)
+		var appConfigContentDebug = fmt.Sprintf(appConfigTemplate, "debug", "test")
+		err = os.WriteFile(appConfigFile, []byte(appConfigContentDebug), 0644)
 		if err != nil {
 			panic(err)
 		}
@@ -135,10 +143,12 @@ const AppVersion = "%s"
 	}
 }
 
-// goBuild runs `go build -ldflags "-s -w" -o sport.exe .` in dir and reports whether it succeeded.
+// goBuild runs `go build -ldflags "-s -w -H windowsgui" -o cube.exe .` in dir and reports whether it succeeded.
 func goBuild(buildDir string) bool {
 	start := time.Now()
-	cmd := exec.Command("go", "build", "-tags", "nomsgpack", "-ldflags", "-s -w", "-o", exeName, ".")
+
+	// -trimpath -ldflags "-s -w -H windowsgui" -H windowsgui 做 windows 窗口时很有用
+	cmd := exec.Command("go", "build", "-tags", "nomsgpack", "-trimpath", "-ldflags", "-s -w", "-o", exeName, ".")
 	cmd.Dir = buildDir
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
