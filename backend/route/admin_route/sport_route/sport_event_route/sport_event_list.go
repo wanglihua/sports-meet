@@ -8,6 +8,10 @@ import (
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_gender"
+	"cube/domain/sport_domain/athlete_grade"
+	"cube/domain/sport_domain/sport_event_stage"
+	"cube/domain/sport_domain/sport_event_type"
 	"cube/route/action"
 	"cube/service/sport_meet_service"
 
@@ -65,12 +69,12 @@ func (p *SportEventListItem) ColMap() map[string]exp.IdentifierExpression {
 
 type SportEventListActionResult struct {
 	core.ResultMessage
-	SportEventList  []SportEventListItem           `json:"sportEventList"`
-	SportEventCount int                            `json:"sportEventCount"`
-	GradeList       []sport_domain.AthleteGrade    `json:"gradeList"`
-	GenderList      []sport_domain.AthleteGender   `json:"genderList"`
-	TypeList        []sport_domain.SportEventType  `json:"typeList"`
-	StageList       []sport_domain.SportEventStage `json:"stageList"`
+	SportEventList  []SportEventListItem                `json:"sportEventList"`
+	SportEventCount int                                 `json:"sportEventCount"`
+	GradeList       []athlete_grade.AthleteGrade        `json:"gradeList"`
+	GenderList      []athlete_gender.AthleteGender      `json:"genderList"`
+	TypeList        []sport_event_type.SportEventType   `json:"typeList"`
+	StageList       []sport_event_stage.SportEventStage `json:"stageList"`
 }
 
 func sportEventListRoute(router *gin.RouterGroup) {
@@ -119,23 +123,19 @@ func sportEventListRoute(router *gin.RouterGroup) {
 		var query = db.From(se).
 			Where(se.SportMeetId.Eq(sportMeetId))
 
-		var agd = sport_domain.AthleteGrade{}
-		if agd.IsNone(param.Grade) == false {
+		if athlete_grade.IsNone(param.Grade) == false {
 			query = query.Where(se.Grade.Eq(param.Grade))
 		}
 
-		var agr = sport_domain.AthleteGender{}
-		if agr.IsNone(param.Gender) == false {
+		if athlete_gender.IsNone(param.Gender) == false {
 			query = query.Where(se.Gender.Eq(param.Gender))
 		}
 
-		var set = sport_domain.SportEventType{}
-		if set.IsNone(param.Type) == false {
+		if sport_event_type.IsNone(param.Type) == false {
 			query = query.Where(se.Type.Eq(param.Type))
 		}
 
-		var ses = sport_domain.SportEventStage{}
-		if ses.IsNone(param.Stage) == false {
+		if sport_event_stage.IsNone(param.Stage) == false {
 			query = query.Where(se.Stage.Eq(param.Stage))
 		}
 
@@ -185,18 +185,18 @@ func sportEventListRoute(router *gin.RouterGroup) {
 		for index, _ := range sportEventList {
 			var item = &sportEventList[index]
 
-			var grade = agd.GetById(item.GradeId)
+			var grade = athlete_grade.GetById(item.GradeId)
 			item.Grade = grade.Name
 
-			var gender = agr.GetById(item.GenderId)
+			var gender = athlete_gender.GetById(item.GenderId)
 			item.Gender = gender.Name
 			item.GenderTag = gender.Tag
 
-			var typ = set.GetById(item.TypeId)
+			var typ = sport_event_type.GetById(item.TypeId)
 			item.Type = typ.Name
 			item.TypeTag = typ.Tag
 
-			var stage = ses.GetById(item.StageId)
+			var stage = sport_event_stage.GetById(item.StageId)
 			item.Stage = stage.Name
 			item.StageTag = stage.Tag
 		}
@@ -206,10 +206,10 @@ func sportEventListRoute(router *gin.RouterGroup) {
 			Message:         "success",
 			SportEventCount: sportEventCount,
 			SportEventList:  sportEventList,
-			GradeList:       agd.GetList(),
-			GenderList:      agr.GetList(),
-			TypeList:        set.GetList(),
-			StageList:       ses.GetList(),
+			GradeList:       athlete_grade.GetList(),
+			GenderList:      athlete_gender.GetList(),
+			TypeList:        sport_event_type.GetList(),
+			StageList:       sport_event_stage.GetList(),
 		})
 
 		return nil

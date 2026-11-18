@@ -5,6 +5,7 @@ import (
 
 	"cube/config"
 	"cube/core"
+	"cube/job/job_status"
 	"cube/service/mqtt_service"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
@@ -26,9 +27,9 @@ func StartJob() {
 
 	// CRON表达式详解 https://help.aliyun.com/zh/document_detail/133509.html
 
-	//AddTest1Job()
+	// AddTest1Job()
 
-	//AddTest2Job()
+	// AddTest2Job()
 
 	AddGcJob()
 
@@ -74,7 +75,7 @@ type EntryItem struct {
 	Id      cron.EntryID
 	Name    string
 	Message string
-	Status  Status
+	Status  job_status.JobStatus
 }
 
 var EntryItemList = make([]EntryItem, 0)
@@ -99,7 +100,6 @@ func GetEntryList() []cron.Entry {
 }
 
 func jobRun(id cron.EntryID, fn func() error) {
-	var s = Status{}
 	defer func() {
 		if err := recover(); err != nil {
 			err = fmt.Errorf("任务运行发生异常，%s", fmt.Sprint(err))
@@ -108,7 +108,7 @@ func jobRun(id cron.EntryID, fn func() error) {
 			var entry = GetEntryItemById(id)
 			if entry != nil {
 				entry.Message = fmt.Sprint(err)
-				entry.Status = s.Fail()
+				entry.Status = job_status.Fail()
 			}
 		}
 	}()
@@ -125,7 +125,7 @@ func jobRun(id cron.EntryID, fn func() error) {
 
 	if entry != nil {
 		entry.Message = "任务运行中"
-		entry.Status = s.Start()
+		entry.Status = job_status.Start()
 	}
 
 	// 发送 mqtt 通知
@@ -148,12 +148,12 @@ func jobRun(id cron.EntryID, fn func() error) {
 		logrus.Error(err)
 		if entry != nil {
 			entry.Message = fmt.Sprint(err)
-			entry.Status = s.Fail()
+			entry.Status = job_status.Fail()
 		}
 	} else {
 		if entry != nil {
 			entry.Message = "任务运行成功"
-			entry.Status = s.Success()
+			entry.Status = job_status.Success()
 		}
 	}
 
@@ -182,6 +182,6 @@ func addJob(name string, cronSpec string, fn func() error) {
 		Id:      entryId,
 		Name:    name,
 		Message: "任务注册成功",
-		Status:  Status{}.NotStart(),
+		Status:  job_status.NotStart(),
 	})
 }

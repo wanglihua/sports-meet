@@ -6,6 +6,7 @@ import (
 
 	"cube/core"
 	"cube/domain/auth_domain"
+	"cube/domain/auth_domain/user_status"
 	"cube/route/action"
 	"cube/server"
 	"cube/service/auth/password_service"
@@ -53,7 +54,7 @@ TRUNCATE TABLE tbl_group_member CASCADE;
 
 	var userIdList = make([]int64, 0)
 
-	var us = auth_domain.UserStatus{}
+	var us = user_status.UserStatus{}
 	for num := 1; num <= 5; num++ {
 		var salt = passwordService.GenerateSalt()
 		var password = passwordService.Encrypt("111111", salt)

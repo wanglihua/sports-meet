@@ -9,6 +9,9 @@ import (
 	"cube/core/excel"
 	"cube/domain/pass_res"
 	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_gender"
+	"cube/domain/sport_domain/athlete_grade"
+	"cube/domain/sport_domain/sport_event_stage"
 	"cube/route/action"
 	"cube/service/sport_event_score_service"
 
@@ -115,12 +118,12 @@ func sportEventScoreExportRoute(router *gin.RouterGroup) {
 
 		var numLimit uint = 8 // 取前8名， 可能长跑的时候不一样一些
 
-		var grade = sport_domain.AthleteGrade{}.GetById(sportEvent.Grade)
+		var grade = athlete_grade.GetById(sportEvent.Grade)
 		var gradeName = grade.Name
 		var gradeAlias = grade.Alias
 
-		var gender = sport_domain.AthleteGender{}.GetById(sportEvent.Gender).Name
-		var stage = sport_domain.SportEventStage{}.GetById(sportEvent.Stage).Name
+		var gender = athlete_gender.GetById(sportEvent.Gender).Name
+		var stage = sport_event_stage.GetById(sportEvent.Stage).Name
 
 		excelFile := excelize.NewFile()
 		defer func() {

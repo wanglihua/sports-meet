@@ -5,8 +5,12 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_gender"
+	"cube/domain/sport_domain/athlete_grade"
+	"cube/domain/sport_domain/sport_event_stage"
+	"cube/domain/sport_domain/sport_event_type"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -20,11 +24,11 @@ type SportEventDetailActionParam struct {
 
 type SportEventDetailActionResult struct {
 	core.ResultMessage
-	SportEvent SportEventDetailModel         `json:"sportEvent"`
-	GradeList  []sport_domain.AthleteGrade    `json:"gradeList"`
-	GenderList []sport_domain.AthleteGender   `json:"genderList"`
-	TypeList   []sport_domain.SportEventType  `json:"typeList"`
-	StageList  []sport_domain.SportEventStage `json:"stageList"`
+	SportEvent SportEventDetailModel               `json:"sportEvent"`
+	GradeList  []athlete_grade.AthleteGrade        `json:"gradeList"`
+	GenderList []athlete_gender.AthleteGender      `json:"genderList"`
+	TypeList   []sport_event_type.SportEventType   `json:"typeList"`
+	StageList  []sport_event_stage.SportEventStage `json:"stageList"`
 }
 
 func sportEventDetailRoute(router *gin.RouterGroup) {
@@ -87,10 +91,10 @@ func sportEventDetailRoute(router *gin.RouterGroup) {
 				Stage:    sportEvent.Stage,
 				OrderNum: sportEvent.OrderNum,
 			},
-			GradeList:  sport_domain.AthleteGrade{}.GetList(),
-			GenderList: sport_domain.AthleteGender{}.GetList(),
-			TypeList:   sport_domain.SportEventType{}.GetList(),
-			StageList:  sport_domain.SportEventStage{}.GetList(),
+			GradeList:  athlete_grade.GetList(),
+			GenderList: athlete_gender.GetList(),
+			TypeList:   sport_event_type.GetList(),
+			StageList:  sport_event_stage.GetList(),
 		})
 
 		return nil

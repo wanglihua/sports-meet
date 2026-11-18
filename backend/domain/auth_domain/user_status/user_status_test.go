@@ -1,4 +1,4 @@
-package auth_domain
+package user_status
 
 import "testing"
 

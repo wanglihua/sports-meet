@@ -11,6 +11,7 @@ import (
 
 	"cube/core"
 	"cube/domain/auth_domain"
+	"cube/domain/auth_domain/user_status"
 	"cube/middleware"
 	"cube/server"
 	"cube/service/auth/password_service"
@@ -80,7 +81,6 @@ func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine
 
 				var salt = passwordService.GenerateSalt()
 				var passwordEncrypt = passwordService.Encrypt(adminUserPassword, salt)
-				var userStatus = auth_domain.UserStatus{}
 
 				_, err = db.Save(u, core.Record{
 					u.Id:            adminUserId,
@@ -89,7 +89,7 @@ func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine
 					u.Password:      passwordEncrypt,
 					u.Salt:          salt,
 					u.LastLoginTime: time.Now(),
-					u.Status:        userStatus.Enabled().Id,
+					u.Status:        user_status.Enabled(),
 				})
 
 				if err != nil {

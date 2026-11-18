@@ -5,8 +5,9 @@ import (
 	"net/http"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_grade"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -31,9 +32,9 @@ func (p *SportEventScoreDetailActionParam) Validate() error {
 
 type SportEventScoreDetailActionResult struct {
 	core.ResultMessage
-	SportEventScore SportEventScoreDetailModel `json:"sportEventScore"`
-	GradeList       []sport_domain.AthleteGrade `json:"gradeList"`
-	ClassList       []int                      `json:"classList"`
+	SportEventScore SportEventScoreDetailModel   `json:"sportEventScore"`
+	GradeList       []athlete_grade.AthleteGrade `json:"gradeList"`
+	ClassList       []int                        `json:"classList"`
 }
 
 func sportEventScoreDetailRoute(router *gin.RouterGroup) {
@@ -125,7 +126,7 @@ func sportEventScoreDetailRoute(router *gin.RouterGroup) {
 				Name:         sportEventScore.Name,
 				Score:        sportEventScore.Score,
 			},
-			GradeList: sport_domain.AthleteGrade{}.GetList(),
+			GradeList: athlete_grade.GetList(),
 			ClassList: classList,
 		})
 

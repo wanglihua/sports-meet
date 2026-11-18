@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"cube/core"
-	"cube/domain/auth_domain"
+	"cube/domain/auth_domain/user_status"
 	"cube/route/action"
 	"cube/server"
 
@@ -22,7 +22,7 @@ TRUNCATE TABLE tbl_user CASCADE;
 		t.Fatal(err)
 	}
 
-	var us = auth_domain.UserStatus{}
+	var us = user_status.UserStatus{}
 
 	// save
 	var saveParam = UserSaveActionParam{

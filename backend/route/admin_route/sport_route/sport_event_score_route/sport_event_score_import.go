@@ -7,8 +7,9 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_grade"
 	"cube/route/action"
 
 	"github.com/doug-martin/goqu/v9"
@@ -141,7 +142,6 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 		// 循环数据行
 		var scoreList = make([]sport_domain.SportEventScoreEntity, 0)
 
-		var ag = sport_domain.AthleteGrade{}
 		var rowIndex = 0
 		for rows.Next() {
 			rowIndex++
@@ -199,8 +199,8 @@ func sportEventScoreImportRoute(router *gin.RouterGroup) {
 					var gradeCode = string(val[0])
 					var classCode = strings.TrimSpace(string(val[1:]))
 
-					var grade = ag.GetByName(gradeCode)
-					if grade == ag.None() {
+					var grade = athlete_grade.GetByName(gradeCode)
+					if grade == athlete_grade.None() {
 						return core.ValidationError(fmt.Sprintf("第%d行，年级数据录入有误", rowIndex+1))
 					}
 

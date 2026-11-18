@@ -2,6 +2,7 @@ package auth_domain
 
 import (
 	"cube/core"
+	"cube/domain/auth_domain/user_status"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -9,15 +10,15 @@ import (
 
 // UserEntity 用户
 type UserEntity struct {
-	Id            int64         `db:"id" json:"id"`                         // 主键id
-	LoginName     string        `db:"login_name" json:"loginName"`          // 登录名
-	UserName      string        `db:"user_name" json:"userName"`            // 用户名
-	Password      string        `db:"password" json:"password"`             // 密码
-	Salt          string        `db:"salt" json:"salt"`                     // 盐
-	LastLoginTime core.DateTime `db:"last_login_time" json:"lastLoginTime"` // 最近登录
-	Status        int32         `db:"status" json:"status"`                 // 状态#type:UserStatus
-	CreateTime    core.DateTime `db:"create_time" json:"createTime"`        // 创建时间
-	UpdateTime    core.DateTime `db:"update_time" json:"updateTime"`        // 更新时间
+	Id            int64                  `db:"id" json:"id"`                         // 主键id
+	LoginName     string                 `db:"login_name" json:"loginName"`          // 登录名
+	UserName      string                 `db:"user_name" json:"userName"`            // 用户名
+	Password      string                 `db:"password" json:"password"`             // 密码
+	Salt          string                 `db:"salt" json:"salt"`                     // 盐
+	LastLoginTime core.DateTime          `db:"last_login_time" json:"lastLoginTime"` // 最近登录
+	Status        user_status.UserStatus `db:"status" json:"status"`                 // 状态#type:UserStatus
+	CreateTime    core.DateTime          `db:"create_time" json:"createTime"`        // 创建时间
+	UpdateTime    core.DateTime          `db:"update_time" json:"updateTime"`        // 更新时间
 }
 
 func (e UserEntity) GetColMap() map[string]exp.IdentifierExpression {

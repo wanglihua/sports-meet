@@ -5,8 +5,9 @@ import (
 	"net/url"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_grade"
 	"cube/route/action"
 
 	"github.com/gin-gonic/gin"
@@ -71,7 +72,7 @@ func sportEventScoreImportTemplateRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var grd = sport_domain.AthleteGrade{}.GetById(sportEvent.Grade)
+		var grd = athlete_grade.GetById(sportEvent.Grade)
 		// var gradeName = grd.Name
 		var gradeAlias = grd.Alias
 

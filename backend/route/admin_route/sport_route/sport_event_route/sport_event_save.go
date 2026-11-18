@@ -9,6 +9,10 @@ import (
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_gender"
+	"cube/domain/sport_domain/athlete_grade"
+	"cube/domain/sport_domain/sport_event_stage"
+	"cube/domain/sport_domain/sport_event_type"
 	"cube/route/action"
 	"cube/service/sport_meet_service"
 
@@ -35,22 +39,22 @@ func (p *SportEventSaveActionParam) Validate() error {
 		return fmt.Errorf("名称不能超过255个字符")
 	}
 
-	var isGradeNone = sport_domain.AthleteGrade{}.IsNone(p.Grade)
+	var isGradeNone = athlete_grade.IsNone(p.Grade)
 	if isGradeNone {
 		return fmt.Errorf("年级不能为空")
 	}
 
-	var isGenderNone = sport_domain.AthleteGender{}.IsNone(p.Gender)
+	var isGenderNone = athlete_gender.IsNone(p.Gender)
 	if isGenderNone {
 		return fmt.Errorf("性别不能为空")
 	}
 
-	var isTypeNone = sport_domain.SportEventType{}.IsNone(p.Type)
+	var isTypeNone = sport_event_type.IsNone(p.Type)
 	if isTypeNone {
 		return fmt.Errorf("类型不能为空")
 	}
 
-	var isStageNone = sport_domain.SportEventStage{}.IsNone(p.Stage)
+	var isStageNone = sport_event_stage.IsNone(p.Stage)
 	if isStageNone {
 		return fmt.Errorf("预决赛不能为空")
 	}

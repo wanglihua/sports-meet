@@ -9,6 +9,7 @@ import (
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
+	"cube/route/admin_route/auth_route/group_member_route/group_member_list_mode"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -56,9 +57,9 @@ func (p *GroupMemberGroupListItem) ColMap() map[string]exp.IdentifierExpression 
 
 type GroupMemberGroupListActionResult struct {
 	core.ResultMessage
-	GroupList    []GroupMemberGroupListItem `json:"groupList"`
-	GroupCount   int                        `json:"groupCount"`
-	ListModeList []GroupMemberListMode      `json:"listModeList"`
+	GroupList    []GroupMemberGroupListItem                   `json:"groupList"`
+	GroupCount   int                                          `json:"groupCount"`
+	ListModeList []group_member_list_mode.GroupMemberListMode `json:"listModeList"`
 }
 
 func groupMemberGroupListRoute(routerGroupMember *gin.RouterGroup) {
@@ -105,9 +106,8 @@ func groupMemberGroupListRoute(routerGroupMember *gin.RouterGroup) {
 
 		var query = db.From(g)
 
-		var lm = GroupMemberListMode{}
-		var listMode = lm.GetById(param.ListMode)
-		if listMode == lm.Member() {
+		var listMode = group_member_list_mode.GetById(param.ListMode)
+		if listMode == group_member_list_mode.Member() {
 			query = query.InnerJoin(gm, goqu.On(g.Id.Eq(gm.GroupId))).
 				Where(gm.UserId.Eq(userId))
 		}
@@ -180,7 +180,7 @@ func groupMemberGroupListRoute(routerGroupMember *gin.RouterGroup) {
 			Message:      "success",
 			GroupCount:   groupCount,
 			GroupList:    groupList,
-			ListModeList: lm.GetList(),
+			ListModeList: group_member_list_mode.GetList(),
 		})
 
 		return nil

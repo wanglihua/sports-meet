@@ -7,6 +7,7 @@ import (
 
 	"cube/core"
 	"cube/domain/auth_domain"
+	"cube/domain/auth_domain/user_status"
 	"cube/domain/pass_res"
 	"cube/route/action"
 
@@ -123,10 +124,9 @@ func userListRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var us = auth_domain.UserStatus{}
 		for index := range userList {
 			var user = &userList[index]
-			var status = us.GetById(user.Status)
+			var status = user_status.GetById(user.Status)
 
 			user.StatusName = status.Name
 			user.StatusTag = status.Tag

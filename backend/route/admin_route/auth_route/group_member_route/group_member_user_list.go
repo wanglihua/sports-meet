@@ -7,8 +7,10 @@ import (
 
 	"cube/core"
 	"cube/domain/auth_domain"
+	"cube/domain/auth_domain/user_status"
 	"cube/domain/pass_res"
 	"cube/route/action"
+	"cube/route/admin_route/auth_route/group_member_route/group_member_list_mode"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
@@ -62,9 +64,9 @@ func (p *GroupMemberUserListItem) ColMap() map[string]exp.IdentifierExpression {
 
 type GroupMemberUserListActionResult struct {
 	core.ResultMessage
-	UserList     []GroupMemberUserListItem `json:"userList"`
-	UserCount    int                       `json:"userCount"`
-	ListModeList []GroupMemberListMode     `json:"listModeList"`
+	UserList     []GroupMemberUserListItem                    `json:"userList"`
+	UserCount    int                                          `json:"userCount"`
+	ListModeList []group_member_list_mode.GroupMemberListMode `json:"listModeList"`
 }
 
 func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
@@ -120,9 +122,8 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 
 		var query = db.From(u)
 
-		var lm = GroupMemberListMode{}
-		var listMode = lm.GetById(param.ListMode)
-		if listMode == lm.Member() {
+		var listMode = group_member_list_mode.GetById(param.ListMode)
+		if listMode == group_member_list_mode.Member() {
 			query = query.InnerJoin(gm, goqu.On(u.Id.Eq(gm.UserId))).
 				Where(gm.GroupId.Eq(groupId))
 		}
@@ -184,10 +185,9 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 			return false
 		}
 
-		var us = auth_domain.UserStatus{}
 		for index := range userList {
 			var user = &userList[index]
-			var status = us.GetById(user.Status)
+			var status = user_status.GetById(user.Status)
 
 			user.StatusName = status.Name
 			user.StatusTag = status.Tag
@@ -200,7 +200,7 @@ func groupMemberUserListRoute(routerGroupMember *gin.RouterGroup) {
 			Message:      "success",
 			UserCount:    userCount,
 			UserList:     userList,
-			ListModeList: lm.GetList(),
+			ListModeList: group_member_list_mode.GetList(),
 		})
 
 		return nil

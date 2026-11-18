@@ -6,6 +6,7 @@ import (
 
 	"cube/core"
 	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/sport_event_type"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/sirupsen/logrus"
@@ -48,12 +49,12 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 	var eventScoreList []sport_domain.SportEventScoreEntity
 	err = db.From(sec).
 		Select(goqu.Star()).
-		//Where(
+		// Where(
 		//	goqu.And(
 		//		sec.SportEventId.Eq(eventId),
 		//		sec.Score.Lt(0), // 没有成绩的不参与排名
 		//	),
-		//).
+		// ).
 		Where(sec.SportEventId.Eq(eventId)).
 		ScanStructs(&eventScoreList)
 	if err != nil {
@@ -62,10 +63,9 @@ func (s *SportEventScoreServiceImpl) Rank(eventId int64) error {
 		return err
 	}
 
-	var set = sport_domain.SportEventType{}
-	var typ = set.GetById(sportEvent.Type)
+	var typ = sport_event_type.GetById(sportEvent.Type)
 
-	if typ == set.Track() || typ == set.LongDistanceRace() {
+	if typ == sport_event_type.Track() || typ == sport_event_type.LongDistanceRace() {
 		slices.SortFunc(eventScoreList, func(a, b sport_domain.SportEventScoreEntity) int {
 			return a.Score.Compare(b.Score)
 		})

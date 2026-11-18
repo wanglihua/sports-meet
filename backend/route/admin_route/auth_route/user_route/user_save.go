@@ -8,6 +8,7 @@ import (
 
 	"cube/core"
 	"cube/domain/auth_domain"
+	"cube/domain/auth_domain/user_status"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/password_service"
@@ -71,9 +72,7 @@ func (p *UserSaveActionParam) Validate() error {
 	}
 
 	// Status
-	var us = auth_domain.UserStatus{}
-	var status = us.GetById(p.Status)
-	if status.Id == us.None().Id {
+	if user_status.IsNone(p.Status) {
 		return fmt.Errorf("状态不能为空")
 	}
 

@@ -6,8 +6,12 @@ import (
 	"strings"
 
 	"cube/core"
-	"cube/domain/sport_domain"
 	"cube/domain/pass_res"
+	"cube/domain/sport_domain"
+	"cube/domain/sport_domain/athlete_gender"
+	"cube/domain/sport_domain/athlete_grade"
+	"cube/domain/sport_domain/sport_event_stage"
+	"cube/domain/sport_domain/sport_event_type"
 	"cube/route/action"
 
 	"github.com/doug-martin/goqu/v9"
@@ -102,10 +106,10 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var grade = sport_domain.AthleteGrade{}.GetById(sportEvent.Grade).Name
-		var gender = sport_domain.AthleteGender{}.GetById(sportEvent.Gender).Name
-		var typ = sport_domain.SportEventType{}.GetById(sportEvent.Type).Name
-		var stage = sport_domain.SportEventStage{}.GetById(sportEvent.Stage).Name
+		var grade = athlete_grade.GetById(sportEvent.Grade).Name
+		var gender = athlete_gender.GetById(sportEvent.Gender).Name
+		var typ = sport_event_type.GetById(sportEvent.Type).Name
+		var stage = sport_event_stage.GetById(sportEvent.Stage).Name
 		var eventTitle = fmt.Sprintf("%s %s %s %s %s", grade, gender, typ, sportEvent.Name, stage)
 
 		var sec = sport_domain.SportEventScoreTable()
@@ -172,10 +176,9 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var agd = sport_domain.AthleteGrade{}
 		for index, _ := range sportEventScoreList {
 			var item = &sportEventScoreList[index]
-			item.Grade = agd.GetById(item.GradeId).Name
+			item.Grade = athlete_grade.GetById(item.GradeId).Name
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
