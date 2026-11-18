@@ -10,7 +10,6 @@ import (
 	"cube/config"
 
 	"github.com/doug-martin/goqu/v9"
-	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 
 	// _ "github.com/doug-martin/goqu/v9/dialect/mysql"
@@ -74,7 +73,7 @@ func initDb() error {
 		return err
 	}
 
-	if gin.Mode() == gin.ReleaseMode {
+	if config.AppRelease() {
 		goqu.SetDefaultPrepared(true) // 更安全
 	} else {
 		goqu.SetDefaultPrepared(false) // 更方便查看SQL
@@ -159,7 +158,7 @@ type QueryLogger struct {
 }
 
 func (ql QueryLogger) Printf(format string, v ...any) {
-	if gin.Mode() == gin.DebugMode || gin.Mode() == gin.TestMode {
+	if config.AppRelease() == false {
 		format = strings.ReplaceAll(format, "`", "")
 		format = strings.ReplaceAll(format, "\"", "")
 		for index, value := range v {

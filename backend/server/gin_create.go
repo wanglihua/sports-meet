@@ -16,7 +16,7 @@ func CreateGinEngine() *gin.Engine {
 	var engine = gin.Default()
 
 	var store sessions.Store
-	if gin.Mode() == gin.DebugMode { // 开发时是 Debug 模式，使用 redis 可以减少大量登录
+	if config.AppRelease() == false { // 开发时是 Debug 模式，使用 redis 可以减少大量登录
 		var redisAddress = config.GetEnv(config.RedisAddressEnv, config.RedisAddressDefault)
 		var err error // 下面的 "=" 如果用 ":=" 会重新声明一个变量 store，造成上面的 var store sessions.Store 实际一直是 nil
 		store, err = sessionRedis.NewStore(10, "tcp", redisAddress, "", "", []byte(config.SessionSecret))

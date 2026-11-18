@@ -7,6 +7,7 @@ import (
 	"runtime/debug"
 	"time"
 
+	"cube/config"
 	"cube/core"
 	"cube/domain/pass_res"
 	"cube/service/auth/auth_service"
@@ -46,7 +47,7 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 				logrus.Errorf("error message: %s", errorDesc)
 				logrus.Error(string(debug.Stack()))
 
-				if gin.Mode() == gin.DebugMode {
+				if config.AppRelease() == false {
 					fmt.Println(errorCode)
 					fmt.Println(errorDesc)
 					fmt.Println(string(debug.Stack()))

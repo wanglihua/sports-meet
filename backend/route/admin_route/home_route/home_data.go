@@ -40,7 +40,7 @@ func homeDataRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var appVersion = config.AppVersion
+		var appVersion = config.AppVersion()
 
 		c.JSON(http.StatusOK, ActionResult{
 			Success:    true,

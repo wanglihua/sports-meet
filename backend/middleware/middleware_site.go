@@ -8,6 +8,7 @@ import (
 	"runtime/debug"
 	"time"
 
+	"cube/config"
 	"cube/core"
 
 	"github.com/gin-gonic/gin"
@@ -45,7 +46,7 @@ func Site() gin.HandlerFunc {
 				logrus.Errorf("error message: %s", errorDesc)
 				logrus.Error(string(debug.Stack()))
 
-				if gin.Mode() == gin.DebugMode {
+				if config.AppRelease() == false {
 					fmt.Println(errorCode)
 					fmt.Println(errorDesc)
 					fmt.Println(string(debug.Stack()))
@@ -84,7 +85,7 @@ func Site() gin.HandlerFunc {
 			logrus.Errorf("error message: %s", errorDesc)
 			logrus.Error(string(debug.Stack()))
 
-			if gin.Mode() == gin.DebugMode {
+			if config.AppRelease() == false {
 				fmt.Println(errorCode)
 				fmt.Println(errorDesc)
 				fmt.Println(string(debug.Stack()))
@@ -100,7 +101,7 @@ func Site() gin.HandlerFunc {
 			return
 		}
 
-		if gin.Mode() == gin.DebugMode {
+		if config.AppRelease() == false {
 			timeBegin = time.Now()
 
 			fmt.Print("\n\n\n\n")
@@ -110,7 +111,7 @@ func Site() gin.HandlerFunc {
 
 		c.Next()
 
-		if gin.Mode() == gin.DebugMode {
+		if config.AppRelease() == false {
 			var timeDiff = time.Since(timeBegin).Seconds()
 
 			fmt.Printf("\nEnd   %s ", c.Request.RequestURI)

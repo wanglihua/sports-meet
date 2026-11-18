@@ -74,9 +74,9 @@ func setupLog() {
 		filepath.Join(logsPath, "%Y_%m_%d.log"),
 		// fileRotateLogs.WithLinkName("/var/log/cli.log"), // 生成软链，指向最新日志文件
 		// MaxAge and RotationCount cannot be both set  两者不能同时设置
-		// fileRotateLogs.WithMaxAge(6*time.Minute), //clear 最小分钟为单位
-		fileRotateLogs.WithRotationCount(100),        //number 默认100份 大于100份 或到了清理时间 开始清理
-		fileRotateLogs.WithRotationTime(time.Minute), //rotate 最小为1分钟轮询。默认60s  低于1分钟就按1分钟来
+		// fileRotateLogs.WithMaxAge(6*time.Minute), // clear 最小分钟为单位
+		fileRotateLogs.WithRotationCount(100),        // number 默认100份 大于100份 或到了清理时间 开始清理
+		fileRotateLogs.WithRotationTime(time.Minute), // rotate 最小为1分钟轮询。默认60s  低于1分钟就按1分钟来
 	)
 
 	if err != nil {
@@ -87,11 +87,11 @@ func setupLog() {
 	logrus.SetReportCaller(true)
 	logrus.SetOutput(rotateLogFile)
 
-	//设置日志级别
-	if gin.Mode() == gin.DebugMode {
-		logrus.SetLevel(logrus.DebugLevel)
-	} else {
+	// 设置日志级别
+	if config.AppRelease() {
 		logrus.SetLevel(logrus.ErrorLevel)
+	} else {
+		logrus.SetLevel(logrus.DebugLevel)
 	}
 
 	// logrus.SetFormatter(&logrus.JSONFormatter{})

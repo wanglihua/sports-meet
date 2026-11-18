@@ -7,6 +7,8 @@ import (
 	"runtime/debug"
 	"time"
 
+	"cube/config"
+
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
 )
@@ -36,7 +38,7 @@ func ErrorHandle(c *gin.Context, f func() error) {
 		logrus.Errorf("request url: %s", c.Request.RequestURI)
 		logrus.Error(string(debug.Stack()))
 
-		if gin.Mode() == gin.DebugMode {
+		if config.AppRelease() == false {
 			println(errorCode)
 			println(errorDesc)
 			println(string(debug.Stack()))
