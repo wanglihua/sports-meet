@@ -1,4 +1,4 @@
-package core
+package system_serial
 
 import (
 	"bytes"
@@ -12,38 +12,21 @@ import (
 	"github.com/klauspost/cpuid/v2"
 )
 
-// SystemSerialService 生成系统序列号信息，用于软件授权加密等
-type SystemSerialService interface {
-	GetSerial() (string, error)
-}
-
-var defaultSystemSerialNumberService SystemSerialService = &systemSerialServiceImpl{}
-
-func GetSystemSerialService() SystemSerialService {
-	return defaultSystemSerialNumberService
-}
-
-type systemSerialServiceImpl struct {
-}
-
-func (s systemSerialServiceImpl) GetSerial() (string, error) {
+// GetSerial 生成系统序列号信息，用于软件授权加密等
+func GetSerial() (string, error) {
 	var salt = "54382503ab0c4795aa4d408b1f17c8ca"
 
 	var buffer bytes.Buffer
-
 	buffer.WriteString(salt)
-
-	buffer.WriteString(s.getCpuInfo())
-	buffer.WriteString(s.getMacAddress())
-
+	buffer.WriteString(getCpuData())
+	buffer.WriteString(getMacAddress())
 	buffer.WriteString(salt)
 
 	var serial = hash.SHA256(buffer.String())
-
 	return serial, nil
 }
 
-func (s systemSerialServiceImpl) getCpuInfo() string {
+func getCpuData() string {
 	var cpu = cpuid.CPU
 
 	var cpuInfoList = make([]string, 0)
@@ -60,7 +43,7 @@ func (s systemSerialServiceImpl) getCpuInfo() string {
 	return strings.Join(cpuInfoList, " ")
 }
 
-func (s systemSerialServiceImpl) getMacAddress() string {
+func getMacAddress() string {
 	var macAddressList = make([]string, 0)
 
 	interfaces, err := net.Interfaces()

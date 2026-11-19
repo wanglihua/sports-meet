@@ -3,6 +3,7 @@ package core
 import (
 	"fmt"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/modern-go/reflect2"
@@ -29,7 +30,7 @@ func TestReflect(t *testing.T) {
 	var entityTypeFullName = itemType.PkgPath() + "/" + itemType.Name()
 	fmt.Println(entityTypeFullName)
 
-	fmt.Println("---------------------------------------------------------")
+	fmt.Println(strings.Repeat("-", 100))
 
 	type testEntity2 struct {
 		Id            int64    `db:"id" json:"id"`
@@ -51,7 +52,7 @@ func TestReflect(t *testing.T) {
 	entityTypeFullName = itemType2.PkgPath() + "/" + itemType2.Name()
 	fmt.Println(entityTypeFullName)
 
-	fmt.Println("---------------------------------------------------------")
+	fmt.Println(strings.Repeat("-", 100))
 
 	var testType = reflect2.TypeOf(testEntity{})
 	fmt.Println(testType.Type1().Name())

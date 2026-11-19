@@ -6,6 +6,7 @@ import (
 	"math/rand"
 	"net/http"
 	"runtime/debug"
+	"strings"
 	"time"
 
 	"cube/config"
@@ -105,7 +106,7 @@ func Site() gin.HandlerFunc {
 			timeBegin = time.Now()
 
 			fmt.Print("\n\n\n\n")
-			fmt.Println("---------------------------------------------------------------------------------------------------------------------------------------------------")
+			fmt.Println(strings.Repeat("-", 150))
 			fmt.Printf("Begin %s \n\n", c.Request.RequestURI)
 		}
 
@@ -116,7 +117,7 @@ func Site() gin.HandlerFunc {
 
 			fmt.Printf("\nEnd   %s ", c.Request.RequestURI)
 			fmt.Printf("\nTotal Time: %.3f \n", timeDiff)
-			fmt.Println("===================================================================================================================================================")
+			fmt.Println(strings.Repeat("=", 150))
 		}
 
 		// logrus.Debug("middleware site end")

@@ -22,6 +22,8 @@ func TestNewEntityId(t *testing.T) {
 		if id <= latestId {
 			t.Errorf("Expected new entity id to be greater or equal to latest id, got %d", id)
 		}
+
+		latestId = id
 	}
 }
 
