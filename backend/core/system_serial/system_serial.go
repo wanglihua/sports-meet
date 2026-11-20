@@ -29,18 +29,18 @@ func GetSerial() (string, error) {
 func getCpuData() string {
 	var cpu = cpuid.CPU
 
-	var cpuInfoList = make([]string, 0)
+	var cpuDataList = make([]string, 0)
 
-	cpuInfoList = append(cpuInfoList, cpu.BrandName)
-	cpuInfoList = append(cpuInfoList, fmt.Sprint(cpu.VendorID))
-	cpuInfoList = append(cpuInfoList, cpu.VendorString)
-	cpuInfoList = append(cpuInfoList, fmt.Sprint(cpu.HypervisorVendorID))
-	cpuInfoList = append(cpuInfoList, cpu.HypervisorVendorString)
-	cpuInfoList = append(cpuInfoList, fmt.Sprint(cpu.Family))
-	cpuInfoList = append(cpuInfoList, fmt.Sprint(cpu.Model))
-	cpuInfoList = append(cpuInfoList, fmt.Sprint(cpu.PhysicalCores))
+	cpuDataList = append(cpuDataList, cpu.BrandName)
+	cpuDataList = append(cpuDataList, fmt.Sprint(cpu.VendorID))
+	cpuDataList = append(cpuDataList, cpu.VendorString)
+	cpuDataList = append(cpuDataList, fmt.Sprint(cpu.HypervisorVendorID))
+	cpuDataList = append(cpuDataList, cpu.HypervisorVendorString)
+	cpuDataList = append(cpuDataList, fmt.Sprint(cpu.Family))
+	cpuDataList = append(cpuDataList, fmt.Sprint(cpu.Model))
+	cpuDataList = append(cpuDataList, fmt.Sprint(cpu.PhysicalCores))
 
-	return strings.Join(cpuInfoList, " ")
+	return strings.Join(cpuDataList, " ")
 }
 
 func getMacAddress() string {
