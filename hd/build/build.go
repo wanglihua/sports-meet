@@ -9,19 +9,20 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"hd/core"
 )
 
-// exeName is the file produced by `go build` and executed by this runner.
-const exeName = "sport.exe"
-const goBuildDir = "d:/Projects/sport/backend"
-const pnpmBuildDir = "d:/Projects/sport/frontend"
-
 func Build(action string) {
+	var exeName = core.GetExeName()
+	var backendDir = core.GetBackendDir()
+	var frontendDir = core.GetFrontendDir()
+
 	var dev = action == "" || action == "dev" || action == "d"
 	var build = action == "build" || action == "b"
 	var pub = action == "publish" || action == "pub" || action == "p"
 
-	exePath := filepath.Join(goBuildDir, exeName)
+	exePath := filepath.Join(backendDir, exeName)
 	runPath := exePath
 	if !filepath.IsAbs(runPath) && !strings.ContainsRune(runPath, filepath.Separator) {
 		runPath = "." + string(filepath.Separator) + runPath
@@ -30,7 +31,7 @@ func Build(action string) {
 	// build or publish
 	if pub || build {
 		var appVersion = time.Now().Format("200601021504")
-		var appConfigFile = filepath.Join(goBuildDir, "config", "app_cfg.go")
+		var appConfigFile = filepath.Join(backendDir, "config", "app_cfg.go")
 		var appConfigTemplate = `package config
 
 const appVersion = "%s"
@@ -49,11 +50,11 @@ const appMode = "%s"
 			panic(err)
 		}
 
-		if !pnpmBuild(pnpmBuildDir) {
+		if !pnpmBuild(frontendDir) {
 			fmt.Println("pnpm build failed")
 		}
 
-		if !goBuild(goBuildDir) {
+		if !goBuild(backendDir) {
 			fmt.Println("go build failed")
 		}
 
@@ -68,9 +69,9 @@ const appMode = "%s"
 		}
 
 		if pub {
-			var pubFileName = fmt.Sprintf("sport_%s.7z", appVersion)
+			var pubFileName = fmt.Sprintf("cube_%s.7z", appVersion)
 			cmd := exec.Command("7z", "a", pubFileName, exePath)
-			cmd.Dir = goBuildDir
+			cmd.Dir = backendDir
 			cmd.Stdout = os.Stdout
 			cmd.Stderr = os.Stderr
 			if err := cmd.Run(); err != nil {
@@ -94,7 +95,7 @@ const appMode = "%s"
 		signal.Notify(interrupt, os.Interrupt)
 
 		for {
-			if !goBuild(goBuildDir) {
+			if !goBuild(backendDir) {
 				fmt.Println("go build failed; press r to rebuild, q to quit")
 				if !waitForCommand(commands) {
 					return
@@ -143,9 +144,11 @@ const appMode = "%s"
 	}
 }
 
-// goBuild runs `go build -ldflags "-s -w -H windowsgui" -o cube.exe .` in dir and reports whether it succeeded.
+// goBuild runs `go build -tags nomsgpack -trimpath -ldflags "-s -w -H windowsgui" -o cube.exe .` in dir and reports whether it succeeded.
 func goBuild(buildDir string) bool {
 	start := time.Now()
+
+	var exeName = core.GetExeName()
 
 	// -trimpath -ldflags "-s -w -H windowsgui" -H windowsgui 做 windows 窗口时很有用
 	cmd := exec.Command("go", "build", "-tags", "nomsgpack", "-trimpath", "-ldflags", "-s -w", "-o", exeName, ".")

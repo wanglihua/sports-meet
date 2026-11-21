@@ -7,10 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"hd/gen/util"
+	"hd/core"
 
 	"github.com/lib/pq"
 )
+
+const defaultTextLength = 512
 
 func GetEntityFieldsInfo(tableName string) (EntityInfo, []FieldInfo) {
 	dbCfg := pq.Config{
@@ -18,7 +20,7 @@ func GetEntityFieldsInfo(tableName string) (EntityInfo, []FieldInfo) {
 		Port:           5432,
 		User:           "postgres",
 		Password:       "postgres",
-		Database:       "sport",
+		Database:       "cube",
 		SSLMode:        pq.SSLModeDisable,
 		ConnectTimeout: 5 * time.Second,
 	}
@@ -126,10 +128,10 @@ ORDER BY
 
 	prefixLen := len("tbl_")
 	var tableNameWithoutPrefix = tableName[prefixLen:]
-	var entityNameCamelCase = util.ToCamelCase(tableNameWithoutPrefix)
-	var entityNamePascalCase = util.ToPascalCase(tableNameWithoutPrefix)
-	var entityNameSnakeCase = util.ToSnakeCase(tableNameWithoutPrefix)
-	var entityNameKebabCase = util.ToKebabCase(tableNameWithoutPrefix)
+	var entityNameCamelCase = core.ToCamelCase(tableNameWithoutPrefix)
+	var entityNamePascalCase = core.ToPascalCase(tableNameWithoutPrefix)
+	var entityNameSnakeCase = core.ToSnakeCase(tableNameWithoutPrefix)
+	var entityNameKebabCase = core.ToKebabCase(tableNameWithoutPrefix)
 
 	var entity = EntityInfo{
 		TableName:      tableName,
@@ -147,7 +149,7 @@ ORDER BY
 			nullable = true
 		}
 
-		var length = 0
+		var length = defaultTextLength
 		if column.Length != nil {
 			length = *column.Length
 		}
@@ -178,7 +180,7 @@ ORDER BY
 				dataType = "*int32"
 			}
 			defaultValue = "0"
-		} else if column.UDTName == "varchar" {
+		} else if column.UDTName == "varchar" || column.UDTName == "text" {
 			dataType = "string"
 			defaultValue = `""`
 		} else if column.UDTName == "timestamp" {
@@ -209,9 +211,9 @@ ORDER BY
 		}
 
 		var field = FieldInfo{
-			NameCamelCase:  util.ToCamelCase(column.Name),
-			NamePascalCase: util.ToPascalCase(column.Name),
-			NameSnakeCase:  util.ToSnakeCase(column.Name),
+			NameCamelCase:  core.ToCamelCase(column.Name),
+			NamePascalCase: core.ToPascalCase(column.Name),
+			NameSnakeCase:  core.ToSnakeCase(column.Name),
 			ColumnName:     column.Name,
 			UDTName:        udtName,
 			Type:           dataType,

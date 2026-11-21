@@ -5,30 +5,25 @@ import (
 	"os"
 	"path"
 
-	"hd/gen/util"
+	"hd/core"
 
 	"github.com/flosch/pongo2/v7"
 )
 
 func Gen(justTableComment bool) {
-	var err = LoadEnvFile()
-	if err != nil {
-		panic(err)
-	}
-
-	var tableName = GetEnv("TABLE_NAME", "")
+	var tableName = core.GetTableName()
 	if tableName == "" {
 		fmt.Println("未指定数据库表名")
 		return
 	}
 
-	var tableAlias = GetEnv("TABLE_ALIAS", "")
+	var tableAlias = core.GetTableAlias()
 	if tableAlias == "" {
 		fmt.Println("未指定数据库表别名")
 		return
 	}
 
-	var domainPkg = GetEnv("DOMAIN_PKG", "")
+	var domainPkg = core.GetDomainPkg()
 
 	var entityTpl = GetEntityTemplate()
 	var serviceTpl = GetServiceTemplate()
@@ -61,9 +56,9 @@ func Gen(justTableComment bool) {
 
 	prefixLen := len("tbl_")
 	var tableNameWithoutPrefix = tableName[prefixLen:]
-	// var entityNamePascalCase = util.ToPascalCase(tableNameWithoutPrefix)
-	var entityNameSnakeCase = util.ToSnakeCase(tableNameWithoutPrefix)
-	var entityNameKebabCase = util.ToKebabCase(tableNameWithoutPrefix)
+	// var entityNamePascalCase = core.ToPascalCase(tableNameWithoutPrefix)
+	var entityNameSnakeCase = core.ToSnakeCase(tableNameWithoutPrefix)
+	var entityNameKebabCase = core.ToKebabCase(tableNameWithoutPrefix)
 
 	var tplContext = pongo2.Context{
 		"entity":                             entity,
@@ -72,8 +67,8 @@ func Gen(justTableComment bool) {
 		"fieldListWithoutIdCreateUpdateTime": fieldListWithoutIdCreateUpdateTime,
 	}
 
-	var outputDir = path.Join(util.GetAppPath(), ".codegen_output")
-	err = os.RemoveAll(outputDir)
+	var outputDir = path.Join(core.GetAppPath(), ".codegen_output")
+	err := os.RemoveAll(outputDir)
 	if err != nil {
 		panic(err)
 	}

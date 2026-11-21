@@ -1,4 +1,4 @@
-package util
+package core
 
 import (
 	"os"
@@ -15,11 +15,6 @@ func GetAppPath() string {
 		}
 
 		exePath := filepath.Dir(exeFile)
-
-		//exePath, err := filepath.Abs(filepath.Dir(os.Args[0]))
-		//if err != nil {
-		//	panic(err)
-		//}
 
 		fi, err := os.Lstat(exePath)
 		if err != nil {
@@ -39,8 +34,6 @@ func GetAppPath() string {
 				panic(err)
 			}
 		}
-
-		// exePath = strings.ReplaceAll(exePath, "\\", "/")
 
 		appPath = exePath
 	}

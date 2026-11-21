@@ -6,10 +6,18 @@ import (
 	"strings"
 
 	"hd/build"
+	"hd/core"
 	"hd/gen"
 )
 
+// go build -o ..\backend\
+
 func main() {
+	var err = core.LoadEnvFile()
+	if err != nil {
+		panic(err)
+	}
+
 	var runBuild = false
 
 	if len(os.Args) <= 1 {

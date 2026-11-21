@@ -78,85 +78,33 @@ func entityInsertInternal(db *Db, table exp.IdentifierExpression, dataRecord Rec
 		return 0, fmt.Errorf("插入数据数据表名称不能为空")
 	}
 
-	var id int64
+	var id int64 = 0
 	var idInterface, has = record[idColName]
 
-	var ok bool
-	id, ok = idInterface.(int64)
-
-	if !ok {
-		var idInt uint64
-		idInt, ok = idInterface.(uint64)
-		if ok {
-			id = int64(idInt)
+	if has {
+		switch val := idInterface.(type) {
+		case int64:
+			id = int64(val)
+		case int32:
+			id = int64(val)
+		case int16:
+			id = int64(val)
+		case int8:
+			id = int64(val)
+		case uint64:
+			id = int64(val)
+		case uint32:
+			id = int64(val)
+		case uint16:
+			id = int64(val)
+		case uint8:
+			id = int64(val)
+		default:
+			id = 0
 		}
 	}
 
-	if !ok {
-		var idInt int
-		idInt, ok = idInterface.(int)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt uint
-		idInt, ok = idInterface.(uint)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt int32
-		idInt, ok = idInterface.(int32)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt uint32
-		idInt, ok = idInterface.(uint32)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt int16
-		idInt, ok = idInterface.(int16)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt uint16
-		idInt, ok = idInterface.(uint16)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt int8
-		idInt, ok = idInterface.(int8)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !ok {
-		var idInt uint8
-		idInt, ok = idInterface.(uint8)
-		if ok {
-			id = int64(idInt)
-		}
-	}
-
-	if !has || !ok || id <= 0 {
+	if id <= 0 {
 		id = entity_id.NewId()
 		record[idColName] = id
 	}
