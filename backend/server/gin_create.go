@@ -28,6 +28,7 @@ func CreateGinEngine() *gin.Engine {
 		const sessionMaxAge = 60 * 60 * 24 * 30 * 365
 
 		store.Options(sessions.Options{
+			Path:   "/",
 			MaxAge: sessionMaxAge,
 		})
 
@@ -42,6 +43,7 @@ func CreateGinEngine() *gin.Engine {
 	} else { // 生产环境暂时不用 redis，就放到内存中存储
 		store = memstore.NewStore([]byte(config.SessionSecret))
 		store.Options(sessions.Options{
+			Path:   "/",
 			MaxAge: config.SessionTimeoutSeconds,
 		})
 	}
