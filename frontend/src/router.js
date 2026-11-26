@@ -27,6 +27,7 @@ const routes = [
                 path: "",
                 component: AdminLayout,
                 children: [
+                    {path: "", component: AdminHome},
                     {path: "/", component: AdminHome},
                     {path: "/admin", component: AdminHome},
                     {path: "/admin/password", component: AdminHomePassword},

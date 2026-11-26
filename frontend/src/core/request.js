@@ -26,13 +26,6 @@ const post = (url, data, fn) => {
             return;
         }
 
-        if (response.data.success !== true && response.data.needTaskSelect === true) {
-            showError(response.data.message, "任务选择", function () {
-                window.location.href = "/task/select";
-            });
-            return;
-        }
-
         if (response.data.success !== true) {
             showError(response.data.message);
             return;
