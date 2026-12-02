@@ -1,1 +1,1 @@
-A Simple Sports Event Management System
+A Simple Sports Meet Management System
