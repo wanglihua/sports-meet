@@ -1,1 +1,1 @@
-project sport
+A Simple Sport Meet Management System
