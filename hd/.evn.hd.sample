@@ -1,0 +1,7 @@
+export TABLE_NAME=tbl_user
+export TABLE_ALIAS=u
+export DOMAIN_PKG=
+
+export EXE_NAME=sport.exe
+export BACKEND_DIR=d:/Projects/sport/backend
+export FRONTEND_DIR=d:/Projects/sport/frontend
