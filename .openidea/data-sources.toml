@@ -1,0 +1,35 @@
+[[data-source]]
+comment = ""
+database = "sport"
+driver = "postgres"
+host = "localhost"
+id = "8e5ac63e-f086-4dfc-a290-f037703599b1"
+name = "itrade"
+port = 5432
+properties = []
+readOnly = false
+savePassword = true
+ssl = "prefer"
+sslCaFile = ""
+sslCertFile = ""
+sslKeyFile = ""
+url = ""
+urlOnly = false
+user = "postgres"
+vendor = ""
+
+[data-source.introspection]
+allDatabases = false
+allSchemas = true
+databases = ["sport"]
+objectFilter = ""
+schemas = []
+showSystem = false
+showTemplates = false
+
+[data-source.options]
+defaultSchema = ""
+singleDatabase = false
+startupScript = ""
+timeZone = ""
+transaction = "auto"
