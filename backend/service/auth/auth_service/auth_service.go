@@ -2,7 +2,6 @@ package auth_service
 
 import (
 	"fmt"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -13,7 +12,6 @@ import (
 	"cube/domain/pass_res"
 	"cube/service/auth/password_service"
 
-	"github.com/doug-martin/goqu/v9"
 	"github.com/erni27/imcache"
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
@@ -29,13 +27,10 @@ type AuthService interface {
 	Login(loginName string, password string) error
 	LoginForRouteTest(loginName string, password string) error
 	Logout() error
-	ClearAuthCache()                                                   // 重新设置权限时调用，必须调用
-	LoadPassResList() (map[int64]bool, error)                          // 登录时建议使用
-	ReLoadPassResListForAllCachedUser() error                          // 不常用
-	UserHasPassRes(userId int64, passResIdList ...int64) (bool, error) // 常用
-	HasPassRes(passResIdList ...int64) (bool, error)                   // 常用
-	IsAdminWithoutCache(userId int64) (bool, error)                    // 不常用，不缓存
-	IsAdmin(userId int64) (bool, error)                                // 不常用，有缓存
+	ClearAuthCache() // 重新设置权限时调用，必须调用
+	HasPassRes(passResId int64) (bool, error)
+	IsAdminWithoutCache(userId int64) (bool, error) // 不常用，不缓存
+	IsAdmin(userId int64) (bool, error)             // 不常用，有缓存
 }
 
 func GetAuthService(context *gin.Context) AuthService {
@@ -153,13 +148,6 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 		return core.HandleError(err)
 	}
 
-	// 加载授权缓存
-	_, err = s.LoadPassResList()
-	if err != nil {
-		logrus.Error(err)
-		return err
-	}
-
 	return nil
 }
 
@@ -239,8 +227,30 @@ func (s *AuthServiceImpl) ClearAuthCache() {
 	authCache.RemoveAll() // pass res 和 is admin 的缓存都去掉了
 }
 
-func (s *AuthServiceImpl) getUserPassResCacheKey(userId int64, passResId int64) string {
-	return fmt.Sprintf("u_p:%d_%d", userId, passResId)
+func (s *AuthServiceImpl) HasPassRes(passResId int64) (bool, error) {
+	if passResId == pass_res.NoLoginRequired {
+		return true, nil
+	}
+
+	var loginUserId = s.GetLoginUserId()
+	if passResId == pass_res.LoginRequired {
+		if loginUserId <= 0 {
+			return false, nil
+		}
+	}
+
+	if passResId == pass_res.AdminOnly {
+		isAdmin, err := s.IsAdmin(loginUserId)
+		if err != nil {
+			return false, core.HandleError(err)
+		}
+
+		if isAdmin == false {
+			return false, nil
+		}
+	}
+
+	return true, nil
 }
 
 func (s *AuthServiceImpl) getAllCachedUserList() ([]int64, error) {
@@ -272,220 +282,6 @@ func (s *AuthServiceImpl) getAllCachedUserList() ([]int64, error) {
 
 func (s *AuthServiceImpl) getUserAdminCacheKey(userId int64) string {
 	return fmt.Sprintf("u_a:%d", userId)
-}
-
-func (s *AuthServiceImpl) loadPassResListInternal(userId int64, passResIdList []int64, isAdmin bool) (map[int64]bool, error) {
-	authCache.Set(s.getUserAdminCacheKey(userId), isAdmin, imcache.WithExpiration(authCacheExpireTime))
-
-	var passResCount = len(passResIdList)
-	result := make(map[int64]bool, passResCount)
-
-	if passResCount == 0 {
-		return result, nil
-	}
-
-	for _, passResId := range passResIdList {
-		result[passResId] = false
-	}
-
-	var db = core.GetDb()
-
-	if isAdmin {
-		for _, passResId := range passResIdList {
-			result[passResId] = true
-		}
-	} else {
-		var gm = auth_domain.GroupMemberTable()
-		var gpr = auth_domain.GroupPassResTable()
-
-		var passResIdListFromQueryResult []int64
-		var err = db.From(gm).
-			InnerJoin(gpr, goqu.On(gm.GroupId.Eq(gpr.GroupId))).
-			// Where(goqu.And(gm.UserId.Eq(userId), gpr.PassResId.In(passResIdList))).
-			Where(gm.UserId.Eq(userId)).
-			Select(gpr.PassResId).
-			ScanVals(&passResIdListFromQueryResult)
-
-		if err != nil {
-			logrus.Error(err)
-			return make(map[int64]bool), err
-		}
-
-		for _, passResId := range passResIdListFromQueryResult {
-			result[passResId] = true
-		}
-	}
-
-	for passResId, hasPassRes := range result {
-		authCache.Set(s.getUserPassResCacheKey(userId, passResId), hasPassRes, imcache.WithExpiration(authCacheExpireTime))
-	}
-
-	return result, nil
-}
-
-// LoadPassResList 加载权限列表，也可以当作用户授权缓存加载来使用，可以在登录时调用来加载缓存
-func (s *AuthServiceImpl) LoadPassResList() (map[int64]bool, error) {
-	userId := s.GetLoginUserId()
-	if userId <= 0 {
-		return make(map[int64]bool, 0), nil
-	}
-
-	var passResIdList = pass_res.GetAllPassResList()
-	var isAdmin, err = s.IsAdminWithoutCache(userId)
-	if err != nil {
-		logrus.Error(err)
-		return make(map[int64]bool, 0), err
-	}
-
-	return s.loadPassResListInternal(userId, passResIdList, isAdmin)
-}
-
-// ReLoadPassResListForAllCachedUser 重新加载所有缓存用户的权限列表
-func (s *AuthServiceImpl) ReLoadPassResListForAllCachedUser() error {
-	var db = core.GetDb()
-
-	var adminUserIdList = make([]int64, 0)
-	var au = auth_domain.AdminUserTable()
-	var err = db.From(au).
-		Select(au.UserId).
-		ScanVals(&adminUserIdList)
-	if err != nil {
-		logrus.Error(err)
-		return err
-	}
-
-	userList, err := s.getAllCachedUserList()
-	if err != nil {
-		logrus.Error(err)
-		return err
-	}
-
-	var passResIdList = pass_res.GetAllPassResList()
-	for _, userId := range userList {
-		var isAdmin = slices.Contains(adminUserIdList, userId)
-		_, err = s.loadPassResListInternal(userId, passResIdList, isAdmin)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
-	}
-
-	return nil
-}
-
-func (s *AuthServiceImpl) userHasPassResId(userId int64, passResId int64) (bool, error) {
-	// read from cache
-	cacheKey := s.getUserPassResCacheKey(userId, passResId)
-	if val, ok := authCache.Get(cacheKey); ok {
-		return val, nil
-	}
-
-	var hasRes = false
-
-	var isAdmin, err = s.IsAdminWithoutCache(userId)
-	if err != nil {
-		logrus.Error(err)
-		return false, err
-	}
-
-	authCache.Set(s.getUserAdminCacheKey(userId), isAdmin, imcache.WithExpiration(authCacheExpireTime))
-
-	if passResId == pass_res.AdminOnly && !isAdmin {
-		return false, nil
-	}
-
-	if isAdmin {
-		hasRes = true
-	}
-
-	if !hasRes {
-		var db = core.GetDb()
-		var gm = auth_domain.GroupMemberTable()
-		var gpr = auth_domain.GroupPassResTable()
-
-		var entity auth_domain.GroupMemberEntity
-		found, err := db.From(gm).
-			InnerJoin(gpr, goqu.On(gm.GroupId.Eq(gpr.GroupId))).
-			Where(goqu.And(gm.UserId.Eq(userId), gpr.PassResId.Eq(passResId))).
-			Select(gm.All()).
-			Limit(1).
-			ScanStruct(&entity)
-
-		if err != nil {
-			logrus.Error(err)
-			return false, err
-		}
-
-		if found {
-			hasRes = true
-		}
-	}
-
-	authCache.Set(cacheKey, hasRes, imcache.WithExpiration(authCacheExpireTime))
-
-	// 同时重新加载用户所有授权缓存，前面最上面缓存判断失败的时候，这里才会被执行
-	var passResIdList = pass_res.GetAllPassResList()
-	_, err = s.loadPassResListInternal(userId, passResIdList, isAdmin)
-	if err != nil {
-		logrus.Error(err)
-		return false, err
-	}
-
-	return hasRes, nil
-}
-
-func (s *AuthServiceImpl) UserHasPassRes(userId int64, passResIdList ...int64) (bool, error) {
-	if len(passResIdList) == 0 {
-		return true, nil
-	}
-
-	if len(passResIdList) == 1 && passResIdList[0] == pass_res.NoLoginRequired {
-		return true, nil
-	}
-
-	if userId <= 0 {
-		return false, nil
-	}
-
-	if len(passResIdList) == 1 && passResIdList[0] == pass_res.LoginRequired {
-		return true, nil
-	}
-
-	for _, passResId := range passResIdList {
-		var hasRes, err = s.userHasPassResId(userId, passResId)
-		if err != nil {
-			logrus.Error(err)
-			return false, err
-		}
-
-		if hasRes {
-			return true, nil
-		}
-	}
-
-	return false, nil
-}
-
-// HasPassRes 是否有权限
-func (s *AuthServiceImpl) HasPassRes(passResIdList ...int64) (bool, error) {
-	if len(passResIdList) == 0 {
-		return true, nil
-	}
-
-	if len(passResIdList) == 1 && passResIdList[0] == pass_res.NoLoginRequired {
-		return true, nil
-	}
-
-	userId := s.GetLoginUserId()
-	if userId <= 0 {
-		return false, nil
-	}
-
-	if len(passResIdList) == 1 && passResIdList[0] == pass_res.LoginRequired {
-		return true, nil
-	}
-
-	return s.UserHasPassRes(userId, passResIdList...)
 }
 
 func (s *AuthServiceImpl) IsAdminWithoutCache(userId int64) (bool, error) {

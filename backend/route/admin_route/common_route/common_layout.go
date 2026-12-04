@@ -22,11 +22,11 @@ type CommonLayoutActionParam struct {
 type CommonLayoutActionResult struct {
 	core.ResultMessage
 
-	NeedLogin    bool           `json:"needLogin"`
-	LoginName    string         `json:"loginName"`
-	UserName     string         `json:"userName"`
-	MessageTopic string         `json:"messageTopic"`
-	Menu         map[string]any `json:"menu"`
+	NeedLogin    bool   `json:"needLogin"`
+	LoginName    string `json:"loginName"`
+	UserName     string `json:"userName"`
+	MessageTopic string `json:"messageTopic"`
+	IsAdmin      bool   `json:"is_admin"`
 }
 
 func commonLayoutRoute(router *gin.RouterGroup) {
@@ -81,49 +81,9 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 
 		// menu
 		var loginUserId = authService.GetLoginUserId()
-
-		var menuMap = map[string]any{
-			"storage":          pass_res.GetStoragePassResList(),
-			"storageWarehouse": pass_res.Warehouse,
-
-			"auth":             pass_res.AdminOnly,
-			"authUser":         pass_res.AdminOnly,
-			"authGroup":        pass_res.AdminOnly,
-			"authPassRes":      pass_res.AdminOnly,
-			"authAdminUser":    pass_res.AdminOnly,
-			"authUserLoginLog": pass_res.AdminOnly,
-
-			"system":    pass_res.AdminOnly,
-			"systemJob": pass_res.AdminOnly,
-		}
-
-		for key, val := range menuMap {
-			var passResList = make([]int64, 0)
-			var boolVal = false
-
-			switch val.(type) {
-			case int64:
-				// passResList = append(passResList, val.(int64))
-				passResList = []int64{val.(int64)}
-			case []int64:
-				// passResList = append(passResList, val.([]int64)...)
-				passResList = val.([]int64)
-			case bool:
-				boolVal = val.(bool)
-			}
-
-			if len(passResList) > 0 {
-				hasPassRes, err := authService.UserHasPassRes(loginUserId, passResList...)
-				if err != nil {
-					err = fmt.Errorf("判断权限发生错误，%w", err)
-					logrus.Error(err)
-					return err
-				}
-
-				menuMap[key] = hasPassRes
-			} else {
-				menuMap[key] = boolVal
-			}
+		isAdmin, err := authService.IsAdmin(loginUserId)
+		if err != nil {
+			return core.HandleError(err)
 		}
 
 		c.JSON(http.StatusOK, ActionResult{
@@ -133,7 +93,7 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 			LoginName:    loginName,
 			UserName:     userName,
 			MessageTopic: messageTopic,
-			Menu:         menuMap,
+			IsAdmin:      isAdmin,
 		})
 
 		return nil

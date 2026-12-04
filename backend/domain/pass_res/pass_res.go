@@ -1,25 +1,5 @@
 package pass_res
 
-import "cube/domain/auth_domain"
-
-// GetAllPassResList 获取所有授权资源列表
-func GetAllPassResList() []int64 {
-	// 不包括最上面的三个特殊值
-
-	var allPassResList = make([]int64, 0)
-
-	var allPassResEntityList = GetAllPassResEntityList()
-	for _, e := range allPassResEntityList {
-		allPassResList = append(allPassResList, e.Id)
-	}
-
-	return allPassResList
-}
-
-func GetAllPassResEntityList() []auth_domain.PassResEntity {
-	var entityList = make([]auth_domain.PassResEntity, 0)
-
-	entityList = append(entityList, GetStoragePassResEntityList()...) // 仓储管理
-
-	return entityList
-}
+const NoLoginRequired int64 = 0 // 特殊值，表示不需要登录和身份认证
+const LoginRequired int64 = 100 // 特殊值，表示需要登录和身份认证，但不需要特定权限
+const AdminOnly int64 = 200     // 特殊值，表示需要管理员权限

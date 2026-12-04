@@ -8,6 +8,8 @@ import (
 
 var _ sql.Scanner = (*RoleType)(nil)
 
+// 这个看后面是否确实用得着
+
 type RoleType struct {
 	code_type.CodeType
 	Tag string `json:"tag"`
