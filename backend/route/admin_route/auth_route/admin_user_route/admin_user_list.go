@@ -1,11 +1,13 @@
 package admin_user_route
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"strings"
 
 	"cube/core"
+	"cube/core/task"
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
@@ -74,9 +76,6 @@ func adminUserListRoute(router *gin.RouterGroup) {
 		var u = auth_domain.UserTable()
 		var adminUserListItem = AdminUserListItem{}
 
-		var colMap = adminUserListItem.ColMap()
-		var colAliasList = core.GetColAliasList(colMap)
-
 		var criterionList = make([]exp.Expression, 0)
 
 		param.LoginName = strings.TrimSpace(param.LoginName)
@@ -96,30 +95,41 @@ func adminUserListRoute(router *gin.RouterGroup) {
 		var query = db.From(au).Join(u, goqu.On(au.UserId.Eq(u.Id)))
 
 		var adminUserTotal int
-		_, err = query.
-			Select(goqu.COUNT(au.All())).
-			Where(criterionList...).
-			ScanVal(&adminUserTotal)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
-
-		var sort = param.GetSort(adminUserListItem, colMap)
-
 		var adminUserList = make([]AdminUserListItem, 0)
 
-		err = query.
-			Select(colAliasList...).
-			Where(criterionList...).
-			Order(sort).
-			Offset(param.PageIndex() * param.PageSize()).
-			Limit(param.PageSize()).
-			ScanStructs(&adminUserList)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
+		task.Run(
+			c.Request.Context(),
+			func(ctx context.Context) error {
+				_, err = query.
+					Select(goqu.COUNT(au.All())).
+					Where(criterionList...).
+					ScanVal(&adminUserTotal)
+				if err != nil {
+					return core.HandleError(err)
+				}
+
+				return nil
+			},
+			func(ctx context.Context) error {
+				var colMap = adminUserListItem.ColMap()
+				var colAliasList = core.GetColAliasList(colMap)
+
+				var sort = param.GetSort(adminUserListItem, colMap)
+
+				err = query.
+					Select(colAliasList...).
+					Where(criterionList...).
+					Order(sort).
+					Offset(param.PageIndex() * param.PageSize()).
+					Limit(param.PageSize()).
+					ScanStructs(&adminUserList)
+				if err != nil {
+					return core.HandleError(err)
+				}
+
+				return nil
+			},
+		)
 
 		c.JSON(http.StatusOK, ActionResult{
 			Success:        true,
