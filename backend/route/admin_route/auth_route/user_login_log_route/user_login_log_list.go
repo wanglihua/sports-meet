@@ -1,11 +1,13 @@
 package user_login_log_route
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"strings"
 
 	"cube/core"
+	"cube/core/task"
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
@@ -76,9 +78,6 @@ func userLoginLogListRoute(router *gin.RouterGroup) {
 
 		var userLoginLogListItem = UserLoginLogListItem{}
 
-		var colMap = userLoginLogListItem.ColMap()
-		var colAliasList = core.GetColAliasList(colMap)
-
 		var criterionList = make([]exp.Expression, 0)
 
 		param.LoginName = strings.TrimSpace(param.LoginName)
@@ -90,44 +89,59 @@ func userLoginLogListRoute(router *gin.RouterGroup) {
 			InnerJoin(u, goqu.On(ll.UserId.Eq(u.Id)))
 
 		var userLoginLogCount int
-		_, err = query.
-			Select(goqu.COUNT(exp.Star())).
-			Where(criterionList...).
-			ScanVal(&userLoginLogCount)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
-
-		var sort = param.GetSort(userLoginLogListItem, colMap)
-
-		var userLoginLogIdList = make([]int64, 0)
-		err = query.
-			Select(ll.Id).
-			Where(criterionList...).
-			Order(sort).
-			Offset(param.PageIndex() * param.PageSize()).
-			Limit(param.PageSize()).
-			ScanVals(&userLoginLogIdList)
-		if err != nil {
-			err = fmt.Errorf("获取用户登录日志Id列表发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		if len(userLoginLogIdList) == 0 {
-			userLoginLogIdList = append(userLoginLogIdList, 0)
-		}
-
 		var userLoginLogList = make([]UserLoginLogListItem, 0)
-		err = query.
-			Select(colAliasList...).
-			Where(ll.Id.In(userLoginLogIdList)).
-			Order(sort).
-			ScanStructs(&userLoginLogList)
+
+		err = task.Run(
+			c.Request.Context(),
+			func(ctx context.Context) error {
+				var err error
+				_, err = query.
+					Select(goqu.COUNT(exp.Star())).
+					Where(criterionList...).
+					ScanVal(&userLoginLogCount)
+				if err != nil {
+					return core.HandleError(err)
+				}
+
+				return nil
+			},
+			func(ctx context.Context) error {
+				var err error
+
+				var colMap = userLoginLogListItem.ColMap()
+				var colAliasList = core.GetColAliasList(colMap)
+
+				var sort = param.GetSort(userLoginLogListItem, colMap)
+
+				var userLoginLogIdList = make([]int64, 0)
+				err = query.
+					Select(ll.Id).
+					Where(criterionList...).
+					Order(sort).
+					Offset(param.PageIndex() * param.PageSize()).
+					Limit(param.PageSize()).
+					ScanVals(&userLoginLogIdList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取用户登录日志Id列表发生错误，%w", err))
+				}
+
+				if len(userLoginLogIdList) == 0 {
+					userLoginLogIdList = append(userLoginLogIdList, 0)
+				}
+
+				err = query.
+					Select(colAliasList...).
+					Where(ll.Id.In(userLoginLogIdList)).
+					Order(sort).
+					ScanStructs(&userLoginLogList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取用户登录日志列表发生错误，%w", err))
+				}
+
+				return nil
+			},
+		)
 		if err != nil {
-			err = fmt.Errorf("获取用户登录日志列表发生错误，%w", err)
-			logrus.Error(err)
 			return err
 		}
 

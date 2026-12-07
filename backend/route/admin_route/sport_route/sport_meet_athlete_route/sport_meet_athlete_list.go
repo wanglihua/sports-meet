@@ -1,11 +1,13 @@
 package sport_meet_athlete_route
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"strings"
 
 	"cube/core"
+	"cube/core/task"
 	"cube/domain/pass_res"
 	"cube/domain/sport_domain"
 	"cube/route/action"
@@ -90,9 +92,6 @@ func sportMeetAthleteListRoute(router *gin.RouterGroup) {
 
 		var sportMeetAthleteListItem = SportMeetAthleteListItem{}
 
-		var colMap = sportMeetAthleteListItem.ColMap()
-		var colAliasList = core.GetColAliasList(colMap)
-
 		var criterionList = make([]exp.Expression, 0)
 
 		param.Code = strings.TrimSpace(param.Code)
@@ -109,44 +108,59 @@ func sportMeetAthleteListRoute(router *gin.RouterGroup) {
 			Where(sma.SportMeetId.Eq(sportMeetId))
 
 		var sportMeetAthleteCount int
-		_, err = query.
-			Select(goqu.COUNT(exp.Star())).
-			Where(criterionList...).
-			ScanVal(&sportMeetAthleteCount)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
-
-		var sort = param.GetSort(sportMeetAthleteListItem, colMap)
-
-		var sportMeetAthleteIdList = make([]int64, 0)
-		err = query.
-			Select(sma.Id).
-			Where(criterionList...).
-			Order(sort).
-			Offset(param.PageIndex() * param.PageSize()).
-			Limit(param.PageSize()).
-			ScanVals(&sportMeetAthleteIdList)
-		if err != nil {
-			err = fmt.Errorf("获取运动员Id列表发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		if len(sportMeetAthleteIdList) == 0 {
-			sportMeetAthleteIdList = append(sportMeetAthleteIdList, 0)
-		}
-
 		var sportMeetAthleteList = make([]SportMeetAthleteListItem, 0)
-		err = query.
-			Select(colAliasList...).
-			Where(sma.Id.In(sportMeetAthleteIdList)).
-			Order(sort).
-			ScanStructs(&sportMeetAthleteList)
+
+		err = task.Run(
+			c.Request.Context(),
+			func(ctx context.Context) error {
+				var err error
+				_, err = query.
+					Select(goqu.COUNT(exp.Star())).
+					Where(criterionList...).
+					ScanVal(&sportMeetAthleteCount)
+				if err != nil {
+					return core.HandleError(err)
+				}
+
+				return nil
+			},
+			func(ctx context.Context) error {
+				var err error
+
+				var colMap = sportMeetAthleteListItem.ColMap()
+				var colAliasList = core.GetColAliasList(colMap)
+
+				var sort = param.GetSort(sportMeetAthleteListItem, colMap)
+
+				var sportMeetAthleteIdList = make([]int64, 0)
+				err = query.
+					Select(sma.Id).
+					Where(criterionList...).
+					Order(sort).
+					Offset(param.PageIndex() * param.PageSize()).
+					Limit(param.PageSize()).
+					ScanVals(&sportMeetAthleteIdList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取运动员Id列表发生错误，%w", err))
+				}
+
+				if len(sportMeetAthleteIdList) == 0 {
+					sportMeetAthleteIdList = append(sportMeetAthleteIdList, 0)
+				}
+
+				err = query.
+					Select(colAliasList...).
+					Where(sma.Id.In(sportMeetAthleteIdList)).
+					Order(sort).
+					ScanStructs(&sportMeetAthleteList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取运动员列表发生错误，%w", err))
+				}
+
+				return nil
+			},
+		)
 		if err != nil {
-			err = fmt.Errorf("获取运动员列表发生错误，%w", err)
-			logrus.Error(err)
 			return err
 		}
 

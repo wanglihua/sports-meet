@@ -1,11 +1,13 @@
 package sport_event_score_route
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"strings"
 
 	"cube/core"
+	"cube/core/task"
 	"cube/domain/pass_res"
 	"cube/domain/sport_domain"
 	"cube/domain/sport_domain/athlete_gender"
@@ -116,9 +118,6 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 
 		var sportEventScoreListItem = SportEventScoreListItem{}
 
-		var colMap = sportEventScoreListItem.ColMap()
-		var colAliasList = core.GetColAliasList(colMap)
-
 		var criterionList = make([]exp.Expression, 0)
 
 		param.Code = strings.TrimSpace(param.Code)
@@ -135,44 +134,59 @@ func sportEventScoreListRoute(router *gin.RouterGroup) {
 			Where(sec.SportEventId.Eq(param.EventId))
 
 		var sportEventScoreCount int
-		_, err = query.
-			Select(goqu.COUNT(exp.Star())).
-			Where(criterionList...).
-			ScanVal(&sportEventScoreCount)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
-
-		var sort = param.GetSort(sportEventScoreListItem, colMap)
-
-		var sportEventScoreIdList = make([]int64, 0)
-		err = query.
-			Select(sec.Id).
-			Where(criterionList...).
-			Order(sort).
-			Offset(param.PageIndex() * param.PageSize()).
-			Limit(param.PageSize()).
-			ScanVals(&sportEventScoreIdList)
-		if err != nil {
-			err = fmt.Errorf("获取比赛得分Id列表发生错误，%w", err)
-			logrus.Error(err)
-			return err
-		}
-
-		if len(sportEventScoreIdList) == 0 {
-			sportEventScoreIdList = append(sportEventScoreIdList, 0)
-		}
-
 		var sportEventScoreList = make([]SportEventScoreListItem, 0)
-		err = query.
-			Select(colAliasList...).
-			Where(sec.Id.In(sportEventScoreIdList)).
-			Order(sort).
-			ScanStructs(&sportEventScoreList)
+
+		err = task.Run(
+			c.Request.Context(),
+			func(ctx context.Context) error {
+				var err error
+				_, err = query.
+					Select(goqu.COUNT(exp.Star())).
+					Where(criterionList...).
+					ScanVal(&sportEventScoreCount)
+				if err != nil {
+					return core.HandleError(err)
+				}
+
+				return nil
+			},
+			func(ctx context.Context) error {
+				var err error
+
+				var colMap = sportEventScoreListItem.ColMap()
+				var colAliasList = core.GetColAliasList(colMap)
+
+				var sort = param.GetSort(sportEventScoreListItem, colMap)
+
+				var sportEventScoreIdList = make([]int64, 0)
+				err = query.
+					Select(sec.Id).
+					Where(criterionList...).
+					Order(sort).
+					Offset(param.PageIndex() * param.PageSize()).
+					Limit(param.PageSize()).
+					ScanVals(&sportEventScoreIdList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取比赛得分Id列表发生错误，%w", err))
+				}
+
+				if len(sportEventScoreIdList) == 0 {
+					sportEventScoreIdList = append(sportEventScoreIdList, 0)
+				}
+
+				err = query.
+					Select(colAliasList...).
+					Where(sec.Id.In(sportEventScoreIdList)).
+					Order(sort).
+					ScanStructs(&sportEventScoreList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取比赛得分列表发生错误，%w", err))
+				}
+
+				return nil
+			},
+		)
 		if err != nil {
-			err = fmt.Errorf("获取比赛得分列表发生错误，%w", err)
-			logrus.Error(err)
 			return err
 		}
 

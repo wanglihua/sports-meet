@@ -1,11 +1,13 @@
 package user_route
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"strings"
 
 	"cube/core"
+	"cube/core/task"
 	"cube/domain/auth_domain"
 	"cube/domain/auth_domain/user_status"
 	"cube/domain/pass_res"
@@ -77,9 +79,6 @@ func userListRoute(router *gin.RouterGroup) {
 		var u = auth_domain.UserTable()
 		var userListItem = UserListItem{}
 
-		var colMap = userListItem.ColMap()
-		var colAliasList = core.GetColAliasList(colMap)
-
 		var criterionList = make([]exp.Expression, 0)
 
 		param.LoginName = strings.TrimSpace(param.LoginName)
@@ -99,26 +98,43 @@ func userListRoute(router *gin.RouterGroup) {
 		var query = db.From(u)
 
 		var userCount int
-		_, err = query.
-			Select(goqu.COUNT(exp.Star())).
-			Where(criterionList...).
-			ScanVal(&userCount)
-		if err != nil {
-			logrus.Error(err)
-			return err
-		}
-
-		var sort = param.GetSort(userListItem, colMap)
-
 		var userList = make([]UserListItem, 0)
-		err = query.
-			Select(colAliasList...).
-			Where(criterionList...).
-			Order(sort).
-			ScanStructs(&userList)
+
+		err = task.Run(
+			c.Request.Context(),
+			func(ctx context.Context) error {
+				var err error
+				_, err = query.
+					Select(goqu.COUNT(exp.Star())).
+					Where(criterionList...).
+					ScanVal(&userCount)
+				if err != nil {
+					return core.HandleError(err)
+				}
+
+				return nil
+			},
+			func(ctx context.Context) error {
+				var err error
+
+				var colMap = userListItem.ColMap()
+				var colAliasList = core.GetColAliasList(colMap)
+
+				var sort = param.GetSort(userListItem, colMap)
+
+				err = query.
+					Select(colAliasList...).
+					Where(criterionList...).
+					Order(sort).
+					ScanStructs(&userList)
+				if err != nil {
+					return core.HandleError(fmt.Errorf("获取用户列表发生错误，%w", err))
+				}
+
+				return nil
+			},
+		)
 		if err != nil {
-			err = fmt.Errorf("获取用户列表发生错误，%w", err)
-			logrus.Error(err)
 			return err
 		}
 
