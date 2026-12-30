@@ -22,6 +22,8 @@ type Config struct {
 }
 
 func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
+	var authService = auth_service.GetAuthService()
+
 	return func(c *gin.Context) {
 		// 有gzip.Gzip middleware放在 middleware_site后面时，可能是zip流被截断
 		// 同样的 panic 错误处理，放在这里可以，放在middleware_site里面却不能提示错误，只是能记录错误日志
@@ -70,15 +72,13 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 			pr = cfg.PassRes
 		}
 
-		var authService = auth_service.GetAuthService(c)
-
 		core.ErrorHandle(c, func() error {
 			var needCheckPassRes = true
 			if pr == pass_res.NoLoginRequired {
 				needCheckPassRes = false
 			}
 
-			var loginUserId = authService.GetLoginUserId()
+			var loginUserId = authService.GetLoginUserId(c)
 			if pr == pass_res.LoginRequired && loginUserId > 0 {
 				needCheckPassRes = false
 			}
@@ -99,7 +99,7 @@ func Handle(cfg *Config, fn func(c *gin.Context) error) gin.HandlerFunc {
 					}
 				}
 
-				hasPassRes, err := authService.HasPassRes(pr)
+				hasPassRes, err := authService.HasPassRes(c, pr)
 				if err != nil {
 					err = fmt.Errorf("判断用户权限是发生错误，%w", err)
 					logrus.Error(err)

@@ -9,15 +9,15 @@ import (
 )
 
 func HeaderLoginForRouteTest() gin.HandlerFunc {
+	var authService = auth_service.GetAuthService()
+
 	return func(c *gin.Context) {
 		core.ErrorHandle(c, func() error {
-			var authService = auth_service.GetAuthService(c)
-
 			var loginName = c.GetHeader("loginName")
 			if loginName != "" {
 				var password = c.GetHeader("password")
 
-				var err = authService.LoginForRouteTest(loginName, password)
+				var err = authService.LoginForRouteTest(c, loginName, password)
 				if err != nil {
 					logrus.Error(err)
 					return err

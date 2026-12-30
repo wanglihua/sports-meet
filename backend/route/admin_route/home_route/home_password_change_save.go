@@ -72,14 +72,14 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = HomePasswordChangeSaveParam
 	type ActionResult = HomePasswordChangeSaveResult
 
+	var authService = auth_service.GetAuthService()
+
 	var actionConfig = &action.Config{
 		Transaction: true,
 		PassRes:     pass_res.LoginRequired,
 	}
 
 	router.POST("password_change_save", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = auth_service.GetAuthService(c)
-
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
@@ -93,7 +93,7 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprint(err))
 		}
 
-		var loginUserId = authService.GetLoginUserId()
+		var loginUserId = authService.GetLoginUserId(c)
 		var db = core.GetDb()
 
 		var u = auth_domain.UserTable()

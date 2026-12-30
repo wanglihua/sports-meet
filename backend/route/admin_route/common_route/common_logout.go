@@ -25,14 +25,14 @@ func commonLogoutRoute(router *gin.RouterGroup) {
 	type ActionParam = CommonLogoutActionParam
 	type ActionResult = CommonLogoutActionResult
 
+	var authService = auth_service.GetAuthService()
+
 	var actionConfig = &action.Config{
 		Transaction: true,
 		PassRes:     pass_res.NoLoginRequired,
 	}
 
 	router.POST("logout", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = auth_service.GetAuthService(c)
-
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
@@ -41,7 +41,7 @@ func commonLogoutRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		err = authService.Logout()
+		err = authService.Logout(c)
 		if err != nil {
 			logrus.Error(err)
 			return err

@@ -34,6 +34,7 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 	type ActionResult = CommonLayoutActionResult
 
 	var db = core.GetDb()
+	var authService = auth_service.GetAuthService()
 	var mqttService = mqtt_service.GetMqttService()
 
 	var actionConfig = &action.Config{
@@ -42,8 +43,6 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 	}
 
 	router.POST("layout", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = auth_service.GetAuthService(c)
-
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
@@ -52,14 +51,14 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		var isLogin = authService.IsLogin()
+		var isLogin = authService.IsLogin(c)
 
 		var loginName = ""
 		var userName = ""
 		var messageTopic = ""
 
 		if isLogin {
-			var userId = authService.GetLoginUserId()
+			var userId = authService.GetLoginUserId(c)
 
 			var user = auth_domain.UserEntity{}
 
@@ -80,7 +79,7 @@ func commonLayoutRoute(router *gin.RouterGroup) {
 		}
 
 		// menu
-		var loginUserId = authService.GetLoginUserId()
+		var loginUserId = authService.GetLoginUserId(c)
 		isAdmin, err := authService.IsAdmin(loginUserId)
 		if err != nil {
 			return core.HandleError(err)

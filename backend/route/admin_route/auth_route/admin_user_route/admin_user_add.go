@@ -36,14 +36,14 @@ func adminUserAddRoute(router *gin.RouterGroup) {
 	type ActionParam = AdminUserAddParam
 	type ActionResult = AdminUserAddResult
 
+	var authService = auth_service.GetAuthService()
+
 	var actionConfig = &action.Config{
 		Transaction: true,
 		PassRes:     pass_res.AdminOnly,
 	}
 
 	router.POST("admin_user_add", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = auth_service.GetAuthService(c)
-
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {

@@ -43,14 +43,14 @@ func commonLoginRoute(router *gin.RouterGroup) {
 	type ActionParam = CommonLoginActionParam
 	type ActionResult = CommonLoginActionResult
 
+	var authService = auth_service.GetAuthService()
+
 	var actionConfig = &action.Config{
 		Transaction: true,
 		PassRes:     pass_res.NoLoginRequired,
 	}
 
 	router.POST("login", action.Handle(actionConfig, func(c *gin.Context) error {
-		var authService = auth_service.GetAuthService(c)
-
 		var param = ActionParam{}
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
@@ -64,7 +64,7 @@ func commonLoginRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprint(err))
 		}
 
-		err = authService.Login(param.LoginName, param.Password)
+		err = authService.Login(c, param.LoginName, param.Password)
 		if err != nil {
 			logrus.Error(err)
 			return err

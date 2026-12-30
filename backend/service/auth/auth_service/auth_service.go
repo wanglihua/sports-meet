@@ -21,33 +21,29 @@ import (
 const loginUserIdSessionKey = "login_user_id_session_key"
 
 type AuthService interface {
-	GetLoginUserId() int64
-	IsLogin() bool
-	SetLoginUserId(userId int64) error
-	Login(loginName string, password string) error
-	LoginForRouteTest(loginName string, password string) error
-	Logout() error
+	GetLoginUserId(c *gin.Context) int64
+	IsLogin(c *gin.Context) bool
+	SetLoginUserId(c *gin.Context, userId int64) error
+	Login(c *gin.Context, loginName string, password string) error
+	LoginForRouteTest(c *gin.Context, loginName string, password string) error
+	Logout(c *gin.Context) error
 	ClearAuthCache() // 重新设置权限时调用，必须调用
-	HasPassRes(passResId int64) (bool, error)
+	HasPassRes(c *gin.Context, passResId int64) (bool, error)
 	IsAdminWithoutCache(userId int64) (bool, error) // 不常用，不缓存
 	IsAdmin(userId int64) (bool, error)             // 不常用，有缓存
 }
 
-func GetAuthService(ginCtx *gin.Context) AuthService {
-	return &AuthServiceImpl{
-		ginCtx: ginCtx,
-	}
+func GetAuthService() AuthService {
+	return &AuthServiceImpl{}
 }
 
 var _ AuthService = (*AuthServiceImpl)(nil)
 
-type AuthServiceImpl struct {
-	ginCtx *gin.Context
-}
+type AuthServiceImpl struct{}
 
 // GetLoginUserId 获取登录用户Id
-func (s *AuthServiceImpl) GetLoginUserId() int64 {
-	var session = sessions.Default(s.ginCtx)
+func (s *AuthServiceImpl) GetLoginUserId(c *gin.Context) int64 {
+	var session = sessions.Default(c)
 	var loginUserIdInterface = session.Get(loginUserIdSessionKey)
 	if loginUserIdInterface == nil {
 		return 0
@@ -61,13 +57,13 @@ func (s *AuthServiceImpl) GetLoginUserId() int64 {
 }
 
 // IsLogin 是否已登录
-func (s *AuthServiceImpl) IsLogin() bool {
-	return s.GetLoginUserId() > 0
+func (s *AuthServiceImpl) IsLogin(c *gin.Context) bool {
+	return s.GetLoginUserId(c) > 0
 }
 
 // SetLoginUserId 设置登录用户Id
-func (s *AuthServiceImpl) SetLoginUserId(userId int64) error {
-	var session = sessions.Default(s.ginCtx)
+func (s *AuthServiceImpl) SetLoginUserId(c *gin.Context, userId int64) error {
+	var session = sessions.Default(c)
 	session.Set(loginUserIdSessionKey, userId)
 	err := session.Save()
 	if err != nil {
@@ -78,7 +74,7 @@ func (s *AuthServiceImpl) SetLoginUserId(userId int64) error {
 	return nil
 }
 
-func (s *AuthServiceImpl) loginInternal(loginName string, password string) error {
+func (s *AuthServiceImpl) loginInternal(c *gin.Context, loginName string, password string) error {
 	var db = core.GetDb()
 
 	var u = auth_domain.UserTable()
@@ -110,7 +106,7 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 		return core.ValidationError("登录名不存在或密码错误")
 	}
 
-	err = s.SetLoginUserId(user.Id)
+	err = s.SetLoginUserId(c, user.Id)
 	if err != nil {
 		logrus.Error(err)
 		return err
@@ -119,8 +115,8 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 	// 记录登录日志
 	var ll = auth_domain.UserLoginLogTable()
 
-	var clientIp = s.ginCtx.ClientIP()
-	var userAgent = s.ginCtx.GetHeader("User-Agent")
+	var clientIp = c.ClientIP()
+	var userAgent = c.GetHeader("User-Agent")
 	if utf8.RuneCountInString(userAgent) > 280 {
 		userAgent = string([]rune(userAgent)[:280])
 	}
@@ -149,8 +145,8 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 	return nil
 }
 
-func (s *AuthServiceImpl) Logout() error {
-	var err = s.SetLoginUserId(0)
+func (s *AuthServiceImpl) Logout(c *gin.Context) error {
+	var err = s.SetLoginUserId(c, 0)
 	if err != nil {
 		err = fmt.Errorf("设置登录用户Id为0，发生错误，%w", err)
 		logrus.Error(err)
@@ -203,18 +199,18 @@ func (s *AuthServiceImpl) checkLoginRateLimit(loginName string) error {
 }
 
 // Login 登录
-func (s *AuthServiceImpl) Login(loginName string, password string) error {
+func (s *AuthServiceImpl) Login(c *gin.Context, loginName string, password string) error {
 	err := s.checkLoginRateLimit(loginName)
 	if err != nil {
 		logrus.Error(err)
 		return err
 	}
 
-	return s.loginInternal(loginName, password)
+	return s.loginInternal(c, loginName, password)
 }
 
-func (s *AuthServiceImpl) LoginForRouteTest(loginName string, password string) error {
-	return s.loginInternal(loginName, password)
+func (s *AuthServiceImpl) LoginForRouteTest(c *gin.Context, loginName string, password string) error {
+	return s.loginInternal(c, loginName, password)
 }
 
 var authCache imcache.Cache[string, bool]
@@ -225,12 +221,12 @@ func (s *AuthServiceImpl) ClearAuthCache() {
 	authCache.RemoveAll() // pass res 和 is admin 的缓存都去掉了
 }
 
-func (s *AuthServiceImpl) HasPassRes(passResId int64) (bool, error) {
+func (s *AuthServiceImpl) HasPassRes(c *gin.Context, passResId int64) (bool, error) {
 	if passResId == pass_res.NoLoginRequired {
 		return true, nil
 	}
 
-	var loginUserId = s.GetLoginUserId()
+	var loginUserId = s.GetLoginUserId(c)
 	if passResId == pass_res.LoginRequired {
 		if loginUserId <= 0 {
 			return false, nil
