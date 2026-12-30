@@ -7,11 +7,11 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
+	"cube/core/password_encrypt"
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
 	"cube/route/action"
 	"cube/service/auth/auth_service"
-	"cube/service/auth/password_service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -72,8 +72,6 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = HomePasswordChangeSaveParam
 	type ActionResult = HomePasswordChangeSaveResult
 
-	var passwordService = password_service.GetPasswordService()
-
 	var actionConfig = &action.Config{
 		Transaction: true,
 		PassRes:     pass_res.LoginRequired,
@@ -113,12 +111,12 @@ func homePasswordChangeSaveRoute(router *gin.RouterGroup) {
 			return err
 		}
 
-		if loginUser.Password != passwordService.Encrypt(param.OldPassword, loginUser.Salt) {
+		if loginUser.Password != password_encrypt.Encrypt(param.OldPassword, loginUser.Salt) {
 			return core.ValidationError("原密码不正确")
 		}
 
-		var salt = passwordService.GenerateSalt()
-		var password = passwordService.Encrypt(param.Password, salt)
+		var salt = password_encrypt.GenerateSalt()
+		var password = password_encrypt.Encrypt(param.Password, salt)
 
 		_, err = db.Update(u, core.Record{
 			u.Id:       loginUserId,

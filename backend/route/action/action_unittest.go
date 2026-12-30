@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"cube/core"
+	"cube/core/password_encrypt"
 	"cube/domain/auth_domain"
 	"cube/domain/auth_domain/user_status"
 	"cube/middleware"
 	"cube/server"
-	"cube/service/auth/password_service"
 
 	"github.com/gin-gonic/gin"
 )
@@ -28,8 +28,6 @@ type TestOption struct {
 }
 
 func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine) error, actionUrl string, option TestOption, actionParam TActionParam, actionResult *TActionResult) error {
-
-	var passwordService = password_service.GetPasswordService()
 
 	gin.SetMode(gin.TestMode)
 
@@ -79,8 +77,8 @@ func Test[TActionParam any, TActionResult any](prepareFn func(engine *gin.Engine
 				// 这个不能用 TRUNCATE TABLE tbl_user CASCADE; 如果 prepareFn()中有数据初始化，而且还跟 tbl_user 有外键关联关系，那初始化的数据会被清除
 				// 而且这个用户生成的必须放在 prepareFn() 后面，因为 prepareFn() 中数据初始化时可能会调用
 
-				var salt = passwordService.GenerateSalt()
-				var passwordEncrypt = passwordService.Encrypt(adminUserPassword, salt)
+				var salt = password_encrypt.GenerateSalt()
+				var passwordEncrypt = password_encrypt.Encrypt(adminUserPassword, salt)
 
 				_, err = db.Save(u, core.Record{
 					u.Id:            adminUserId,

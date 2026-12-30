@@ -8,9 +8,9 @@ import (
 	"unicode/utf8"
 
 	"cube/core"
+	"cube/core/password_encrypt"
 	"cube/domain/auth_domain"
 	"cube/domain/pass_res"
-	"cube/service/auth/password_service"
 
 	"github.com/erni27/imcache"
 	"github.com/gin-contrib/sessions"
@@ -33,23 +33,21 @@ type AuthService interface {
 	IsAdmin(userId int64) (bool, error)             // 不常用，有缓存
 }
 
-func GetAuthService(context *gin.Context) AuthService {
+func GetAuthService(ginCtx *gin.Context) AuthService {
 	return &AuthServiceImpl{
-		context:         context,
-		passwordService: password_service.GetPasswordService(),
+		ginCtx: ginCtx,
 	}
 }
 
 var _ AuthService = (*AuthServiceImpl)(nil)
 
 type AuthServiceImpl struct {
-	context         *gin.Context
-	passwordService password_service.PasswordService
+	ginCtx *gin.Context
 }
 
 // GetLoginUserId 获取登录用户Id
 func (s *AuthServiceImpl) GetLoginUserId() int64 {
-	var session = sessions.Default(s.context)
+	var session = sessions.Default(s.ginCtx)
 	var loginUserIdInterface = session.Get(loginUserIdSessionKey)
 	if loginUserIdInterface == nil {
 		return 0
@@ -69,7 +67,7 @@ func (s *AuthServiceImpl) IsLogin() bool {
 
 // SetLoginUserId 设置登录用户Id
 func (s *AuthServiceImpl) SetLoginUserId(userId int64) error {
-	var session = sessions.Default(s.context)
+	var session = sessions.Default(s.ginCtx)
 	session.Set(loginUserIdSessionKey, userId)
 	err := session.Save()
 	if err != nil {
@@ -108,7 +106,7 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 		return core.ValidationError("登录名不存在或密码错误")
 	}
 
-	if user.Password != s.passwordService.Encrypt(password, user.Salt) {
+	if user.Password != password_encrypt.Encrypt(password, user.Salt) {
 		return core.ValidationError("登录名不存在或密码错误")
 	}
 
@@ -121,8 +119,8 @@ func (s *AuthServiceImpl) loginInternal(loginName string, password string) error
 	// 记录登录日志
 	var ll = auth_domain.UserLoginLogTable()
 
-	var clientIp = s.context.ClientIP()
-	var userAgent = s.context.GetHeader("User-Agent")
+	var clientIp = s.ginCtx.ClientIP()
+	var userAgent = s.ginCtx.GetHeader("User-Agent")
 	if utf8.RuneCountInString(userAgent) > 280 {
 		userAgent = string([]rune(userAgent)[:280])
 	}
