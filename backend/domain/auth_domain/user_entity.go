@@ -6,6 +6,7 @@ import (
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/doug-martin/goqu/v9/exp"
+	"github.com/jinzhu/now"
 )
 
 // UserEntity 用户
@@ -33,6 +34,27 @@ func (e UserEntity) GetColMap() map[string]exp.IdentifierExpression {
 		"status":          t.Status,
 		"create_time":     t.CreateTime,
 		"update_time":     t.UpdateTime,
+	}
+}
+
+func (e UserEntity) GetRecord() core.Record {
+	// 可以通过这里判断和修改的方式给字段默认值
+
+	if e.Id <= 0 {
+		e.LastLoginTime = core.DateTime(now.MustParse("2001-01-01"))
+	}
+
+	var t = UserTable()
+	return core.Record{
+		t.Id:            e.Id,
+		t.LoginName:     e.LoginName,
+		t.UserName:      e.UserName,
+		t.Password:      e.Password,
+		t.Salt:          e.Salt,
+		t.LastLoginTime: e.LastLoginTime,
+		t.Status:        e.Status,
+		t.CreateTime:    e.CreateTime,
+		t.UpdateTime:    e.UpdateTime,
 	}
 }
 

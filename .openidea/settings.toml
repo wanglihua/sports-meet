@@ -1,2 +1,2 @@
 [spelling]
-projectWords = ["gonic", "logrus", "mqtt", "sirupsen"]
+projectWords = ["gonic", "logrus", "mqtt", "sirupsen", "unmarshal"]

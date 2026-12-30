@@ -1,10 +1,10 @@
 <script setup>
-import {onMounted, onUnmounted, ref} from "vue";
-import {useRouter} from "vue-router";
-import {ElNotification} from "element-plus"
+import { ArrowDown } from "@element-plus/icons-vue";
+import { ElNotification } from "element-plus";
 import mqtt from "mqtt";
-import {getMqttUrl, post, postNoErrorHandleNoMask, showConfirm, showSuccess, store} from '../core/prelude.js';
-import {ArrowDown} from "@element-plus/icons-vue";
+import { onMounted, onUnmounted, ref } from "vue";
+import { useRouter } from "vue-router";
+import { getMqttUrl, post, postNoErrorHandleNoMask, showConfirm, showSuccess, store } from '../core/prelude.js';
 
 defineOptions({
     name: 'admin-layout',
@@ -125,12 +125,10 @@ function connectMqtt() {
                         <span>比赛</span>
                     </el-menu-item>
 
-                    <!--
                     <el-menu-item index="sport_meet_athlete" route="/admin/sport/meet/athlete">
                         <i class="iconfont icon-system-user"/>
                         <span>运动员</span>
                     </el-menu-item>
-                    -->
 
                     <el-menu-item index="sport_meet" route="/admin/sport/meet">
                         <i class="iconfont icon-product"/>

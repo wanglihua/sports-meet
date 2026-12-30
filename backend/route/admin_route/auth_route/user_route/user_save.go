@@ -2,6 +2,7 @@ package user_route
 
 import (
 	"fmt"
+	"maps"
 	"net/http"
 	"strings"
 	"unicode/utf8"
@@ -12,12 +13,10 @@ import (
 	"cube/domain/auth_domain/user_status"
 	"cube/domain/pass_res"
 	"cube/route/action"
-	"cube/service/auth/user_service"
 
 	"github.com/doug-martin/goqu/v9"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
-	"github.com/sirupsen/logrus"
 )
 
 type UserSaveActionParam struct {
@@ -72,7 +71,7 @@ func (p *UserSaveActionParam) Validate() error {
 	}
 
 	// Status
-	if user_status.IsNone(p.Status) {
+	if user_status.IsNone(p.Status) == true {
 		return fmt.Errorf("状态不能为空")
 	}
 
@@ -88,8 +87,6 @@ func userSaveRoute(router *gin.RouterGroup) {
 	type ActionParam = UserSaveActionParam
 	type ActionResult = UserSaveActionResult
 
-	var userService = user_service.GetUserService()
-
 	var actionConfig = &action.Config{
 		Transaction: true,
 		PassRes:     pass_res.AdminOnly,
@@ -100,8 +97,7 @@ func userSaveRoute(router *gin.RouterGroup) {
 		var err = c.ShouldBindWith(&param, binding.JSON)
 		if err != nil {
 			err = fmt.Errorf("数据绑定错误，%w", err)
-			logrus.Error(err)
-			return err
+			return core.HandleError(err)
 		}
 
 		err = param.Validate()
@@ -109,9 +105,15 @@ func userSaveRoute(router *gin.RouterGroup) {
 			return core.ValidationError(fmt.Sprint(err))
 		}
 
-		var db = core.GetDb()
-
 		var u = auth_domain.UserTable()
+
+		var paramRecord = core.Record{
+			u.LoginName: param.LoginName,
+			u.UserName:  param.UserName,
+			u.Status:    param.Status, // 这里是使用 int32 或者 CodeType 都可以
+		}
+
+		var db = core.GetDb()
 
 		var idSaved = param.Id
 		if param.Id <= 0 {
@@ -124,30 +126,27 @@ func userSaveRoute(router *gin.RouterGroup) {
 
 			if err != nil {
 				err = fmt.Errorf("新增时判断用户名称是否重复发生错误，%w", err)
-				logrus.Error(err)
-				return err
+				return core.HandleError(err)
 			}
 
 			if found {
-				return fmt.Errorf("指定的用户登录名 %s 已经存在", param.LoginName)
+				return core.ValidationError(fmt.Sprintf("指定的用户登录名 %s 已经存在", param.LoginName))
 			}
+
+			var record = auth_domain.UserEntity{}.GetRecord()
+			maps.Copy(record, paramRecord)
 
 			var salt = password_encrypt.GenerateSalt()
 			var password = password_encrypt.Encrypt(param.Password, salt)
-
-			idSaved, err = db.Save(u, core.Record{
-				u.LoginName:     param.LoginName,
-				u.UserName:      param.UserName,
+			maps.Copy(record, core.Record{
 				u.Password:      password,
 				u.Salt:          salt,
-				u.LastLoginTime: userService.GetDefaultLastLoginTime(),
-				u.Status:        param.Status,
 			})
 
+			idSaved, err = db.Save(u, record)
 			if err != nil {
 				err = fmt.Errorf("用户新增保存发生错误，%w", err)
-				logrus.Error(err)
-				return err
+				return core.HandleError(err)
 			}
 		} else {
 			var userId int64
@@ -160,8 +159,7 @@ func userSaveRoute(router *gin.RouterGroup) {
 
 			if err != nil {
 				err = fmt.Errorf("按Id判断用户是否存在发生错误，%w", err)
-				logrus.Error(err)
-				return err
+				return core.HandleError(err)
 			}
 
 			if !found {
@@ -179,35 +177,32 @@ func userSaveRoute(router *gin.RouterGroup) {
 
 			if err != nil {
 				err = fmt.Errorf("更新时判断用户名称是否重复发生错误，%w", err)
-				logrus.Error(err)
-				return err
+				return core.HandleError(err)
 			}
 
 			if found {
-				return fmt.Errorf("指定的用户登录名 %s 已经存在", param.LoginName)
+				return core.ValidationError(fmt.Sprintf("指定的用户登录名 %s 已经存在", param.LoginName))
 			}
 
-			var updateValues = core.Record{
+			var record = core.Record{
 				u.Id:        param.Id,
-				u.LoginName: param.LoginName,
-				u.UserName:  param.UserName,
-				u.Status:    param.Status,
 			}
+			maps.Copy(record, paramRecord)
 
 			if param.Password != "" {
 				var salt = password_encrypt.GenerateSalt()
 				var password = password_encrypt.Encrypt(param.Password, salt)
 
-				updateValues[u.Password] = password
-				updateValues[u.Salt] = salt
+				maps.Copy(record, core.Record{
+					u.Password: password,
+					u.Salt:     salt,
+				})
 			}
 
-			_, err = db.Update(u, updateValues)
-
+			_, err = db.Update(u, record)
 			if err != nil {
 				err = fmt.Errorf("用户更新保存发生错误，%w", err)
-				logrus.Error(err)
-				return err
+				return core.HandleError(err)
 			}
 		}
 
