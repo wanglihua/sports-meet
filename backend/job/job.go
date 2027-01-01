@@ -2,6 +2,7 @@ package job
 
 import (
 	"fmt"
+	"time"
 
 	"cube/config"
 	"cube/core"
@@ -36,7 +37,9 @@ func StartJob() {
 	// 这个还是人工自己运行比较合适
 	// AddVacuumFullJob()
 
-	connectMqtt()
+	time.AfterFunc(time.Minute, func() {
+		connectMqtt()
+	})
 
 	jobRunner.Start()
 }
